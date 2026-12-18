@@ -177,6 +177,84 @@ select.cell{padding:4px 2px}input[type=date].cell{width:146px}input[type=number]
 .age div{background:var(--soft);border-radius:8px;padding:10px}
 .age b{display:block;font-size:20px}.age span{font-size:12px;color:var(--mut)}
 .age .hot b{color:var(--br)}
+.mut{color:var(--mut)}.nw{white-space:nowrap}
+.psum{display:flex;flex-wrap:wrap;align-items:stretch;background:var(--pan);border:1px solid var(--rule);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.pstat{padding:14px 20px;border-right:1px solid var(--rule)}
+.pstat b{display:block;font-size:26px;line-height:1.1}.pstat span{font-size:13px;color:var(--mut)}
+.pstat.hot b{color:var(--br)}
+.hrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;flex:1 1 360px}
+.hchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--pan);border-radius:20px;padding:5px 12px;font-size:13px;min-height:36px}
+.hchip i,.hb i{width:10px;height:10px;border-radius:50%;background:var(--h);display:inline-block;flex:none}
+.hchip b{font-weight:700}.hchip.on{border-color:var(--h);box-shadow:inset 0 0 0 1.5px var(--h)}
+.hb{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.ovr{margin-left:6px;font-size:11px;color:var(--mut);border:1px solid var(--rule);border-radius:4px;padding:0 4px}
+.ptool{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.ptool label{display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
+.ptool select{min-height:40px;border:1px solid var(--rule);background:var(--pan);border-radius:8px;padding:0 10px;font-size:15px;min-width:130px}
+.ptool .sp{flex:1}
+.ptab{padding:0;overflow:hidden}
+.pt{min-width:1280px}
+.pt th{background:var(--pan);padding:12px 10px;border-bottom:1px solid var(--ink)}
+.pt td{padding:10px;border-bottom:1px solid var(--rule)}
+.pt th:first-child,.pt td:first-child{padding-left:18px}
+.pg-g td{background:color-mix(in srgb,var(--c) 7%,var(--soft));border-top:1px solid var(--rule);padding:8px 14px!important}
+.pg-g td{position:relative}
+.gtog{border:0;background:none;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 0;min-height:36px;font-size:15px}
+.gtog .car{width:14px;color:var(--mut);font-size:12px}
+.gtog .dot{background:var(--c)}
+.gmeta{font-size:13px;color:var(--mut);margin-left:8px}
+.gadd{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.prow:hover td{background:color-mix(in srgb,var(--ink) 3%,var(--pan))}
+.pname{border:0;background:none;padding:0;text-align:left;display:grid;gap:1px;max-width:340px}
+.pname b{font-size:14.5px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.pname:hover b{text-decoration-color:var(--ink)}
+.pname small{font-size:12px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.pt .pbar{min-width:130px}.pt .pct{width:34px;text-align:right;font-weight:600}
+.pt td small{display:block;font-size:11.5px}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:14px;overflow-x:auto;padding-bottom:10px;align-items:start}
+.kcol{background:var(--soft);border:1px solid var(--rule);border-radius:12px;display:flex;flex-direction:column;max-height:76vh}
+.kcol.drop{outline:2px dashed var(--c);outline-offset:2px}
+.kcol header{padding:12px 12px 10px;border-bottom:3px solid var(--c);display:grid;gap:8px}
+.kt{display:flex;align-items:center;gap:6px;font-size:14.5px}.kt .dot{background:var(--c)}
+.kn{margin-left:auto;font-size:12px;font-weight:700;background:var(--pan);border:1px solid var(--rule);border-radius:10px;padding:0 8px}
+.kcol .meter i{background:var(--c)}
+.kcards{padding:10px;display:grid;gap:8px;overflow-y:auto}
+.kcard{display:grid;gap:8px;text-align:left;background:var(--pan);border:1px solid var(--rule);border-radius:10px;padding:11px 12px;cursor:pointer;width:100%}
+.kcard:hover{border-color:var(--ink)}
+.kh{display:flex;gap:8px;align-items:flex-start}.kh .hb{padding-top:5px}
+.kname{font-weight:600;font-size:14.5px;line-height:1.3}
+.kmeta{display:flex;gap:6px;flex-wrap:wrap}
+.kfoot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut)}
+.kempty{text-align:center;padding:16px 0}
+.kadd{border:0;border-top:1px solid var(--rule);background:none;padding:10px;font-weight:600;color:var(--mut);min-height:44px;border-radius:0 0 12px 12px}
+.kadd:hover{background:var(--pan);color:var(--ink)}
+.scrim{position:fixed;inset:0;background:rgba(20,18,16,.35);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--pan);z-index:41;box-shadow:-10px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--rule)}
+.dh h2{margin:2px 0 0;font-size:22px;line-height:1.2}
+.db{padding:18px 22px 30px;overflow-y:auto;flex:1}
+.db.form{align-content:start}
+.dst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.dst>div{background:var(--soft);border-radius:8px;padding:10px;display:grid;gap:2px}
+.dst b{font-size:17px}.dst small{font-size:11.5px;color:var(--mut)}
+.db .fld input,.db .fld select{min-height:40px}
+.dsec{font-size:15px;margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}.dsec small{color:var(--mut);font-weight:500}
+.dtl{list-style:none;margin:0;padding:0}
+.dtl li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.dtl li input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink)}
+.dtl b{font-weight:600}.dtl small{display:block;color:var(--mut);font-size:12px}
+.dbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bed{border:1px solid var(--rule);border-radius:10px;padding:10px;margin-bottom:10px;display:grid;gap:8px}
+.bedr{display:flex;gap:6px;align-items:center}.bedr .dot{background:var(--c)}
+.bed input{min-height:38px;border:1px solid var(--rule);background:var(--pan);border-radius:8px;padding:0 10px;font-size:15px;width:100%}
+.bedr input{font-weight:600}
+@media(max-width:600px){.dst{grid-template-columns:repeat(2,minmax(0,1fr))}.pstat{flex:1 1 45%}.gadd{position:static;transform:none;margin-left:8px}}
+.pt td small.ovr{display:inline-block;margin-left:6px}
+.pt td small.mut{display:block}
+.pname small{display:-webkit-box!important;max-width:320px}
+.pt td:nth-child(5){white-space:nowrap}
+.pt tr.prow td:first-child,.pt thead th:first-child{position:sticky;left:0;z-index:1;background:var(--pan)}
+.kcard:focus-visible{outline:2px solid var(--br)}
 </style>
 </head>
 <body>
@@ -289,6 +367,7 @@ const ui = {
   tf: store.get('tf', { proj:'', who:'', st:'', pri:'', pend:'', due:'open', group:'project' }), tsort: store.get('tsort', ['id', 1]),
   lastProj: store.get('lastProj', ''), me: store.get('me', ''), gp: store.get('gp', 'all'), gz: store.get('gz', 'month'), gopen: new Set(store.get('gopen', [])), ghide: store.get('ghide', false),
   wf: { proj:'', st:'' }, vf: { proj:'', st:'', wo:'' }, msg: '',
+  pv: store.get('pv', 'table'), pfl: { h:'', st:'', pri:'', own:'' }, pcol: new Set(store.get('pcol', [])), drawer: null, newB: '',
 };
 let hist = [], dirty = false, art = null, canSave = null, timer = null;
 
@@ -296,7 +375,7 @@ function commit(fn){ hist.push(JSON.stringify(S)); if (hist.length > 60) hist.sh
 function markDirty(){ dirty = true; clearTimeout(timer); if (canSave) timer = setTimeout(save, STANDALONE ? 400 : 4000); paintSave(); }
 function paintSave(msg){ const el = $('#saveSt'), b = $('#saveBtn'); if (!el) return;
   el.textContent = msg || (STANDALONE ? (dirty ? 'Saving…' : 'Saved in this browser') : canSave === false ? (dirty ? 'Preview only – export to keep changes' : 'View only') : dirty ? 'Unsaved – saving shortly' : 'All changes saved');
-  el.className = dirty ? 'dirty' : ''; b.hidden = !(dirty && canSave); $('#undo').disabled = !hist.length; }
+  el.className = dirty ? 'dirty' : ''; b.hidden = !(dirty && canSave && !STANDALONE); $('#undo').disabled = !hist.length; }
 function docHTML(){
   const json = JSON.stringify(S).replace(/</g, '\\u003c');
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>NABL PMO workspace</title>\n' + HEADMETA +
@@ -313,7 +392,7 @@ async function save(){
     else if (/conflict/.test(c)) paintSave('Someone else saved first – reloading');
     else { paintSave('Could not save – try again'); $('#saveBtn').hidden = false; } }
 }
-function persistUI(){ store.set('open', [...ui.open]); store.set('tf', ui.tf); store.set('tsort', ui.tsort); store.set('gp', ui.gp); store.set('gz', ui.gz); store.set('gopen', [...ui.gopen]); store.set('ghide', ui.ghide); store.set('me', ui.me); store.set('lastProj', ui.lastProj); }
+function persistUI(){ store.set('open', [...ui.open]); store.set('tf', ui.tf); store.set('tsort', ui.tsort); store.set('gp', ui.gp); store.set('gz', ui.gz); store.set('gopen', [...ui.gopen]); store.set('ghide', ui.ghide); store.set('me', ui.me); store.set('pv', ui.pv); store.set('pcol', [...ui.pcol]); store.set('lastProj', ui.lastProj); }
 
 // ---------- shell
 function renderNav(){
@@ -420,36 +499,136 @@ function logToday(t, status){
 
 // ================= PORTFOLIO
 const projOpts = v => S.buckets.map(b => '<optgroup label="' + esc(b.name) + '">' + b.projects.map(p => '<option value="' + esc(p.id) + '"' + (p.id === v ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</optgroup>').join('');
-function pMatch(p){ const q = ui.q.toLowerCase(); if (!q) return true; return (p.name + ' ' + p.code + ' ' + p.note + ' ' + p.owner).toLowerCase().includes(q) || p.items.some(i => (i.t + ' ' + i.n).toLowerCase().includes(q)); }
-function projCard(b, p){
-  const s = stats(p), open = ui.open.has(p.id);
-  let h = '<li class="pc' + (open ? ' open' : '') + '" draggable="' + !open + '" data-p="' + esc(p.id) + '">' +
-    '<button class="ph" data-a="ptoggle" aria-expanded="' + open + '"><span><span class="nm">' + esc(p.name) + '</span><br><span class="cd">' + esc(p.code) + (p.owner ? ' · ' + esc(p.owner) : '') + '</span></span><span aria-hidden="true">' + (open ? '▴' : '▾') + '</span>' +
-    '<span class="tags">' + chip(p.status) + '<span class="chip p-' + esc(p.priority) + '">' + esc(p.priority) + '</span></span>' +
-    '<span class="pm"><span class="meter"><i style="width:' + s.pct + '%"></i></span><span>' + s.d + '/' + s.t + ' tasks · ' + s.pct + '%</span></span></button>';
-  if (open) h += '<div class="pbody">' + (p.brief ? '<p class="hint" style="margin:0">' + esc(p.brief) + '</p>' : '') +
-    '<div class="fld"><label>Status<select data-pf="status">' + opt(ST_PROJ, p.status) + '</select></label><label>Priority<select data-pf="priority">' + opt(PRI, p.priority) + '</select></label>' +
-    '<label>Owner<input data-pf="owner" value="' + esc(p.owner) + '" placeholder="To be updated"></label><label>Bucket<select data-pf="move">' + opt(S.buckets.map(x => [x.id, x.name]), b.id) + '</select></label>' +
-    '<label style="grid-column:1/-1">Project name<input data-pf="name" value="' + esc(p.name) + '"></label>' +
-    '<label style="grid-column:1/-1">Notes<textarea data-pf="note">' + esc(p.note) + '</textarea></label></div>' +
-    '<ul class="items">' + (p.items.length ? p.items.map(i => '<li class="' + (isDone(i.s) ? 'dn' : '') + '" data-kind="task" data-id="' + esc(i.id) + '"><input type="checkbox" data-a="taskdone"' + (isDone(i.s) ? ' checked' : '') + ' aria-label="Done: ' + esc(i.t) + '">' +
-      '<span class="tx">' + esc(i.t) + '<small>' + esc([tid(i), i.s, member(i.who)?.name, effDue(i) ? 'due ' + fmtD(effDue(i)) : ''].filter(Boolean).join(' · ')) + '</small></span><span></span></li>').join('') : '<li class="empty">No tasks yet.</li>') + '</ul>' +
-    '<form class="add" data-a="additem"><input name="t" placeholder="Add a task to this project" aria-label="New task"><button class="btn">Add</button></form>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-a="projtasks">Open in Tasks</button><button class="btn ghost" data-a="projgantt">Open Gantt</button><button class="btn danger" data-a="pdel">' + (ui.menu === 'pdel:' + p.id ? 'Click again to delete' : 'Delete project') + '</button></div></div>';
-  return h + '</li>';
+const HEALTH = ['On track', 'At risk', 'Off track', 'On hold', 'Not started', 'Complete'];
+const HCOL = { 'On track': '#2e7d4f', 'At risk': '#d9a520', 'Off track': '#c8371e', 'On hold': '#9a948b', 'Not started': '#b9b3aa', 'Complete': '#141414' };
+function pInfo(p){
+  const its = p.items.filter(i => i.s !== 'Cancelled'), open = its.filter(i => !closed(i));
+  const over = open.filter(i => (daysLeft(i) ?? 0) < 0), blocked = open.filter(i => i.s === 'Blocked' || i.blk);
+  const st = stats(p), started = its.some(i => !['To validate', 'Not started'].includes(i.s));
+  const dates = its.flatMap(i => [i.start, effDue(i)]).filter(Boolean).sort();
+  const start = p.start || dates[0] || '', end = p.end || dates[dates.length - 1] || '';
+  const next = open.map(i => effDue(i)).filter(d => d && d >= today()).sort()[0] || '';
+  const upd = its.map(i => i.upd).filter(Boolean).sort().pop() || '';
+  const wos = S.wos.filter(w => w.pid === p.id && w.status !== 'Cancelled'), woV = wos.reduce((a, w) => a + woTotal(w), 0), woI = wos.reduce((a, w) => a + woInvoiced(w), 0);
+  let auto;
+  if (['On hold'].includes(p.status)) auto = 'On hold';
+  else if (['Completed'].includes(p.status) || (its.length && !open.length)) auto = 'Complete';
+  else if (p.status === 'Delayed' || over.length >= 3 || over.some(i => ['High', 'Critical'].includes(i.pri))) auto = 'Off track';
+  else if (over.length || blocked.length) auto = 'At risk';
+  else if (!started && p.status === 'To validate') auto = 'Not started';
+  else auto = 'On track';
+  return { st, open: open.length, over: over.length, blocked: blocked.length, start, end, next, upd, wos: wos.length, woV, woI, auto, health: p.health || auto };
+}
+const hBadge = (h, small) => '<span class="hb" style="--h:' + HCOL[h] + '"' + (small ? ' title="' + esc(h) + '"' : '') + '><i></i>' + (small ? '' : esc(h)) + '</span>';
+function pfMatch(x, inf){
+  const q = ui.q.toLowerCase(), f = ui.pfl;
+  if (f.h && inf.health !== f.h) return false;
+  if (f.st && x.p.status !== f.st) return false;
+  if (f.pri && x.p.priority !== f.pri) return false;
+  if (f.own && (x.p.owner || '') !== f.own) return false;
+  if (q && !(x.p.name + ' ' + x.p.code + ' ' + x.p.note + ' ' + x.p.owner + ' ' + x.b.name).toLowerCase().includes(q) && !x.p.items.some(i => i.t.toLowerCase().includes(q))) return false;
+  return true;
 }
 function pPortfolio(){
-  head('Portfolio buckets', 'Projects grouped into buckets. Drag a card to move it, or open it to edit. Add buckets at the end.', 'Search projects and tasks');
-  return '<div class="board">' + S.buckets.map(b => {
-    const st = bStats(b), vis = b.projects.filter(pMatch), menu = ui.menu === 'b:' + b.id;
-    return '<section class="bk" data-b="' + esc(b.id) + '" style="--c:' + esc(b.color) + '"><div class="bkh"><div class="r"><span class="dot"></span><h2>' + esc(b.name) + '</h2><button class="icon" data-a="bmenu" aria-label="Edit bucket">⋯</button></div><p>' + esc(b.desc) + '</p>' +
-      '<div class="meter"><i style="width:' + st.pct + '%"></i></div><div class="mrow"><span>' + b.projects.length + ' project' + (b.projects.length === 1 ? '' : 's') + '</span><span>' + st.d + '/' + st.t + ' tasks · ' + st.pct + '%</span></div>' +
-      (menu ? '<form class="fld" data-a="bsave" style="grid-template-columns:1fr;margin-top:10px"><input name="n" value="' + esc(b.name) + '" aria-label="Bucket name"><input name="d" value="' + esc(b.desc) + '" aria-label="Description" placeholder="Short description">' +
-        '<div class="sw">' + SWATCH.map(c => '<button type="button" data-a="bcol" data-c="' + c + '" aria-label="Colour" aria-pressed="' + (c === b.color) + '" style="background:' + c + '"></button>').join('') + '</div>' +
-        '<div style="display:flex;gap:8px"><button class="btn">Save</button><button type="button" class="btn danger" data-a="bdel">' + (ui.menu === 'bdel:' + b.id ? 'Click again to delete' : 'Delete bucket') + '</button></div></form>' : '') + '</div>' +
-      '<ul class="pj">' + (vis.length ? vis.map(p => projCard(b, p)).join('') : '<li class="empty" style="padding:6px">' + (b.projects.length ? 'No matches.' : 'Empty – add or drag a project here.') + '</li>') + '</ul>' +
-      '<form class="add addp" data-a="addproj"><input name="t" placeholder="Add a project to this bucket" aria-label="New project"><button class="btn">Add</button></form></section>';
-  }).join('') + '<section class="bk newb"><h3 style="margin:0 0 8px">New bucket</h3><form class="add" data-a="addbucket"><input name="t" placeholder="e.g. Security & Compliance" aria-label="Bucket name"><button class="btn pri">Create</button></form><p class="empty">Group by theme, stakeholder, phase or funding.</p></section></div>';
+  const all = allP().map(x => ({ ...x, inf: pInfo(x.p) }));
+  const shown = all.filter(x => pfMatch(x, x.inf));
+  const tasks = all.reduce((a, x) => a + x.inf.st.t, 0), done = all.reduce((a, x) => a + x.inf.st.d, 0);
+  const over = all.reduce((a, x) => a + x.inf.over, 0), woV = all.reduce((a, x) => a + x.inf.woV, 0);
+  head('Portfolio', S.buckets.length + ' buckets · ' + all.length + ' projects · health is calculated from overdue, blocked and delayed work unless you set it on a project', 'Search projects, owners, tasks');
+  const hc = HEALTH.map(h => [h, all.filter(x => x.inf.health === h).length]).filter(([, n]) => n);
+  const owners = [...new Set(all.map(x => x.p.owner).filter(Boolean))].sort();
+  const filt = ui.pfl.h || ui.pfl.st || ui.pfl.pri || ui.pfl.own || ui.q;
+  let h = '<section class="psum">' +
+    '<div class="pstat"><b>' + all.length + '</b><span>projects</span></div>' +
+    '<div class="pstat"><b>' + (tasks ? Math.round(done / tasks * 100) : 0) + '%</b><span>tasks done (' + done + '/' + tasks + ')</span></div>' +
+    '<div class="pstat' + (over ? ' hot' : '') + '"><b>' + over + '</b><span>overdue tasks</span></div>' +
+    '<div class="pstat"><b>' + inrS(woV) + '</b><span>contracted (WOs)</span></div>' +
+    '<div class="hrow" role="group" aria-label="Filter by health">' + hc.map(([hn, n]) => '<button class="hchip' + (ui.pfl.h === hn ? ' on' : '') + '" data-a="pfh" data-h="' + esc(hn) + '" style="--h:' + HCOL[hn] + '" aria-pressed="' + (ui.pfl.h === hn) + '"><i></i>' + esc(hn) + ' <b>' + n + '</b></button>').join('') + '</div></section>';
+  h += '<div class="ptool"><div class="seg" role="group" aria-label="View"><button data-a="pv" data-v="table" aria-pressed="' + (ui.pv === 'table') + '">Table</button><button data-a="pv" data-v="board" aria-pressed="' + (ui.pv === 'board') + '">Board</button></div>' +
+    '<label>Status<select data-pfl="st">' + opt(ST_PROJ, ui.pfl.st, 'All') + '</select></label>' +
+    '<label>Priority<select data-pfl="pri">' + opt(PRI, ui.pfl.pri, 'All') + '</select></label>' +
+    '<label>Owner<select data-pfl="own">' + opt(owners, ui.pfl.own, 'All') + '</select></label>' +
+    (filt ? '<button class="btn ghost" data-a="pfclear">Clear filters</button>' : '') +
+    '<span class="sp"></span><button class="btn ghost" data-a="drawer" data-d="buckets">Manage buckets</button><button class="btn pri" data-a="drawer" data-d="new">+ New project</button></div>';
+  if (ui.pv === 'board') {
+    h += '<div class="kb">' + S.buckets.map(b => { const xs = shown.filter(x => x.b === b), st = bStats(b);
+      return '<section class="kcol" data-b="' + esc(b.id) + '" style="--c:' + esc(b.color) + '"><header><div class="kt"><span class="dot"></span><b>' + esc(b.name) + '</b><span class="kn">' + b.projects.length + '</span></div>' +
+        '<div class="pbar"><span class="meter"><i style="width:' + st.pct + '%"></i></span>' + st.pct + '%</div></header><div class="kcards">' +
+        (xs.length ? xs.map(x => { const inf = x.inf;
+          return '<div class="kcard" role="button" tabindex="0" draggable="true" data-p="' + esc(x.p.id) + '" data-a="drawer" data-d="' + esc(x.p.id) + '"><span class="kh">' + hBadge(inf.health, true) + '<span class="kname">' + esc(x.p.name) + '</span></span>' +
+            '<span class="kmeta">' + chip(x.p.status) + (['High', 'Critical'].includes(x.p.priority) ? '<span class="chip p-' + esc(x.p.priority) + '">' + esc(x.p.priority) + '</span>' : '') + '</span>' +
+            '<span class="pbar"><span class="meter"><i style="width:' + inf.st.pct + '%"></i></span>' + inf.st.d + '/' + inf.st.t + '</span>' +
+            '<span class="kfoot"><span>' + esc(x.p.owner || 'No owner') + '</span>' + (inf.over ? '<span class="hotc">' + inf.over + ' overdue</span>' : inf.next ? '<span>Next ' + fmtD(inf.next) + '</span>' : '<span></span>') + '</span></div>'; }).join('')
+          : '<p class="empty kempty">' + (b.projects.length ? 'No matches' : 'Drop a project here') + '</p>') +
+        '</div><button class="kadd" data-a="drawer" data-d="new" data-b="' + esc(b.id) + '">+ Add project</button></section>'; }).join('') + '</div>';
+  } else {
+    const cols = '<tr><th style="min-width:260px">Project</th><th>Health</th><th>Status</th><th>Priority</th><th>Owner</th><th style="min-width:150px">Progress</th><th class="n">Open</th><th class="n">Overdue</th><th>Next deadline</th><th>Timeline</th><th class="n">Contract value</th><th>Updated</th></tr>';
+    h += '<section class="card ptab"><div class="scroll"><table class="t pt"><thead>' + cols + '</thead><tbody>' + S.buckets.map(b => {
+      const xs = shown.filter(x => x.b === b); if (!xs.length && filt) return '';
+      const st = bStats(b), bo = all.filter(x => x.b === b).reduce((a, x) => a + x.inf.over, 0), col = ui.pcol.has(b.id);
+      return '<tr class="pg-g" style="--c:' + esc(b.color) + '"><td colspan="12"><button class="gtog" data-a="pcol" data-b="' + esc(b.id) + '" aria-expanded="' + !col + '"><span class="car">' + (col ? '▸' : '▾') + '</span><span class="dot"></span><b>' + esc(b.name) + '</b></button>' +
+        '<span class="gmeta">' + b.projects.length + ' project' + (b.projects.length === 1 ? '' : 's') + ' · ' + st.pct + '% of tasks done' + (bo ? ' · <span class="hotc">' + bo + ' overdue</span>' : '') + (b.desc ? ' · ' + esc(b.desc) : '') + '</span>' +
+        '<button class="btn sm ghost gadd" data-a="drawer" data-d="new" data-b="' + esc(b.id) + '">+ Project</button></td></tr>' +
+        (col ? '' : xs.map(x => { const p = x.p, inf = x.inf;
+          return '<tr class="prow"><td><button class="pname" data-a="drawer" data-d="' + esc(p.id) + '"><b>' + esc(p.name) + '</b><small>' + esc(p.code) + (p.note ? ' · ' + esc(p.note) : '') + '</small></button></td>' +
+            '<td>' + hBadge(inf.health) + (p.health ? '<small class="ovr" title="Set manually">set</small>' : '') + '</td><td>' + chip(p.status) + '</td>' +
+            '<td><span class="pri ' + (['High', 'Critical'].includes(p.priority) ? 'hotc' : '') + '">' + esc(p.priority) + '</span></td>' +
+            '<td>' + (p.owner ? esc(p.owner) : '<span class="mut">—</span>') + '</td>' +
+            '<td><span class="pbar"><span class="meter"><i style="width:' + inf.st.pct + '%"></i></span><span class="pct">' + inf.st.pct + '%</span></span><small class="mut">' + inf.st.d + ' of ' + inf.st.t + ' tasks</small></td>' +
+            '<td class="n">' + inf.open + '</td><td class="n' + (inf.over ? ' hotc' : '') + '">' + (inf.over || '—') + '</td>' +
+            '<td>' + (inf.next ? fmtD(inf.next) : '<span class="mut">—</span>') + '</td>' +
+            '<td class="nw">' + (inf.start || inf.end ? fmtD(inf.start) + ' – ' + fmtD(inf.end) : '<span class="mut">No dates</span>') + '</td>' +
+            '<td class="n">' + (inf.wos ? inrS(inf.woV) + '<small class="mut">' + (inf.woV ? Math.round(inf.woI / inf.woV * 100) : 0) + '% invoiced</small>' : '<span class="mut">—</span>') + '</td>' +
+            '<td class="nw mut">' + (inf.upd ? fmtD(inf.upd) : '—') + '</td></tr>'; }).join('') + (!col && !xs.length ? '<tr><td colspan="12" class="empty" style="padding:12px 14px">No projects in this bucket yet.</td></tr>' : ''));
+    }).join('') + '</tbody></table></div></section>' +
+    '<p class="hint" style="margin-top:10px">Health: <b>Off track</b> = project delayed, 3+ overdue tasks, or a High/Critical task overdue · <b>At risk</b> = any overdue or blocked task · override it on the project.</p>';
+  }
+  return h + drawer();
+}
+function drawer(){
+  const d = ui.drawer; if (!d) return '';
+  let body = '';
+  if (d === 'buckets') {
+    body = '<header class="dh"><h2>Manage buckets</h2><button class="icon" data-a="dclose" aria-label="Close">✕</button></header><div class="db">' +
+      '<p class="hint">Buckets group projects by theme, stakeholder or programme. Deleting a bucket moves its projects to the first remaining bucket.</p>' +
+      S.buckets.map((b, i) => '<div class="bed" data-b="' + esc(b.id) + '"><div class="bedr"><span class="dot" style="--c:' + esc(b.color) + '"></span><input data-bf="name" value="' + esc(b.name) + '" aria-label="Bucket name"><button class="icon" data-a="bup" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button><button class="icon" data-a="bdn" aria-label="Move down"' + (i < S.buckets.length - 1 ? '' : ' disabled') + '>↓</button>' +
+        '<button class="icon" data-a="bdel" aria-label="Delete bucket">' + (ui.menu === 'bdel:' + b.id ? 'Sure?' : '✕') + '</button></div>' +
+        '<input data-bf="desc" value="' + esc(b.desc) + '" placeholder="Short description" aria-label="Description">' +
+        '<div class="sw">' + SWATCH.map(c => '<button type="button" data-a="bcol" data-c="' + c + '" aria-label="Colour" aria-pressed="' + (c === b.color) + '" style="background:' + c + '"></button>').join('') + '<span class="mut" style="font-size:12px;margin-left:auto">' + b.projects.length + ' project' + (b.projects.length === 1 ? '' : 's') + '</span></div></div>').join('') +
+      '<form class="add" data-a="addbucket" style="margin-top:14px"><input name="t" placeholder="New bucket name" aria-label="New bucket name"><button class="btn pri">Add bucket</button></form></div>';
+  } else if (d === 'new') {
+    body = '<header class="dh"><h2>New project</h2><button class="icon" data-a="dclose" aria-label="Close">✕</button></header><form class="db form" data-a="newproj" style="grid-template-columns:1fr 1fr">' +
+      '<label style="grid-column:1/-1">Project name<input name="name" required></label>' +
+      '<label>Bucket<select name="b">' + opt(S.buckets.map(b => [b.id, b.name]), ui.newB || S.buckets[0]?.id) + '</select></label><label>Project code<input name="code" placeholder="e.g. P11"></label>' +
+      '<label>Status<select name="status">' + opt(ST_PROJ, 'Planning') + '</select></label><label>Priority<select name="priority">' + opt(PRI, 'Medium') + '</select></label>' +
+      '<label>Owner<input name="owner" list="ownerlist"></label><label></label>' +
+      '<label>Start date<input type="date" name="start"></label><label>Target end date<input type="date" name="end"></label>' +
+      '<label style="grid-column:1/-1">Brief / objective<textarea name="brief"></textarea></label>' +
+      '<div style="grid-column:1/-1;display:flex;gap:8px"><button class="btn pri">Create project</button><button type="button" class="btn ghost" data-a="dclose">Cancel</button></div></form>';
+  } else {
+    const x = findP(d); if (!x) { ui.drawer = null; return ''; }
+    const p = x.p, inf = pInfo(p);
+    const open = p.items.filter(i => !closed(i)).sort((a, b) => (effDue(a) || '9999') < (effDue(b) || '9999') ? -1 : 1).slice(0, 8);
+    const wos = S.wos.filter(w => w.pid === p.id);
+    body = '<header class="dh"><div><small class="mut">' + esc(p.code) + ' · ' + esc(x.b.name) + '</small><h2>' + esc(p.name) + '</h2></div><button class="icon" data-a="dclose" aria-label="Close">✕</button></header>' +
+      '<div class="db" data-p="' + esc(p.id) + '"><div class="dst"><div>' + hBadge(inf.health) + '<small>health' + (p.health ? ' (set)' : ' (auto)') + '</small></div><div><b>' + inf.st.pct + '%</b><small>' + inf.st.d + '/' + inf.st.t + ' tasks</small></div><div><b' + (inf.over ? ' class="hotc"' : '') + '>' + inf.over + '</b><small>overdue</small></div><div><b>' + (inf.next ? fmtD(inf.next) : '—') + '</b><small>next deadline</small></div></div>' +
+      '<div class="fld"><label style="grid-column:1/-1">Project name<input data-pf="name" value="' + esc(p.name) + '"></label>' +
+      '<label>Bucket<select data-pf="move">' + opt(S.buckets.map(b => [b.id, b.name]), x.b.id) + '</select></label><label>Code<input data-pf="code" value="' + esc(p.code) + '"></label>' +
+      '<label>Status<select data-pf="status">' + opt(ST_PROJ, p.status) + '</select></label><label>Priority<select data-pf="priority">' + opt(PRI, p.priority) + '</select></label>' +
+      '<label>Health<select data-pf="health"><option value="">Auto (' + esc(inf.auto) + ')</option>' + opt(HEALTH.filter(hh => hh !== 'Complete' || true), p.health) + '</select></label><label>Owner<input data-pf="owner" value="' + esc(p.owner) + '" list="ownerlist" placeholder="To be updated"></label>' +
+      '<label>Start date<input type="date" data-pf="start" value="' + esc(p.start || '') + '"></label><label>Target end date<input type="date" data-pf="end" value="' + esc(p.end || '') + '"></label>' +
+      '<label style="grid-column:1/-1">Brief / objective<textarea data-pf="brief">' + esc(p.brief) + '</textarea></label>' +
+      '<label style="grid-column:1/-1">Notes, risks & next steps<textarea data-pf="note">' + esc(p.note) + '</textarea></label></div>' +
+      '<h3 class="dsec">Open tasks <small>' + inf.open + '</small></h3>' +
+      (open.length ? '<ul class="dtl">' + open.map(i => { const dl = daysLeft(i); return '<li data-kind="task" data-id="' + esc(i.id) + '"><input type="checkbox" data-a="taskdone" aria-label="Mark done: ' + esc(i.t) + '"><span><b>' + esc(i.t) + '</b><small>' + tid(i) + ' · ' + esc(i.s) + (member(i.who) ? ' · ' + esc(member(i.who).name) : '') + (dl === null ? '' : dl < 0 ? ' · <span class="hotc">' + -dl + 'd late</span>' : ' · due ' + fmtD(effDue(i))) + '</small></span></li>'; }).join('') + '</ul>' : '<p class="empty">No open tasks.</p>') +
+      '<form class="add" data-a="additem" style="margin-top:8px"><input name="t" placeholder="Add a task to this project" aria-label="New task"><button class="btn">Add</button></form>' +
+      '<div class="dbtn"><button class="btn ghost" data-a="projtasks">All tasks →</button><button class="btn ghost" data-a="projgantt">Gantt →</button></div>' +
+      '<h3 class="dsec">Work orders <small>' + wos.length + '</small></h3>' +
+      (wos.length ? '<ul class="dtl">' + wos.map(w => '<li><span><b>' + esc(w.no) + ' · ' + inr(woTotal(w)) + '</b><small>' + esc(w.vendor || '') + ' · ' + esc(w.status) + ' · ' + Math.round(woTotal(w) ? woInvoiced(w) / woTotal(w) * 100 : 0) + '% invoiced</small></span></li>').join('') + '</ul>' : '<p class="empty">No work orders linked.</p>') +
+      '<div class="dbtn" style="margin-top:22px;border-top:1px solid var(--rule);padding-top:14px"><button class="btn danger" data-a="pdel">' + (ui.menu === 'pdel:' + p.id ? 'Click again to delete project and its tasks' : 'Delete project') + '</button></div></div>';
+  }
+  return '<div class="scrim" data-a="dclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Details">' + body + '</aside>' +
+    '<datalist id="ownerlist">' + [...new Set([...S.team.map(m => m.name), ...allP().map(y => y.p.owner).filter(Boolean)])].map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>';
 }
 
 // ================= TASKS
@@ -689,12 +868,14 @@ function pSettings(){
 
 // ---------- render
 function render(){
+  const dsc = document.querySelector('.drawer .db')?.scrollTop || 0;
   renderNav();
   const fn = { home: pHome, today: pToday, portfolio: pPortfolio, tasks: pTasks, timeline: pTimeline, workorders: pWOs, invoices: pInvoices, team: pTeam, settings: pSettings }[ui.page] || pHome;
   $('#main').innerHTML = fn() + '<datalist id="vendorlist">' + [...new Set([...S.vendors, ...S.wos.map(w => w.vendor), ...S.invs.map(v => v.vendor)].filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>';
   ui.msg = ''; paintSave(); persistUI();
+  const db = document.querySelector('.drawer .db'); if (db && dsc) db.scrollTop = dsc;
 }
-function go(page){ ui.page = page; ui.q = ''; $('#q').value = ''; ui.menu = null; history.replaceState(null, '', '#' + page); render(); window.scrollTo(0, 0); }
+function go(page){ ui.drawer = null; ui.page = page; ui.q = ''; $('#q').value = ''; ui.menu = null; history.replaceState(null, '', '#' + page); render(); window.scrollTo(0, 0); }
 
 // ---------- events
 document.addEventListener('click', e => {
@@ -704,14 +885,20 @@ document.addEventListener('click', e => {
   const two = (key, fn) => { if (ui.menu !== key) { ui.menu = key; render(); return; } ui.menu = null; commit(fn); };
   switch (a) {
     // portfolio
-    case 'ptoggle': { const pid = pc.dataset.p; ui.open.has(pid) ? ui.open.delete(pid) : ui.open.add(pid); render(); break; }
-    case 'bmenu': ui.menu = ui.menu === 'b:' + bk.dataset.b ? null : 'b:' + bk.dataset.b; render(); break;
-    case 'bcol': commit(() => { S.buckets.find(x => x.id === bk.dataset.b).color = t.dataset.c; }); break;
-    case 'bdel': { const bid = bk.dataset.b; if (S.buckets.length < 2) return; two('bdel:' + bid, () => { const i = S.buckets.findIndex(x => x.id === bid), [b] = S.buckets.splice(i, 1); S.buckets[0].projects.push(...b.projects); }); break; }
-    case 'pdel': { const pid = pc.dataset.p; two('pdel:' + pid, () => { const x = findP(pid); x.b.projects = x.b.projects.filter(p => p.id !== pid); }); break; }
-    case 'projtasks': ui.tf = { proj: pc.dataset.p, who:'', st:'', pri:'', pend:'', due:'', group:'project' }; go('tasks'); break;
-    case 'projgantt': ui.gp = pc.dataset.p; go('timeline'); break;
-    case 'gotoproj': ui.open.add(t.dataset.p); go('portfolio'); document.querySelector('.pc[data-p="' + CSS.escape(t.dataset.p) + '"]')?.scrollIntoView({ block: 'center' }); break;
+    case 'drawer': ui.drawer = t.dataset.d; ui.newB = t.dataset.b || ''; ui.menu = null; render(); break;
+    case 'dclose': ui.drawer = null; ui.menu = null; render(); break;
+    case 'pv': ui.pv = t.dataset.v; render(); break;
+    case 'pfh': ui.pfl.h = ui.pfl.h === t.dataset.h ? '' : t.dataset.h; render(); break;
+    case 'pfclear': ui.pfl = { h:'', st:'', pri:'', own:'' }; ui.q = ''; $('#q').value = ''; render(); break;
+    case 'pcol': { const b = t.dataset.b; ui.pcol.has(b) ? ui.pcol.delete(b) : ui.pcol.add(b); render(); break; }
+    case 'bcol': { const bid = t.closest('[data-b]').dataset.b; commit(() => { S.buckets.find(x => x.id === bid).color = t.dataset.c; }); break; }
+    case 'bup': case 'bdn': { const bid = t.closest('[data-b]').dataset.b, i = S.buckets.findIndex(x => x.id === bid), j = a === 'bup' ? i - 1 : i + 1;
+      if (j < 0 || j >= S.buckets.length) return; commit(() => { const [b] = S.buckets.splice(i, 1); S.buckets.splice(j, 0, b); }); break; }
+    case 'bdel': { const bid = t.closest('[data-b]').dataset.b; if (S.buckets.length < 2) return; two('bdel:' + bid, () => { const i = S.buckets.findIndex(x => x.id === bid), [b] = S.buckets.splice(i, 1); S.buckets[0].projects.push(...b.projects); }); break; }
+    case 'pdel': { const pid = t.closest('[data-p]').dataset.p; two('pdel:' + pid, () => { const x = findP(pid); x.b.projects = x.b.projects.filter(p => p.id !== pid); ui.drawer = null; }); break; }
+    case 'projtasks': { const pid = t.closest('[data-p]').dataset.p; ui.drawer = null; ui.tf = { proj: pid, who:'', st:'', pri:'', pend:'', due:'', group:'project' }; go('tasks'); break; }
+    case 'projgantt': { const pid = t.closest('[data-p]').dataset.p; ui.drawer = null; ui.gp = pid; go('timeline'); break; }
+    case 'gotoproj': go('portfolio'); ui.drawer = t.dataset.p; render(); break;
     case 'taskdone': { const x = findI(id); commit(() => setStatus(x.i, t.checked ? 'Done' : 'In progress')); break; }
     // tasks
     case 'texp': ui.topen.has(id) ? ui.topen.delete(id) : ui.topen.add(id); render(); break;
@@ -767,9 +954,11 @@ document.addEventListener('change', e => {
   if (t.dataset.wfl) { ui.wf[t.dataset.wfl] = t.value; render(); return; }
   if (t.dataset.vfl) { ui.vf[t.dataset.vfl] = t.value; render(); return; }
   if (t.dataset.mf) { const m = member(t.dataset.m); if (m) commit(() => { m.role = t.value.trim(); }); return; }
-  if (t.dataset.pf) { const pc = t.closest('.pc'), x = findP(pc.dataset.p), f = t.dataset.pf, v = t.value.trim();
-    if (f === 'move') { commit(() => { x.b.projects = x.b.projects.filter(p => p !== x.p); S.buckets.find(b => b.id === t.value).projects.push(x.p); }); return; }
-    if (f === 'name' && !v) { render(); return; } if (x.p[f] !== v) commit(() => { x.p[f] = v; }); return; }
+  if (t.dataset.pfl) { ui.pfl[t.dataset.pfl] = t.value; render(); return; }
+  if (t.dataset.bf) { const b = S.buckets.find(x => x.id === t.closest('[data-b]').dataset.b), v = t.value.trim(); if (!b || (t.dataset.bf === 'name' && !v) || b[t.dataset.bf] === v) { render(); return; } commit(() => { b[t.dataset.bf] = v; }); return; }
+  if (t.dataset.pf) { const x = findP(t.closest('[data-p]').dataset.p), f = t.dataset.pf, v = t.value.trim(); if (!x) return;
+    if (f === 'move') { if (t.value === x.b.id) return; commit(() => { x.b.projects = x.b.projects.filter(p => p !== x.p); S.buckets.find(b => b.id === t.value).projects.push(x.p); }); return; }
+    if (f === 'name' && !v) { render(); return; } if ((x.p[f] || '') !== v) commit(() => { x.p[f] = v; }); return; }
   const f = t.dataset.f, row = t.closest('[data-kind]'); if (!f || !row) return;
   const kind = row.dataset.kind, id = row.dataset.id; let v = t.value;
   if (kind === 'td') return; // project picker on Today rows is read when logging
@@ -791,11 +980,10 @@ document.addEventListener('submit', e => {
     case 'tdadd': { const t = val('t'); if (!t) return; if (val('pid')) ui.lastProj = val('pid');
       commit(() => { S.today.push({ id: uid('d'), t, date: today(), pid: val('pid'), who: val('who'), done: false, doneAt: '', task: '' }); });
       document.querySelector('form[data-a=tdadd] input[name=t]')?.focus(); break; }
-    case 'additem': { const t = val('t'); if (!t) return; const x = findP(fm.closest('.pc').dataset.p); commit(() => { x.p.items.push(newItem(x.p, { t })); }); break; }
-    case 'addproj': { const t = val('t'); if (!t) return; const b = S.buckets.find(x => x.id === fm.closest('.bk').dataset.b), id = uid('p');
-      commit(() => { b.projects.push({ id, code: 'NEW', name: t, status: 'To validate', priority: 'Medium', owner: '', note: '', brief: '', items: [] }); ui.open.add(id); }); break; }
+    case 'additem': { const t = val('t'); if (!t) return; const x = findP(fm.closest('[data-p]').dataset.p); commit(() => { x.p.items.push(newItem(x.p, { t })); }); document.querySelector('form[data-a=additem] input')?.focus(); break; }
+    case 'newproj': { const name = val('name'); if (!name) return; const b = S.buckets.find(x => x.id === val('b')) || S.buckets[0], id = uid('p');
+      commit(() => { b.projects.push({ id, code: val('code') || 'NEW', name, status: val('status') || 'Planning', priority: val('priority') || 'Medium', owner: val('owner'), note: '', brief: val('brief'), start: val('start'), end: val('end'), health: '', items: [] }); ui.drawer = id; }); break; }
     case 'addbucket': { const t = val('t'); if (!t) return; commit(() => { S.buckets.push({ id: uid('b'), name: t, desc: '', color: SWATCH[S.buckets.length % SWATCH.length], projects: [] }); }); break; }
-    case 'bsave': { const b = S.buckets.find(x => x.id === fm.closest('.bk').dataset.b); commit(() => { if (val('n')) b.name = val('n'); b.desc = val('d'); ui.menu = null; }); break; }
     case 'addtask': { const t = val('t'), x = findP(val('p')); if (!t || !x) return; ui.lastProj = x.p.id;
       commit(() => { const it = newItem(x.p, { t, who: val('who'), pri: val('pri'), s: val('s'), start: val('start'), due: val('due'), pend: val('pend') }); if (it.s === 'Done') setStatus(it, 'Done'); x.p.items.push(it); });
       document.querySelector('form[data-a=addtask] input[name=t]')?.focus(); break; }
@@ -809,13 +997,15 @@ document.addEventListener('submit', e => {
     case 'setlists': { const sp = s => [...new Set(s.split(',').map(x => x.trim()).filter(Boolean))]; commit(() => { const p = sp(val('pend')); if (p.length) S.pend = p; S.vendors = sp(val('vendors')); }); break; }
   }
 });
-// drag projects between buckets
+// drag projects between buckets (board view)
 let drag = null;
-document.addEventListener('dragstart', e => { const li = e.target.closest?.('.pc'); if (!li) return; drag = li.dataset.p; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', drag); } catch (x) {} });
-document.addEventListener('dragover', e => { const bk = e.target.closest('.bk[data-b]'); if (!drag || !bk) return; e.preventDefault(); document.querySelectorAll('.bk.drop').forEach(x => x !== bk && x.classList.remove('drop')); bk.classList.add('drop'); });
-document.addEventListener('drop', e => { const bk = e.target.closest('.bk[data-b]'); if (!drag || !bk) return; e.preventDefault(); const pid = drag; drag = null; const src = findP(pid), dst = S.buckets.find(x => x.id === bk.dataset.b);
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('.kcard'); if (!c) return; drag = c.dataset.p; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', drag); } catch (x) {} });
+document.addEventListener('dragover', e => { const k = e.target.closest?.('.kcol[data-b]'); if (!drag || !k) return; e.preventDefault(); document.querySelectorAll('.kcol.drop').forEach(x => x !== k && x.classList.remove('drop')); k.classList.add('drop'); });
+document.addEventListener('drop', e => { const k = e.target.closest?.('.kcol[data-b]'); if (!drag || !k) return; e.preventDefault(); const pid = drag; drag = null; const src = findP(pid), dst = S.buckets.find(x => x.id === k.dataset.b);
   if (!src || src.b === dst) { render(); return; } commit(() => { src.b.projects = src.b.projects.filter(p => p.id !== pid); dst.projects.push(src.p); }); });
-document.addEventListener('dragend', () => { drag = null; document.querySelectorAll('.bk.drop').forEach(x => x.classList.remove('drop')); });
+document.addEventListener('dragend', () => { drag = null; document.querySelectorAll('.kcol.drop').forEach(x => x.classList.remove('drop')); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.drawer) { ui.drawer = null; ui.menu = null; render(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.kcard[role=button]')) { e.preventDefault(); e.target.click(); } });
 
 $('#q').addEventListener('input', e => { ui.q = e.target.value.trim(); const pos = e.target.selectionStart; render(); $('#q').focus(); try { $('#q').setSelectionRange(pos, pos); } catch (x) {} });
 $('#undo').onclick = () => { if (!hist.length) return; S = norm(JSON.parse(hist.pop())); markDirty(); render(); };

@@ -8,7 +8,7 @@ A single-page project-management workspace for NABL digital projects. It needs n
 |---|---|---|
 | Plan | Overview | Key figures, completion by bucket, task status mix, team workload, overdue and due-this-week tasks, commercial snapshot, watchlist |
 | Plan | Today | Daily to-do list. Finished items can be logged into the task register in one click (**Log to task list**); open register tasks can be pulled into today's list |
-| Delivery | Portfolio | Projects grouped into buckets. Drag cards between buckets; add buckets, projects and tasks |
+| Delivery | Portfolio | Portfolio view grouped by bucket: health (RAG) summary, table view (health, status, priority, owner, progress, open/overdue tasks, next deadline, timeline, contract value, last update) and board view with drag-and-drop between buckets. Each project opens in a side panel for editing; buckets are managed in one panel |
 | Delivery | Tasks | Task register: assignee, priority, status, start, due, revised due, % complete, pending from, blocker, next action; filters, grouping and sorting |
 | Delivery | Gantt timeline | Project-wise Gantt chart (weeks / months / quarters) with today line, progress shading, overdue outlines and milestones. Dates are editable in the grid |
 | Commercials | Work orders | WO/PO register: value with GST, validity, invoiced, paid, balance and % utilised |
