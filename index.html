@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NABL PMO workspace</title>
+<meta name="claude:search" content="A standalone project-management workspace for NABL digital projects with a left sidebar of pages: overview dashboard, a daily Today to-do list that logs finished items into the task register, portfolio buckets board, task register with assignees, priorities, dates and pendency, a project-wise Gantt timeline, work-order (WO/PO) tracking and vendor invoice and payment tracking with ageing, plus team workload. Styled like Jira, Asana or MS Project in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="st">:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#ffffff,#211f1c);--ink:light-dark(#141414,#efece7);--mut:light-dark(#5f5a53,#a39d94);--rule:light-dark(#d9d4cc,#38342f);--soft:light-dark(#f3f1ed,#2a2724);--br:#c8371e;--side:#171513;--sink:#efece7;--teal:#1f6f78;--och:#d9a520;--wk:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.04))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--sink);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:18px 12px;gap:14px;overflow-y:auto}
+.brand{padding:4px 10px 10px;border-bottom:1px solid #34302b}
+.brand b{display:block;font-size:19px;letter-spacing:-.01em}.brand small{color:#a39d94;font-size:13px}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;border:0;background:none;color:#cfc9c0;text-align:left;padding:10px 10px;border-radius:8px;min-height:44px;font-weight:500;font-size:15px}
+.nav button:hover{background:#26231f;color:#fff}
+.nav button[aria-current=page]{background:var(--br);color:#fff;font-weight:600}
+.nav svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .bdg{margin-left:auto;font-size:12px;font-weight:700;background:#34302b;color:#fff;border-radius:10px;padding:1px 8px}
+.nav button[aria-current=page] .bdg{background:rgba(0,0,0,.25)}
+.nav .sec{font-size:12px;color:#7d776f;padding:12px 10px 4px;font-weight:600}
+.sidefoot{margin-top:auto;display:grid;gap:8px;padding:10px;border-top:1px solid #34302b;font-size:13px;color:#a39d94}
+.sidefoot .dirty{color:#ffb4a3;font-weight:600}
+.sidefoot div{display:flex;gap:8px}
+.sbtn{flex:1;border:1px solid #4a453f;background:none;color:#efece7;border-radius:8px;min-height:40px;font-weight:600}
+.sbtn.pri{background:var(--br);border-color:var(--br)}
+.sbtn:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;height:auto;z-index:20;flex-direction:row;align-items:center;padding:8px;gap:8px;overflow-x:auto}.brand,.nav .sec{display:none}.nav{display:flex}.nav{flex:none}.nav button{white-space:nowrap;padding:8px 10px;flex:none}.sidefoot{margin:0;border:0;padding:0;flex-direction:row;display:flex;align-items:center}.sidefoot>span{display:none}}
+.mainc{padding:0 28px 60px;max-width:1500px;width:100%}
+@media(max-width:600px){.mainc{padding:0 14px 40px}}
+.pg{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding:26px 0 18px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.pg>div:first-child{flex:1 1 420px}
+.pg h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.pg p{margin:0;color:var(--mut);font-size:14px}
+.pg input{min-height:44px;width:260px;max-width:100%;border:1px solid var(--rule);background:var(--pan);border-radius:8px;padding:0 12px;font-size:16px}
+.card{background:var(--pan);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.card h3{margin:0 0 3px;font-size:18px;line-height:1.25}
+.card .hint,.hint{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:var(--pan);border:1px solid var(--rule);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.kpis div{padding:14px 16px;border-right:1px solid var(--rule)}
+.kpis b{display:block;font-size:28px;line-height:1.1;font-weight:700}
+.kpis span{font-size:13px;color:var(--mut)}
+.kpis .hot b{color:var(--br)}
+.btn{min-height:40px;border:1.5px solid var(--ink);background:var(--pan);border-radius:8px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.btn.pri{background:var(--br);border-color:var(--br);color:#fff}
+.btn.sm{min-height:32px;padding:3px 10px;font-size:13px}
+.btn.ghost{border-color:var(--rule)}
+.danger{color:var(--br);border-color:var(--br)}
+.icon{border:0;background:none;min-width:36px;min-height:36px;border-radius:8px;font-size:16px;color:var(--mut)}
+.icon:hover{background:var(--soft);color:var(--ink)}
+.lk{border:0;background:none;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;color:inherit}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink));flex:none;vertical-align:baseline;margin-right:6px}
+.meter{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;flex:1}
+.meter i{display:block;height:100%;background:var(--c,var(--ink))}
+.pbar{display:flex;align-items:center;gap:8px;font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;border:1px solid var(--rule);white-space:nowrap}
+.s-done{background:var(--ink);color:var(--bg);border-color:var(--ink)}.s-prog{background:var(--teal);color:#fff;border-color:var(--teal)}
+.s-uat{background:#f2c14e;color:#3a2a00;border-color:#f2c14e}.s-hold{background:var(--soft);color:var(--mut)}
+.s-late{background:var(--br);color:#fff;border-color:var(--br)}.s-val{border-style:dashed;color:var(--mut)}
+.p-High,.p-Critical{color:var(--br);border-color:var(--br)}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:10px;align-items:end}
+.form label,.flt label,.fld label{display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
+.form .w2{grid-column:span 2}@media(max-width:520px){.form .w2{grid-column:auto}}
+.form input,.form select,.form textarea,.flt select,.fld input,.fld select,.fld textarea{min-height:42px;border:1px solid var(--rule);background:var(--pan);border-radius:8px;padding:0 10px;font-size:16px;width:100%}
+.fld textarea,.form textarea{padding:8px 10px;min-height:60px;resize:vertical}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.flt label{flex:1 1 140px}.flt .cnt{font-size:13px;color:var(--mut);margin-left:auto;align-self:center}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+.t th button{border:0;background:none;padding:0;font:inherit;color:inherit;min-height:28px}
+.t td{border-bottom:1px solid var(--rule);padding:4px 6px;vertical-align:middle}
+.t .n{text-align:right;white-space:nowrap}
+.cell{width:100%;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px;font-size:14.5px;min-height:36px}
+.cell:hover,.cell:focus{border-color:var(--rule);background:var(--pan)}
+select.cell{padding:4px 2px}input[type=date].cell{width:146px}input[type=number].cell{text-align:right}
+.t .id{font-size:12px;color:var(--mut);white-space:nowrap;font-weight:600}
+.t tr.gh td{background:var(--soft);font-weight:700;padding:10px 8px}
+.t tr.gh small{font-weight:500;color:var(--mut);margin-left:8px}
+.t tr.late>td{background:color-mix(in srgb,#c8371e 8%,var(--pan))}
+.t tr.soon>td{background:color-mix(in srgb,#f2c14e 15%,var(--pan))}
+.t tr.dn .cell{color:var(--mut)}.t tr.dn input[data-tf=t]{text-decoration:line-through}
+.t tr.det>td{background:var(--soft);padding:10px 8px 14px}
+.dl{font-size:13px;font-weight:600;white-space:nowrap}.dl.l{color:var(--br)}.dl.s{color:#9a6400}.dl.m{color:var(--mut);font-weight:500}
+.up{font-size:12px;color:var(--mut);white-space:nowrap}.up.stale{color:var(--br);font-weight:600}
+.hotc{color:var(--br);font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.brow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.brow .lab{display:flex;align-items:center;font-weight:600}
+.mix{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--soft)}.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--k);vertical-align:-1px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px;display:grid;gap:2px}
+.list small{color:var(--mut)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;align-items:start}
+.bk{background:var(--pan);border-radius:12px;border:1px solid var(--rule);display:flex;flex-direction:column}
+.bk.drop{outline:2px dashed var(--c);outline-offset:2px}
+.bkh{padding:14px 14px 10px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--c) 10%,var(--pan));border-radius:12px 12px 0 0}
+.bkh .r{display:flex;gap:8px;align-items:center}.bkh h2{font-size:18px;line-height:1.2;margin:0;flex:1}
+.bkh p{margin:3px 0 10px;font-size:13px;color:var(--mut)}
+.mrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent}.sw button[aria-pressed=true]{border-color:var(--ink)}
+.pj{list-style:none;margin:0;padding:8px;display:grid;gap:8px}
+.pc{border:1px solid var(--rule);border-radius:10px;background:var(--pan)}.pc[draggable=true]{cursor:grab}.pc.open{border-color:var(--ink)}
+.ph{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:11px 12px 10px;text-align:left;width:100%;border:0;background:none}
+.ph .nm{font-weight:600;font-size:15px;line-height:1.3}.ph .cd{font-size:12px;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.pm{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+.pbody{padding:0 12px 12px;display:grid;gap:10px}
+.fld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.items li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.items li.dn .tx{text-decoration:line-through;color:var(--mut)}
+.items input[type=checkbox],.td input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.items .tx small{display:block;color:var(--mut);font-size:12px}
+.add{display:flex;gap:8px}.add input{flex:1;min-height:42px;border:1px solid var(--rule);background:var(--pan);border-radius:8px;padding:0 10px;font-size:16px}
+.addp{padding:4px 8px 12px}
+.newb{border:2px dashed var(--rule);background:none;padding:16px}
+.today{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.today{grid-template-columns:minmax(0,1fr)}}
+.td{list-style:none;margin:0;padding:0}
+.td li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.td li.dn .tt{text-decoration:line-through;color:var(--mut)}
+.td .tt{font-size:15px;font-weight:500}.td small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;text-decoration:none}
+.td .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.logged{font-size:12px;font-weight:600;color:var(--teal)}
+.dayhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dayhead b{font-size:22px}.dayhead span{color:var(--mut);font-size:14px}
+.prog{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--ink)}
+.gctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:40px;font-weight:600}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gw{overflow:auto;max-height:72vh;border:1px solid var(--rule);border-radius:10px;background:var(--pan)}
+.gin{position:relative}
+.gr{display:flex;border-bottom:1px solid var(--rule);min-height:40px}
+.gr.hd{position:sticky;top:0;z-index:6;background:var(--pan);min-height:0}
+.gl{position:sticky;left:0;z-index:4;flex:none;width:var(--glw);background:var(--pan);border-right:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 96px 132px 132px 44px;align-items:center;font-size:13px}
+.gl>*{padding:2px 6px}
+.gr.sum .gl,.gr.sum .gt{background:var(--soft)}
+.gr.sum .gl{font-weight:700}
+.gl .nm{display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gl .nm span{overflow:hidden;text-overflow:ellipsis}
+.gl input[type=date].cell{width:126px;font-size:13px;padding:4px}
+.gl .sub{padding-left:22px;color:var(--ink);font-weight:400}
+.gt{position:relative;flex:none;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:var(--wkw) 100%}
+.gt.wkend{background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),linear-gradient(to right,transparent calc(var(--d) * 5),var(--wk) calc(var(--d) * 5));background-size:var(--wkw) 100%,var(--wkw) 100%}
+.ghead{position:relative;flex:none;font-size:11.5px;color:var(--mut)}
+.ghead .m{position:absolute;top:0;height:22px;border-left:1px solid var(--rule);padding:3px 6px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden}
+.ghead .w{position:absolute;top:22px;height:20px;border-left:1px solid var(--rule);padding:2px 4px;white-space:nowrap}
+.bar{position:absolute;top:9px;height:22px;border-radius:5px;background:#8a847b;color:#fff;font-size:11.5px;font-weight:600;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;cursor:pointer;border:0;text-align:left}
+.bar .pf{position:absolute;inset:0 auto 0 0;background:rgba(0,0,0,.28)}
+.bar span{position:relative}
+.bar.b-prog{background:var(--teal)}.bar.b-done{background:var(--ink);color:var(--bg)}.bar.b-uat{background:#e0b030;color:#2a1e00}
+.bar.b-late{background:var(--br)}.bar.b-hold{background:#b9b3aa;color:#2b2824}.bar.b-val{background:transparent;border:1.5px dashed #8a847b;color:var(--ink)}
+.bar.over{box-shadow:0 0 0 2px var(--br)}
+.bar.sumbar{top:14px;height:12px;background:var(--ink);border-radius:2px}
+.bar.sumbar .pf{background:var(--br)}
+.blab{position:absolute;top:11px;font-size:12px;color:var(--mut);white-space:nowrap}
+.ms{position:absolute;top:12px;width:16px;height:16px;transform:rotate(45deg);background:var(--br);border:0;padding:0}
+.tline{position:absolute;top:0;bottom:0;width:2px;background:var(--br);z-index:3;pointer-events:none}
+.tline::after{content:"Today";position:absolute;top:2px;left:4px;font-size:10.5px;font-weight:700;color:var(--br);background:var(--pan);padding:0 3px}
+.money{font-variant-numeric:tabular-nums}
+.age{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.age div{background:var(--soft);border-radius:8px;padding:10px}
+.age b{display:block;font-size:20px}.age span{font-size:12px;color:var(--mut)}
+.age .hot b{color:var(--br)}
+</style>
+</head>
+<body>
+<template id="shell"><div class="app"><aside class="side" aria-label="Main navigation"><div class="brand"><b>NABL PMO</b><small>Digital projects workspace</small></div><nav class="nav" id="nav"></nav>
+<div class="sidefoot"><span id="saveSt" role="status"></span><div><button class="sbtn" id="undo" disabled>Undo</button><button class="sbtn pri" id="saveBtn" hidden>Save now</button></div></div></aside>
+<div class="mainc"><header class="pg"><div><h1 id="h1">NABL PMO workspace</h1><p id="sub">Loading…</p></div><input id="q" type="search" aria-label="Search" hidden></header><main id="main"></main></div></div></template>
+<div id="root"></div>
+<script type="application/json" id="data">{"v": 3, "asOf": "10 Dec 2026", "seq": 300, "buckets": [{"id": "b1", "name": "Website & Lab Discovery", "desc": "Public website, Find My Lab, SEO, content and site security", "color": "#c8371e", "projects": [{"id": "p01", "code": "P01", "name": "NABL New Website", "status": "Live / post go-live", "priority": "Medium", "owner": "", "note": "Website went live 22 Oct 2026; post go-live work continues.", "brief": "Revamp and maintain NABL's website, improve user experience, search functionality, integrations and overall website performance.", "items": [{"id": "i1", "t": "Website Go-Live", "s": "Done", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 100, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": "2026-10-22"}, {"id": "i2", "t": "Find My Lab – Lab Search Enhancements", "s": "To validate", "n": "Includes: Keyword-based search functionality; Search filters and validation; Lab business contact details and contact information; Data accuracy, latitude and longitude corrections", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i3", "t": "SEO and website keyword optimisation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i4", "t": "Website analytics and engagement dashboard", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i5", "t": "Security testing and vulnerability assessment", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i6", "t": "Security audit observations and remediation", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i7", "t": "Digital training module integration", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i8", "t": "Website content and document updates", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i9", "t": "Website maintenance and enhancement requests", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i10", "t": "RDS/database integration", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i11", "t": "API integrations", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i12", "t": "Ad hoc feature enhancements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i13", "t": "Website UAT and issue resolution", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i14", "t": "Vendor coordination and documentation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i15", "t": "Website AMC and support activities", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}]}, {"id": "b2", "name": "Core Portal Platform", "desc": "New portal workflows, legacy transition, GST API, migration, AMC", "color": "#1f6f78", "projects": [{"id": "p02", "code": "P02", "name": "NABL New Portal", "status": "In progress", "priority": "Medium", "owner": "", "note": "Upfront Payment Module is live.", "brief": "Development, enhancement and maintenance of the new NABL portal, including application workflows, dashboards, integrations and automation.", "items": [{"id": "i16", "t": "Bulk Scope Upload", "s": "To validate", "n": "Includes: Bulk upload functionality; Data validation; Error handling; Testing and UAT", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i17", "t": "Surveillance Process Flow", "s": "To validate", "n": "Includes: Workflow finalisation; Development; Testing; Deployment and validation", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i18", "t": "CEO Dashboard", "s": "To validate", "n": "Includes: Application monitoring; Pending application overview; Performance KPIs; Top performer tracking", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i19", "t": "DO Dashboard", "s": "To validate", "n": "Includes: Application allocation; Application tracking; Pending activities; User access and credentials", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i20", "t": "WhatsApp Integration", "s": "To validate", "n": "Includes: Meta business verification; Official business name and logo; Application-stage notification templates; API integration; Notification testing; Production deployment", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i21", "t": "GST API Migration", "s": "To validate", "n": "Includes: Migration from Protean eGov Technologies to Bharat Informatics; API testing; Error resolution; Production validation", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i22", "t": "Model Scope Revision for Testing Vertical", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i23", "t": "Upfront Payment Module – Live", "s": "Done", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 100, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i24", "t": "Portal Security Testing", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i25", "t": "Security Audit and Vulnerability Remediation", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i26", "t": "Portal UAT and Bug Resolution", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i27", "t": "Application Lifecycle Tracking", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i28", "t": "Old-to-New Portal Data Migration", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i29", "t": "Lab Contact Details and Business Information", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i30", "t": "Integration with Zoho Desk", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i31", "t": "Portal Enhancements and Ad Hoc Requirements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i32", "t": "Vendor Coordination and Technical Documentation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}, {"id": "p08", "code": "P08", "name": "NABL Portals – Old & New", "status": "In progress", "priority": "Medium", "owner": "", "note": "Staging environment created.", "brief": "Common portal infrastructure, transition, integration and maintenance activities.", "items": [{"id": "i33", "t": "Staging environment creation", "s": "Done", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 100, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i34", "t": "Old-to-new portal transition", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i35", "t": "GST API migration", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i36", "t": "Data migration and validation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i37", "t": "Portal testing", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i38", "t": "Change management", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i39", "t": "Common integrations", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i40", "t": "Technical documentation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i41", "t": "Vendor handover", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i42", "t": "AMC and support", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i43", "t": "Portal performance monitoring", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}]}, {"id": "b3", "name": "Dashboards & Regulatory Data", "desc": "Regulator-facing dashboards on QCI infrastructure", "color": "#3b4cca", "projects": [{"id": "p03", "code": "P03", "name": "NABL Regulator Dashboard", "status": "UAT sign-off pending", "priority": "High", "owner": "", "note": "UAT sign-off pending.", "brief": "Development of a regulator-specific dashboard with actual regulator data, hosted on QCI infrastructure.", "items": [{"id": "i44", "t": "Dashboard development", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i45", "t": "Actual regulator data integration", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i46", "t": "QCI server hosting", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i47", "t": "New RDS connectivity", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i48", "t": "Old portal data integration", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i49", "t": "Dashboard modifications based on leadership feedback", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i50", "t": "FSSAI demonstration", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i51", "t": "FSSAI feedback and modifications", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i52", "t": "UAT and sign-off", "s": "UAT / sign-off", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i53", "t": "Final deployment", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i54", "t": "Role-based access and data visibility", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}]}, {"id": "b4", "name": "New Platforms & Schemes", "desc": "Assessment portals and new-scheme onboarding (pipeline)", "color": "#b7791f", "projects": [{"id": "p04", "code": "P04", "name": "Integrated Assessment Portal – NABL", "status": "To validate", "priority": "Medium", "owner": "", "note": "Possible overlap with NABL Integrated Portal – keep separate until scope is consolidated.", "brief": "Develop a dedicated integrated assessment platform to streamline assessment-related processes.", "items": [{"id": "i55", "t": "Requirement gathering with NABL", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i56", "t": "Stakeholder consultations", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i57", "t": "BRD / FRD preparation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i58", "t": "End-to-end process flow", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i59", "t": "ST1 preparation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i60", "t": "Sprint planning", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i61", "t": "Prototype development", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i62", "t": "UI/UX finalisation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i63", "t": "Vendor coordination", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i64", "t": "Development milestones", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i65", "t": "Testing and UAT", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i66", "t": "Security testing", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i67", "t": "Production deployment", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i68", "t": "Training and handholding", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}, {"id": "p05", "code": "P05", "name": "NABL Integrated Portal", "status": "To validate", "priority": "Medium", "owner": "", "note": "Possible overlap with Integrated Assessment Portal – keep separate until scope is consolidated.", "brief": "Tracked separately from the Integrated Assessment Portal (P04) until the project scope and naming are consolidated.", "items": [{"id": "i69", "t": "Process flow", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i70", "t": "ST1", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i71", "t": "Sprint plan", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i72", "t": "Prototype / concept development", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i73", "t": "Requirement finalisation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i74", "t": "Stakeholder discussions", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}, {"id": "p06", "code": "P06", "name": "NABL New Scheme Onboarding – NARCO", "status": "Prototype / concept", "priority": "High", "owner": "", "note": "Priority High; at prototype / concept stage.", "brief": "Development of a modular platform for onboarding NARCO laboratories.", "items": [{"id": "i75", "t": "Requirement gathering", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i76", "t": "NABL discussions", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i77", "t": "Finance team discussions", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i78", "t": "PE team discussions", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i79", "t": "Process mapping", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i80", "t": "Proposal and scope finalisation", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i81", "t": "Prototype development", "s": "In progress", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i82", "t": "Commercial and financial approvals", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i83", "t": "Development planning", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i84", "t": "Integration requirements", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i85", "t": "Testing and deployment", "s": "To validate", "n": "", "who": "", "pri": "High", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}]}, {"id": "b5", "name": "External Integrations", "desc": "Integrations with other government platforms", "color": "#7a3e72", "projects": [{"id": "p07", "code": "P07", "name": "DGFT Lab Setu Integration", "status": "On hold", "priority": "Medium", "owner": "", "note": "On hold pending MoU between NABL and DGFT.", "brief": "Integration of NABL-accredited laboratory search functionality with DGFT's Lab Setu initiative.", "items": [{"id": "i86", "t": "API scope finalisation", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i87", "t": "MoU coordination", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU between NABL and DGFT", "blk": "MoU pending", "next": "", "upd": "", "done": ""}, {"id": "i88", "t": "NABL and DGFT stakeholder coordination", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i89", "t": "API integration", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i90", "t": "Data mapping", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i91", "t": "Testing", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i92", "t": "Production deployment", "s": "On hold", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "MoU", "blk": "", "next": "", "upd": "", "done": ""}]}]}, {"id": "b6", "name": "Engagement & Support", "desc": "Q-Mitra chatbot and other digital initiatives", "color": "#4a5568", "projects": [{"id": "p09", "code": "P09", "name": "NABL Q-Mitra / Q-Mitra 2.0", "status": "To validate", "priority": "Medium", "owner": "", "note": "", "brief": "Knowledge transfer, review and enhancement of the Q-Mitra chatbot into Q-Mitra 2.0 with NABL-specific improvements.", "items": [{"id": "i93", "t": "Knowledge transfer from existing team", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i94", "t": "Existing feature documentation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i95", "t": "Current WO and AMC review", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i96", "t": "Feature enhancement planning", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i97", "t": "New feature requirements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i98", "t": "User journey improvements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i99", "t": "NABL-specific chatbot enhancements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i100", "t": "Simplification of login", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i101", "t": "Integration with modular platform", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i102", "t": "UI/UX improvements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i103", "t": "Development plan and Gantt chart", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i104", "t": "Testing and deployment", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i105", "t": "Training and handover", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}, {"id": "p10", "code": "P10", "name": "NABL Other Digital Initiatives", "status": "To validate", "priority": "Medium", "owner": "", "note": "", "brief": "Flexible project bucket for future and ad hoc NABL digital initiatives.", "items": [{"id": "i106", "t": "Digital training and e-learning", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i107", "t": "Lab locator enhancements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i108", "t": "Website engagement analytics", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i109", "t": "WhatsApp automation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i110", "t": "Zoho Desk integration", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i111", "t": "New API integrations", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i112", "t": "Assessment automation", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i113", "t": "Portal enhancements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}, {"id": "i114", "t": "Ad hoc NABL leadership requirements", "s": "To validate", "n": "", "who": "", "pri": "Medium", "start": "", "due": "", "rdue": "", "pct": 0, "pend": "", "dep": "", "blk": "", "next": "", "upd": "", "done": ""}]}]}], "team": [{"id": "m1", "name": "Vikas Gothwal", "role": "Project Manager · IT Cell, QCI"}, {"id": "m2", "name": "Siddharth", "role": "IT SPOC – NABL · IT Cell, QCI"}], "pend": ["Vendor", "NABL", "QCI – IT", "QCI – Finance", "Management", "FSSAI", "DGFT", "Other"], "vendors": ["Bharat Informatics", "Protean eGov Technologies"], "wos": [], "invs": [], "today": []}</script>
+<script>{
+const CODE = document.currentScript.textContent;
+const STYLE0 = document.getElementById('st').textContent;
+const SHELL = document.getElementById('shell').innerHTML;
+const HEADMETA = document.head.querySelector('meta[name="claude:search"]').outerHTML;
+document.getElementById('root').innerHTML = SHELL;
+
+// ---------- constants
+const ST_ITEMS = ["To validate","Not started","In progress","In review","UAT / sign-off","Blocked","On hold","Delayed","Done","Cancelled"];
+const ST_PROJ = ["To validate","Planning","Prototype / concept","In progress","UAT sign-off pending","Live / post go-live","On hold","Delayed","Completed"];
+const PRI = ["Critical","High","Medium","Low"];
+const WO_ST = ["Draft","Approval pending","Issued","Active","Completed","Closed","Cancelled"];
+const INV_ST = ["Received","Under verification","Sent to Finance","Approved for payment","Paid","On hold","Rejected"];
+const SWATCH = ["#c8371e","#1f6f78","#3b4cca","#b7791f","#7a3e72","#4a5568","#0f766e","#9a3412","#1d4ed8","#57534e"];
+const SCOL = {"To validate":"#b9b3aa","Not started":"#8a847b","In progress":"#1f6f78","In review":"#e9a23b","UAT / sign-off":"#f2c14e","Blocked":"#7f1d1d","On hold":"#d8d3cb","Delayed":"#c8371e","Done":"#141414","Cancelled":"#ece8e2"};
+const I = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+const PAGES = [
+  ['sec','Plan'],
+  ['home','Overview',I('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>')],
+  ['today','Today',I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>')],
+  ['sec','Delivery'],
+  ['portfolio','Portfolio',I('<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>')],
+  ['tasks','Tasks',I('<path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>')],
+  ['timeline','Gantt timeline',I('<path d="M3 5h8M6 10h10M10 15h11M4 20h7"/>')],
+  ['sec','Commercials'],
+  ['workorders','Work orders',I('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>')],
+  ['invoices','Invoices',I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>')],
+  ['sec','Admin'],
+  ['team','Team',I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.5 4.6 4"/>')],
+  ['settings','Settings & data',I('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>')],
+];
+const PAGE_IDS = PAGES.filter(p => p[0] !== 'sec').map(p => p[0]);
+
+// ---------- utils
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d){ try { const v = localStorage.getItem('nablpmo:' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+                set(k, v){ try { localStorage.setItem('nablpmo:' + k, JSON.stringify(v)); } catch(e){} } };
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const dnum = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const dstr = n => { const d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return +d + ' ' + MON[+m - 1] + ' ' + y.slice(2); };
+const num = v => { const n = parseFloat(String(v).replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; };
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const inrS = n => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : n >= 1e5 ? '₹' + (n / 1e5).toFixed(2) + ' L' : inr(n);
+const opt = (arr, v, blank) => (blank !== undefined ? '<option value="">' + esc(blank) + '</option>' : '') + arr.map(o => { const [val, lab] = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(val) + '"' + (String(val) === String(v ?? '') ? ' selected' : '') + '>' + esc(lab) + '</option>'; }).join('');
+
+// ---------- state
+function norm(d){
+  d.v = 3; const ids = JSON.stringify(d).match(/"id":"[a-z]+(\d+)"/g) || []; d.seq = Math.max(d.seq || 0, ...ids.map(x => +x.replace(/\D/g, '')));
+  d.team = d.team || []; d.pend = d.pend || ['Vendor','NABL','QCI – IT','QCI – Finance','Management','Other'];
+  d.vendors = d.vendors || []; d.wos = d.wos || []; d.invs = d.invs || []; d.today = d.today || [];
+  const def = { n:'', who:'', pri:'Medium', start:'', due:'', rdue:'', pct:0, pend:'', dep:'', blk:'', next:'', upd:'', done:'' };
+  (d.buckets || (d.buckets = [])).forEach(b => { b.projects = b.projects || []; b.projects.forEach(p => { p.items = p.items || []; p.items.forEach(i => { for (const k in def) if (i[k] === undefined || i[k] === null) i[k] = def[k]; if (!i.s) i.s = 'Not started'; }); }); });
+  return d;
+}
+let S = norm(JSON.parse(document.getElementById('data').textContent));
+const STANDALONE = !(window.claude && window.claude.use);
+if (STANDALONE) { const saved = store.get('state', null); if (saved && Array.isArray(saved.buckets)) S = norm(saved); }
+const uid = p => p + (++S.seq);
+const isDone = s => s === 'Done';
+const closed = i => i.s === 'Done' || i.s === 'Cancelled';
+const allP = () => S.buckets.flatMap(b => b.projects.map(p => ({ b, p })));
+const allT = () => S.buckets.flatMap(b => b.projects.flatMap(p => p.items.map(i => ({ b, p, i }))));
+const findP = id => allP().find(x => x.p.id === id);
+const findI = id => allT().find(x => x.i.id === id);
+const member = id => S.team.find(m => m.id === id);
+const pname = id => findP(id)?.p.name || '';
+const tid = i => 'T-' + String(i.id).replace(/\D/g, '').padStart(3, '0');
+const effDue = i => i.rdue || i.due;
+const daysLeft = i => { const d = effDue(i); if (!d || closed(i)) return null; return dnum(d) - dnum(today()); };
+const stale = i => !closed(i) && i.upd && dnum(today()) - dnum(i.upd) > 7;
+const stats = p => { const its = p.items.filter(i => i.s !== 'Cancelled'), t = its.length, d = its.filter(i => isDone(i.s)).length; return { t, d, pct: t ? Math.round(d / t * 100) : 0 }; };
+const bStats = b => { let t = 0, d = 0; b.projects.forEach(p => { const s = stats(p); t += s.t; d += s.d; }); return { t, d, pct: t ? Math.round(d / t * 100) : 0 }; };
+const sClass = s => ({ 'Done':'s-done','Completed':'s-done','Live / post go-live':'s-done','Paid':'s-done','Closed':'s-done','In progress':'s-prog','Planning':'s-prog','Prototype / concept':'s-prog','Active':'s-prog','Issued':'s-prog','Approved for payment':'s-prog','UAT / sign-off':'s-uat','UAT sign-off pending':'s-uat','In review':'s-uat','Under verification':'s-uat','Sent to Finance':'s-uat','Approval pending':'s-uat','On hold':'s-hold','Not started':'s-hold','Cancelled':'s-hold','Received':'s-val','Draft':'s-val','Delayed':'s-late','Blocked':'s-late','Rejected':'s-late','To validate':'s-val' })[s] || 's-val';
+const chip = s => '<span class="chip ' + sClass(s) + '">' + esc(s) + '</span>';
+function setStatus(i, s){ i.s = s; if (s === 'Done') { i.pct = 100; if (!i.done) i.done = today(); } else { i.done = ''; if (i.pct === 100) i.pct = 90; } i.upd = today(); }
+function newItem(p, o){ return Object.assign({ id: uid('i'), t: '', s: 'Not started', n: '', who: '', pri: p.priority || 'Medium', start: '', due: '', rdue: '', pct: 0, pend: '', dep: '', blk: '', next: '', upd: today(), done: '' }, o); }
+const watchReason = p => { const s = stats(p), r = [];
+  if (p.status === 'Delayed') r.push('Delayed'); if (p.status === 'On hold') r.push('On hold');
+  if (p.status === 'UAT sign-off pending') r.push('Awaiting UAT sign-off');
+  if ((p.priority === 'High' || p.priority === 'Critical') && s.pct < 30) r.push(p.priority + ' priority, ' + s.pct + '% done');
+  const late = p.items.filter(i => { const d = daysLeft(i); return d !== null && d < 0; }).length; if (late) r.push(late + ' overdue task' + (late > 1 ? 's' : ''));
+  return r; };
+// commercials
+const woTotal = w => num(w.val) * (1 + num(w.gst) / 100);
+const invTotal = v => num(v.amt) * (1 + num(v.gst) / 100);
+const woInv = w => S.invs.filter(v => v.wo === w.id && v.status !== 'Rejected');
+const woInvoiced = w => woInv(w).reduce((a, v) => a + invTotal(v), 0);
+const woPaid = w => woInv(w).filter(v => v.status === 'Paid').reduce((a, v) => a + invTotal(v), 0);
+const invOpen = v => v.status !== 'Paid' && v.status !== 'Rejected';
+const invAge = v => invOpen(v) && (v.recv || v.date) ? dnum(today()) - dnum(v.recv || v.date) : null;
+const woDaysLeft = w => (w.end && ['Issued','Active'].includes(w.status)) ? dnum(w.end) - dnum(today()) : null;
+const woLabel = w => w ? (w.no + ' · ' + (w.vendor || '') ).trim() : '';
+
+// ---------- ui state
+const ui = {
+  page: PAGE_IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home',
+  q: '', menu: null, open: new Set(store.get('open', [])), topen: new Set(), wopen: new Set(), vopen: new Set(),
+  tf: store.get('tf', { proj:'', who:'', st:'', pri:'', pend:'', due:'open', group:'project' }), tsort: store.get('tsort', ['id', 1]),
+  lastProj: store.get('lastProj', ''), me: store.get('me', ''), gp: store.get('gp', 'all'), gz: store.get('gz', 'month'), gopen: new Set(store.get('gopen', [])), ghide: store.get('ghide', false),
+  wf: { proj:'', st:'' }, vf: { proj:'', st:'', wo:'' }, msg: '',
+};
+let hist = [], dirty = false, art = null, canSave = null, timer = null;
+
+function commit(fn){ hist.push(JSON.stringify(S)); if (hist.length > 60) hist.shift(); fn(); markDirty(); render(); }
+function markDirty(){ dirty = true; clearTimeout(timer); if (canSave) timer = setTimeout(save, STANDALONE ? 400 : 4000); paintSave(); }
+function paintSave(msg){ const el = $('#saveSt'), b = $('#saveBtn'); if (!el) return;
+  el.textContent = msg || (STANDALONE ? (dirty ? 'Saving…' : 'Saved in this browser') : canSave === false ? (dirty ? 'Preview only – export to keep changes' : 'View only') : dirty ? 'Unsaved – saving shortly' : 'All changes saved');
+  el.className = dirty ? 'dirty' : ''; b.hidden = !(dirty && canSave); $('#undo').disabled = !hist.length; }
+function docHTML(){
+  const json = JSON.stringify(S).replace(/</g, '\\u003c');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>NABL PMO workspace</title>\n' + HEADMETA +
+    '\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n<style id="st">' + STYLE0 + '</style>\n</head>\n<body>\n<template id="shell">' + SHELL + '</template>\n<div id="root"></div>\n' +
+    '<script type="application/json" id="data">' + json + '<\/script>\n<script>' + CODE + '<\/script>\n</body>\n</html>\n';
+}
+async function save(){
+  clearTimeout(timer);
+  if (STANDALONE) { store.set('state', S); dirty = false; paintSave(); return; }
+  if (!art || !dirty) return; paintSave('Saving…');
+  try { await art.publish(docHTML()); dirty = false; paintSave(); }
+  catch (e) { const c = String(e && (e.code || e.name || e.message) || '');
+    if (/not_granted|not_writer/.test(c)) { canSave = false; paintSave(); }
+    else if (/conflict/.test(c)) paintSave('Someone else saved first – reloading');
+    else { paintSave('Could not save – try again'); $('#saveBtn').hidden = false; } }
+}
+function persistUI(){ store.set('open', [...ui.open]); store.set('tf', ui.tf); store.set('tsort', ui.tsort); store.set('gp', ui.gp); store.set('gz', ui.gz); store.set('gopen', [...ui.gopen]); store.set('ghide', ui.ghide); store.set('me', ui.me); store.set('lastProj', ui.lastProj); }
+
+// ---------- shell
+function renderNav(){
+  const ov = allT().filter(x => { const d = daysLeft(x.i); return d !== null && d < 0; }).length;
+  const td = S.today.filter(t => t.date <= today() && !t.done && (!ui.me || t.who === ui.me)).length;
+  const inv = S.invs.filter(invOpen).length;
+  const badge = { today: td, tasks: ov, invoices: inv };
+  $('#nav').innerHTML = PAGES.map(p => p[0] === 'sec' ? '<div class="sec">' + p[1] + '</div>' :
+    '<button data-nav="' + p[0] + '"' + (ui.page === p[0] ? ' aria-current="page"' : '') + '>' + p[2] + '<span>' + p[1] + '</span>' + (badge[p[0]] ? '<span class="bdg" title="' + (p[0] === 'tasks' ? 'overdue' : 'open') + '">' + badge[p[0]] + '</span>' : '') + '</button>').join('');
+}
+function head(title, sub, search){
+  $('#h1').textContent = title; $('#sub').textContent = sub;
+  $('#q').hidden = !search; if (search) $('#q').placeholder = search;
+}
+function kpis(arr){ return '<div class="kpis">' + arr.map(([v, l, h]) => '<div' + (h ? ' class="hot"' : '') + '><b>' + v + '</b><span>' + esc(l) + '</span></div>').join('') + '</div>'; }
+
+// ================= OVERVIEW
+function pHome(){
+  const ps = allP(), ts = allT(), items = ts.map(x => x.i).filter(i => i.s !== 'Cancelled'), done = items.filter(i => isDone(i.s)).length;
+  const over = ts.filter(x => { const d = daysLeft(x.i); return d !== null && d < 0; });
+  const week = ts.filter(x => { const d = daysLeft(x.i); return d !== null && d >= 0 && d <= 7; });
+  const pct = items.length ? Math.round(done / items.length * 100) : 0;
+  const woV = S.wos.filter(w => w.status !== 'Cancelled').reduce((a, w) => a + woTotal(w), 0);
+  const outInv = S.invs.filter(invOpen), outAmt = outInv.reduce((a, v) => a + invTotal(v), 0);
+  head(ps.length + ' projects, ' + pct + '% of tasks done', 'NABL digital portfolio · ' + S.buckets.length + ' buckets · statuses from 10 Dec 2026 onward; tasks marked “To validate” still need an owner and dates');
+  const keys = ST_ITEMS;
+  const bucketRows = S.buckets.map(b => { const st = bStats(b); return '<div class="brow"><span class="lab"><span class="dot" style="--c:' + esc(b.color) + '"></span>' + esc(b.name) + '</span><span class="meter"><i style="width:' + st.pct + '%;background:' + esc(b.color) + '"></i></span><span>' + st.pct + '% · ' + st.d + '/' + st.t + '</span></div>'; }).join('');
+  const mix = S.buckets.map(b => { const its = b.projects.flatMap(p => p.items), n = its.length || 1;
+    return '<div class="brow"><span class="lab">' + esc(b.name) + '</span><span class="mix">' + keys.map(k => { const c = its.filter(i => i.s === k).length; return c ? '<i title="' + esc(k) + ': ' + c + '" style="width:' + (c / n * 100) + '%;background:' + SCOL[k] + '"></i>' : ''; }).join('') + '</span><span>' + its.length + '</span></div>'; }).join('');
+  const wl = workload().filter(m => m.op || m.id);
+  const max = Math.max(1, ...wl.map(m => m.op));
+  const dueList = [...over, ...week].sort((a, b) => daysLeft(a.i) - daysLeft(b.i)).slice(0, 8);
+  const watch = ps.map(x => ({ ...x, r: watchReason(x.p) })).filter(x => x.r.length);
+  const aged = outInv.filter(v => (invAge(v) ?? 0) > 30);
+  const expiring = S.wos.filter(w => { const d = woDaysLeft(w); return d !== null && d <= 30; });
+  return kpis([[ps.length, 'projects'], [items.length, 'tasks'], [pct + '%', 'tasks done'], [over.length, 'tasks overdue', over.length], [week.length, 'due in 7 days'], [inrS(woV), 'work-order value'], [inrS(outAmt), 'invoices outstanding', aged.length]]) +
+    '<div class="grid2">' +
+    '<section class="card"><h3>Completion by bucket</h3><p class="hint">Share of tasks marked Done (cancelled excluded).</p>' + bucketRows + '</section>' +
+    '<section class="card"><h3>Task status mix</h3><p class="hint">Where the work in each bucket stands.</p>' + mix + '<div class="legend">' + keys.map(k => '<span style="--k:' + SCOL[k] + '">' + esc(k) + '</span>').join('') + '</div></section>' +
+    '<section class="card"><h3>Team workload</h3><p class="hint">Open tasks per person; red share is overdue.</p>' +
+      wl.map(m => '<div class="brow"><span class="lab"><button class="lk" data-a="whofilter" data-m="' + esc(m.id || '-') + '">' + esc(m.name) + '</button></span><span class="mix" style="width:' + (m.op ? Math.max(4, m.op / max * 100) : 0) + '%">' + (m.ov ? '<i style="width:' + (m.ov / m.op * 100) + '%;background:#c8371e"></i>' : '') + '<i style="flex:1;background:var(--ink)"></i></span><span>' + m.op + ' open' + (m.ov ? ' · ' + m.ov + ' late' : '') + '</span></div>').join('') + '</section>' +
+    '<section class="card"><h3>Overdue & due this week</h3><p class="hint">Open tasks late or due within 7 days.</p>' +
+      (dueList.length ? '<ul class="list">' + dueList.map(x => { const d = daysLeft(x.i); return '<li><b>' + esc(tid(x.i)) + ' · ' + esc(x.i.t) + '</b><span' + (d < 0 ? ' class="hotc"' : '') + '>' + (d < 0 ? -d + ' days late' : d === 0 ? 'Due today' : 'Due in ' + d + ' days') + ' · ' + esc(member(x.i.who)?.name || 'Unassigned') + '</span><small>' + esc(x.p.name) + '</small></li>'; }).join('') + '</ul>' : '<p class="empty">Nothing due in the next 7 days. Add due dates on the Tasks or Gantt page.</p>') + '</section>' +
+    '<section class="card"><h3>Commercial snapshot</h3><p class="hint">Work orders and vendor invoices.</p>' +
+      '<div class="age"><div><b>' + S.wos.length + '</b><span>work orders</span></div><div><b>' + inrS(S.invs.filter(v => v.status === 'Paid').reduce((a, v) => a + invTotal(v), 0)) + '</b><span>paid</span></div><div' + (aged.length ? ' class="hot"' : '') + '><b>' + aged.length + '</b><span>invoices pending > 30 days</span></div><div' + (expiring.length ? ' class="hot"' : '') + '><b>' + expiring.length + '</b><span>WOs ending ≤ 30 days</span></div></div>' +
+      (S.wos.length || S.invs.length ? '' : '<p class="empty" style="margin-top:10px">No work orders or invoices yet – add them on their pages.</p>') + '</section>' +
+    '<section class="card"><h3>Watchlist</h3><p class="hint">On hold, awaiting sign-off, delayed, overdue tasks, or high priority with little progress.</p>' +
+      (watch.length ? '<ul class="list">' + watch.map(x => '<li><b><button class="lk" data-a="gotoproj" data-p="' + esc(x.p.id) + '">' + esc(x.p.name) + '</button></b><span>' + esc(x.r.join(' · ')) + '</span>' + (x.p.note ? '<small>' + esc(x.p.note) + '</small>' : '') + '</li>').join('') + '</ul>' : '<p class="empty">Nothing on the watchlist.</p>') + '</section>' +
+    '</div>';
+}
+
+// ================= TODAY
+function pToday(){
+  const td = today(), me = ui.me;
+  const mine = t => !me || t.who === me;
+  const list = S.today.filter(t => t.date === td && mine(t));
+  const carried = S.today.filter(t => t.date < td && !t.done && mine(t));
+  const doneN = list.filter(t => t.done).length, unlogged = list.filter(t => t.done && !t.task);
+  const d = new Date();
+  head('Today', d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · your daily to-do list; finished items can be logged into the task register');
+  const plate = allT().filter(x => !closed(x.i) && (!me || x.i.who === me) && ((daysLeft(x.i) ?? 99) <= 0 || x.i.s === 'In progress' || x.i.s === 'Blocked'))
+    .sort((a, b) => (daysLeft(a.i) ?? 99) - (daysLeft(b.i) ?? 99)).slice(0, 15);
+  const projSel = (v, name) => '<select class="cell" ' + name + ' style="max-width:210px"><option value="">Pick project…</option>' + projOpts(v) + '</select>';
+  const li = t => { const tk = t.task && findI(t.task);
+    return '<li class="' + (t.done ? 'dn' : '') + '" data-kind="td" data-id="' + esc(t.id) + '"><input type="checkbox" data-a="tdtick" aria-label="Done: ' + esc(t.t) + '"' + (t.done ? ' checked' : '') + '>' +
+      '<span class="tt">' + esc(t.t) + '<small>' + esc([t.pid ? pname(t.pid) : 'No project', member(t.who)?.name, t.date < td ? 'from ' + fmtD(t.date) : '', t.done && t.doneAt ? 'done ' + fmtD(t.doneAt) : ''].filter(Boolean).join(' · ')) + '</small></span>' +
+      '<span class="acts">' +
+        (tk ? '<span class="logged">✓ Logged as <button class="lk" data-a="gototask" data-i="' + esc(tk.i.id) + '">' + tid(tk.i) + '</button></span>' :
+          (!t.pid ? projSel('', 'data-f="pid"') : '') +
+          (t.done ? '<button class="btn sm pri" data-a="tdlog">Log to task list</button>' : '<button class="btn sm ghost" data-a="tdlogopen" title="Create an open task in the register, due today">→ Task list</button>') +
+          (t.date < td && !t.done ? '<button class="btn sm ghost" data-a="tdmove">Move to today</button>' : '')) +
+        '<button class="icon" data-a="tddel" aria-label="Delete">' + (ui.menu === 'tddel:' + t.id ? 'Sure?' : '×') + '</button></span></li>'; };
+  return '<div class="today"><div class="stack">' +
+    '<section class="card"><div class="dayhead"><b>' + doneN + ' of ' + list.length + ' done</b><span>' + (unlogged.length ? unlogged.length + ' finished item' + (unlogged.length > 1 ? 's' : '') + ' not yet logged' : 'everything finished is logged') + '</span>' +
+      '<label style="margin-left:auto;font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center">Showing for <select class="cell" data-a="setme" style="width:auto;border-color:var(--rule)">' + opt(S.team.map(m => [m.id, m.name]), me, 'Everyone') + '</select></label></div>' +
+      '<div class="prog"><i style="width:' + (list.length ? doneN / list.length * 100 : 0) + '%"></i></div>' +
+      '<form class="form" data-a="tdadd"><label class="w2">What do you need to do today?<input name="t" required placeholder="e.g. Call vendor about UAT defects"></label>' +
+        '<label>Project (optional)<select name="pid"><option value="">No project</option>' + projOpts(ui.lastProj) + '</select></label>' +
+        '<label>Who<select name="who">' + opt(S.team.map(m => [m.id, m.name]), me || S.team[0]?.id, 'Unassigned') + '</select></label>' +
+        '<button class="btn pri" style="min-height:42px">Add</button></form>' +
+      (list.length ? '<ul class="td" style="margin-top:12px">' + list.map(li).join('') + '</ul>' : '<p class="empty" style="margin-top:10px">Nothing planned yet for today.</p>') +
+      (unlogged.length ? '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn pri" data-a="tdlogall">Log all ' + unlogged.length + ' finished items to the task list</button><span class="hint" style="margin:0">Items without a project need one picked first.</span></div>' : '') +
+      (ui.msg ? '<p class="hotc" style="margin:10px 0 0" role="status">' + esc(ui.msg) + '</p>' : '') + '</section>' +
+    (carried.length ? '<section class="card"><h3>Carried over</h3><p class="hint">Unfinished items from earlier days.</p><ul class="td">' + carried.map(li).join('') + '</ul></section>' : '') +
+    '</div><div class="stack">' +
+    '<section class="card"><h3>From the task register</h3><p class="hint">' + (me ? esc(member(me)?.name) + '’s' : 'All') + ' open tasks that are overdue, due today, in progress or blocked.</p>' +
+      (plate.length ? '<ul class="td">' + plate.map(x => { const dl = daysLeft(x.i), on = S.today.some(t => t.date === td && t.task === x.i.id);
+        return '<li data-kind="task" data-id="' + esc(x.i.id) + '"><input type="checkbox" data-a="taskdone" aria-label="Mark done: ' + esc(x.i.t) + '">' +
+          '<span class="tt">' + esc(x.i.t) + '<small>' + tid(x.i) + ' · ' + esc(x.p.name) + ' · ' + (dl === null ? esc(x.i.s) : dl < 0 ? '<span class="hotc">' + -dl + 'd late</span>' : dl === 0 ? 'due today' : 'due in ' + dl + 'd') + '</small></span>' +
+          '<span class="acts">' + (on ? '<span class="logged">on today’s list</span>' : '<button class="btn sm ghost" data-a="totoday">+ Today</button>') + '</span></li>'; }).join('') + '</ul>'
+        : '<p class="empty">Nothing urgent' + (me ? ' assigned to ' + esc(member(me)?.name) : '') + '. Assign tasks and due dates on the Tasks page to see them here.</p>') + '</section>' +
+    '<section class="card"><h3>Done this week</h3><p class="hint">Items you ticked off in the last 7 days.</p>' +
+      (() => { const w = S.today.filter(t => t.done && t.doneAt && dnum(td) - dnum(t.doneAt) <= 7 && mine(t)).sort((a, b) => a.doneAt < b.doneAt ? 1 : -1);
+        return w.length ? '<ul class="list">' + w.slice(0, 12).map(t => '<li><span>' + esc(t.t) + '</span><small>' + fmtD(t.doneAt) + (t.task ? ' · logged' : ' · not logged') + '</small></li>').join('') + '</ul>' : '<p class="empty">Nothing yet.</p>'; })() + '</section>' +
+    '</div></div>';
+}
+function logToday(t, status){
+  if (!t.pid) return false;
+  const x = findP(t.pid); if (!x) return false;
+  const it = newItem(x.p, { t: t.t, who: t.who || '', s: status, due: status === 'Done' ? '' : today(), n: 'Logged from the Today list on ' + fmtD(today()) + '.' });
+  if (status === 'Done') { it.pct = 100; it.done = t.doneAt || today(); it.start = t.date; it.due = t.doneAt || today(); }
+  x.p.items.push(it); t.task = it.id; return true;
+}
+
+// ================= PORTFOLIO
+const projOpts = v => S.buckets.map(b => '<optgroup label="' + esc(b.name) + '">' + b.projects.map(p => '<option value="' + esc(p.id) + '"' + (p.id === v ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</optgroup>').join('');
+function pMatch(p){ const q = ui.q.toLowerCase(); if (!q) return true; return (p.name + ' ' + p.code + ' ' + p.note + ' ' + p.owner).toLowerCase().includes(q) || p.items.some(i => (i.t + ' ' + i.n).toLowerCase().includes(q)); }
+function projCard(b, p){
+  const s = stats(p), open = ui.open.has(p.id);
+  let h = '<li class="pc' + (open ? ' open' : '') + '" draggable="' + !open + '" data-p="' + esc(p.id) + '">' +
+    '<button class="ph" data-a="ptoggle" aria-expanded="' + open + '"><span><span class="nm">' + esc(p.name) + '</span><br><span class="cd">' + esc(p.code) + (p.owner ? ' · ' + esc(p.owner) : '') + '</span></span><span aria-hidden="true">' + (open ? '▴' : '▾') + '</span>' +
+    '<span class="tags">' + chip(p.status) + '<span class="chip p-' + esc(p.priority) + '">' + esc(p.priority) + '</span></span>' +
+    '<span class="pm"><span class="meter"><i style="width:' + s.pct + '%"></i></span><span>' + s.d + '/' + s.t + ' tasks · ' + s.pct + '%</span></span></button>';
+  if (open) h += '<div class="pbody">' + (p.brief ? '<p class="hint" style="margin:0">' + esc(p.brief) + '</p>' : '') +
+    '<div class="fld"><label>Status<select data-pf="status">' + opt(ST_PROJ, p.status) + '</select></label><label>Priority<select data-pf="priority">' + opt(PRI, p.priority) + '</select></label>' +
+    '<label>Owner<input data-pf="owner" value="' + esc(p.owner) + '" placeholder="To be updated"></label><label>Bucket<select data-pf="move">' + opt(S.buckets.map(x => [x.id, x.name]), b.id) + '</select></label>' +
+    '<label style="grid-column:1/-1">Project name<input data-pf="name" value="' + esc(p.name) + '"></label>' +
+    '<label style="grid-column:1/-1">Notes<textarea data-pf="note">' + esc(p.note) + '</textarea></label></div>' +
+    '<ul class="items">' + (p.items.length ? p.items.map(i => '<li class="' + (isDone(i.s) ? 'dn' : '') + '" data-kind="task" data-id="' + esc(i.id) + '"><input type="checkbox" data-a="taskdone"' + (isDone(i.s) ? ' checked' : '') + ' aria-label="Done: ' + esc(i.t) + '">' +
+      '<span class="tx">' + esc(i.t) + '<small>' + esc([tid(i), i.s, member(i.who)?.name, effDue(i) ? 'due ' + fmtD(effDue(i)) : ''].filter(Boolean).join(' · ')) + '</small></span><span></span></li>').join('') : '<li class="empty">No tasks yet.</li>') + '</ul>' +
+    '<form class="add" data-a="additem"><input name="t" placeholder="Add a task to this project" aria-label="New task"><button class="btn">Add</button></form>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-a="projtasks">Open in Tasks</button><button class="btn ghost" data-a="projgantt">Open Gantt</button><button class="btn danger" data-a="pdel">' + (ui.menu === 'pdel:' + p.id ? 'Click again to delete' : 'Delete project') + '</button></div></div>';
+  return h + '</li>';
+}
+function pPortfolio(){
+  head('Portfolio buckets', 'Projects grouped into buckets. Drag a card to move it, or open it to edit. Add buckets at the end.', 'Search projects and tasks');
+  return '<div class="board">' + S.buckets.map(b => {
+    const st = bStats(b), vis = b.projects.filter(pMatch), menu = ui.menu === 'b:' + b.id;
+    return '<section class="bk" data-b="' + esc(b.id) + '" style="--c:' + esc(b.color) + '"><div class="bkh"><div class="r"><span class="dot"></span><h2>' + esc(b.name) + '</h2><button class="icon" data-a="bmenu" aria-label="Edit bucket">⋯</button></div><p>' + esc(b.desc) + '</p>' +
+      '<div class="meter"><i style="width:' + st.pct + '%"></i></div><div class="mrow"><span>' + b.projects.length + ' project' + (b.projects.length === 1 ? '' : 's') + '</span><span>' + st.d + '/' + st.t + ' tasks · ' + st.pct + '%</span></div>' +
+      (menu ? '<form class="fld" data-a="bsave" style="grid-template-columns:1fr;margin-top:10px"><input name="n" value="' + esc(b.name) + '" aria-label="Bucket name"><input name="d" value="' + esc(b.desc) + '" aria-label="Description" placeholder="Short description">' +
+        '<div class="sw">' + SWATCH.map(c => '<button type="button" data-a="bcol" data-c="' + c + '" aria-label="Colour" aria-pressed="' + (c === b.color) + '" style="background:' + c + '"></button>').join('') + '</div>' +
+        '<div style="display:flex;gap:8px"><button class="btn">Save</button><button type="button" class="btn danger" data-a="bdel">' + (ui.menu === 'bdel:' + b.id ? 'Click again to delete' : 'Delete bucket') + '</button></div></form>' : '') + '</div>' +
+      '<ul class="pj">' + (vis.length ? vis.map(p => projCard(b, p)).join('') : '<li class="empty" style="padding:6px">' + (b.projects.length ? 'No matches.' : 'Empty – add or drag a project here.') + '</li>') + '</ul>' +
+      '<form class="add addp" data-a="addproj"><input name="t" placeholder="Add a project to this bucket" aria-label="New project"><button class="btn">Add</button></form></section>';
+  }).join('') + '<section class="bk newb"><h3 style="margin:0 0 8px">New bucket</h3><form class="add" data-a="addbucket"><input name="t" placeholder="e.g. Security & Compliance" aria-label="Bucket name"><button class="btn pri">Create</button></form><p class="empty">Group by theme, stakeholder, phase or funding.</p></section></div>';
+}
+
+// ================= TASKS
+function tFilter(x){
+  const f = ui.tf, i = x.i, dl = daysLeft(i), q = ui.q.toLowerCase();
+  if (f.proj && x.p.id !== f.proj) return false;
+  if (f.who && (f.who === '-' ? i.who : i.who !== f.who)) return false;
+  if (f.st && i.s !== f.st) return false; if (f.pri && i.pri !== f.pri) return false; if (f.pend && i.pend !== f.pend) return false;
+  const tests = { open: !closed(i), over: dl !== null && dl < 0, week: dl !== null && dl >= 0 && dl <= 7, nodate: !closed(i) && !effDue(i), blocked: !closed(i) && (i.s === 'Blocked' || !!i.blk), pending: !closed(i) && !!i.pend, stale: stale(i), done: closed(i) };
+  if (f.due && !tests[f.due]) return false;
+  if (q && !(tid(i) + ' ' + i.t + ' ' + i.n + ' ' + i.blk + ' ' + i.next + ' ' + x.p.name + ' ' + (member(i.who)?.name || '')).toLowerCase().includes(q)) return false;
+  return true;
+}
+function trow(x){
+  const { b, p, i } = x, dl = daysLeft(i), open = ui.topen.has(i.id);
+  const cls = closed(i) ? 'dn' : dl !== null && dl < 0 ? 'late' : dl !== null && dl <= 7 ? 'soon' : '';
+  const dtx = closed(i) ? (i.done ? '✓ ' + fmtD(i.done) : '✓') : dl === null ? '—' : dl < 0 ? -dl + 'd late' : dl === 0 ? 'Due today' : dl + 'd left';
+  const dcl = closed(i) || dl === null ? 'm' : dl < 0 ? 'l' : dl <= 7 ? 's' : '';
+  const inp = (f, type, extra) => '<input class="cell" type="' + type + '" data-f="' + f + '" value="' + esc(i[f]) + '"' + (extra || '') + ' aria-label="' + f + '">';
+  let h = '<tr class="' + cls + '" data-kind="task" data-id="' + esc(i.id) + '">' +
+    '<td><button class="icon" data-a="texp" aria-expanded="' + open + '" aria-label="Details">' + (open ? '▾' : '▸') + '</button></td><td class="id">' + tid(i) + '</td>' +
+    '<td style="min-width:260px"><input class="cell" data-f="t" value="' + esc(i.t) + '" aria-label="Task">' + (i.blk && !closed(i) ? '<div style="font-size:12px;color:var(--br);padding:0 6px">Blocker: ' + esc(i.blk) + '</div>' : '') + '</td>' +
+    '<td><select class="cell" data-f="proj" style="width:190px" aria-label="Project">' + projOpts(p.id) + '</select></td>' +
+    '<td><select class="cell" data-f="who" style="width:150px" aria-label="Assignee">' + opt(S.team.map(m => [m.id, m.name]), i.who, 'Unassigned') + '</select></td>' +
+    '<td><select class="cell' + (['High','Critical'].includes(i.pri) ? ' hotc' : '') + '" data-f="pri" style="width:104px" aria-label="Priority">' + opt(PRI, i.pri) + '</select></td>' +
+    '<td><select class="cell' + (['Blocked','Delayed'].includes(i.s) ? ' hotc' : '') + '" data-f="s" style="width:150px" aria-label="Status">' + opt(ST_ITEMS, i.s) + '</select></td>' +
+    '<td>' + inp('start', 'date') + '</td><td>' + inp('due', 'date') + '</td><td>' + inp('rdue', 'date', ' title="Revised due date – keep the original due date"') + '</td>' +
+    '<td>' + inp('pct', 'number', ' min="0" max="100" step="5" style="width:66px"') + '</td>' +
+    '<td><select class="cell" data-f="pend" style="width:130px" aria-label="Pending from">' + opt(S.pend, i.pend, '—') + '</select></td>' +
+    '<td class="dl ' + dcl + '">' + dtx + '</td><td class="up' + (stale(i) ? ' stale' : '') + '">' + (i.upd ? fmtD(i.upd) : '—') + '</td>' +
+    '<td><button class="icon" data-a="tdeltask" aria-label="Delete task">' + (ui.menu === 'tdel:' + i.id ? 'Sure?' : '×') + '</button></td></tr>';
+  if (open) h += '<tr class="det" data-kind="task" data-id="' + esc(i.id) + '"><td></td><td colspan="14"><div class="dgrid fld" style="display:grid">' +
+    '<label>Description / scope<textarea data-f="n">' + esc(i.n) + '</textarea></label><label>Next action<textarea data-f="next">' + esc(i.next) + '</textarea></label>' +
+    '<label>Blocker / challenge<textarea data-f="blk">' + esc(i.blk) + '</textarea></label><label>Dependency<input data-f="dep" value="' + esc(i.dep) + '"></label>' +
+    '<label>Completed on<input type="date" data-f="done" value="' + esc(i.done) + '"></label><label>Bucket<input value="' + esc(b.name) + '" disabled></label></div></td></tr>';
+  return h;
+}
+function pTasks(){
+  const f = ui.tf, list = allT().filter(tFilter), [sk, dir] = ui.tsort;
+  head('Task register', 'Every task across projects. Edit cells in place; red = overdue, amber = due within 7 days, red “Updated” = no update for 7+ days.', 'Search tasks, people, blockers');
+  const key = { id: x => +String(x.i.id).replace(/\D/g, ''), task: x => x.i.t.toLowerCase(), who: x => member(x.i.who)?.name || '~', pri: x => PRI.indexOf(x.i.pri), s: x => ST_ITEMS.indexOf(x.i.s), start: x => x.i.start || '9999', due: x => effDue(x.i) || '9999', pct: x => +x.i.pct || 0, upd: x => x.i.upd || '0000' };
+  list.sort((a, b) => { const A = key[sk](a), B = key[sk](b); return (A > B ? 1 : A < B ? -1 : 0) * dir; });
+  const gkey = { project: x => x.p.id, who: x => x.i.who || '', s: x => x.i.s, pri: x => x.i.pri, none: () => '' }[f.group] || (() => '');
+  const groups = new Map(); list.forEach(x => { const g = gkey(x); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(x); });
+  const order = [...groups.keys()];
+  const ix = { project: allP().map(x => x.p.id), s: ST_ITEMS, pri: PRI, who: [...S.team.map(m => m.id), ''] }[f.group];
+  if (ix) order.sort((a, b) => ix.indexOf(a) - ix.indexOf(b));
+  const glab = (g, x) => f.group === 'project' ? '<span class="dot" style="--c:' + esc(x.b.color) + '"></span>' + esc(x.p.name) : f.group === 'who' ? esc(member(g)?.name || 'Unassigned') : esc(g);
+  const th = (k, l) => '<th>' + (k ? '<button data-a="tsort" data-k="' + k + '">' + l + (sk === k ? (dir > 0 ? ' ↑' : ' ↓') : '') + '</button>' : l) + '</th>';
+  const body = order.map(g => { const xs = groups.get(g), op = xs.filter(x => !closed(x.i)).length, ov = xs.filter(x => (daysLeft(x.i) ?? 0) < 0).length;
+    return (f.group !== 'none' ? '<tr class="gh"><td colspan="15">' + glab(g, xs[0]) + '<small>' + xs.length + ' shown · ' + op + ' open' + (ov ? ' · ' + ov + ' overdue' : '') + '</small></td></tr>' : '') + xs.map(trow).join(''); }).join('');
+  const lp = findP(ui.lastProj) ? ui.lastProj : (f.proj || allP()[0]?.p.id);
+  return '<div class="stack"><section class="card"><h3>Add a task</h3><p class="hint">Choose the project, then fill in what you know – everything stays editable below.</p>' +
+    '<form class="form" data-a="addtask"><label>Project<select name="p" required>' + projOpts(lp) + '</select></label><label class="w2">Task<input name="t" required placeholder="e.g. Share UAT test cases with vendor"></label>' +
+    '<label>Assignee<select name="who">' + opt(S.team.map(m => [m.id, m.name]), '', 'Unassigned') + '</select></label><label>Priority<select name="pri">' + opt(PRI, 'Medium') + '</select></label>' +
+    '<label>Status<select name="s">' + opt(ST_ITEMS, 'Not started') + '</select></label><label>Start date<input type="date" name="start"></label><label>Due date<input type="date" name="due"></label>' +
+    '<label>Pending from<select name="pend">' + opt(S.pend, '', '—') + '</select></label><button class="btn pri" style="min-height:42px">Add task</button></form></section>' +
+    '<section class="card"><div class="flt">' +
+      '<label>Project<select data-tfl="proj"><option value="">All projects</option>' + projOpts(f.proj) + '</select></label>' +
+      '<label>Assignee<select data-tfl="who">' + opt([...S.team.map(m => [m.id, m.name]), ['-', 'Unassigned']], f.who, 'Everyone') + '</select></label>' +
+      '<label>Status<select data-tfl="st">' + opt(ST_ITEMS, f.st, 'All statuses') + '</select></label><label>Priority<select data-tfl="pri">' + opt(PRI, f.pri, 'All priorities') + '</select></label>' +
+      '<label>Pending from<select data-tfl="pend">' + opt(S.pend, f.pend, 'Anyone') + '</select></label>' +
+      '<label>Show<select data-tfl="due">' + opt([['', 'All tasks'], ['open', 'Open tasks'], ['over', 'Overdue'], ['week', 'Due in 7 days'], ['nodate', 'No due date'], ['blocked', 'Blocked / with blocker'], ['pending', 'Pending with someone'], ['stale', 'Not updated > 7 days'], ['done', 'Done / cancelled']], f.due) + '</select></label>' +
+      '<label>Group by<select data-tfl="group">' + opt([['project', 'Project'], ['who', 'Assignee'], ['s', 'Status'], ['pri', 'Priority'], ['none', 'No grouping']], f.group) + '</select></label>' +
+      '<button class="btn ghost" data-a="tclear" style="min-height:42px">Clear</button><span class="cnt">' + list.length + ' of ' + allT().length + ' tasks</span></div>' +
+    '<div class="scroll"><table class="t" style="min-width:1700px"><thead><tr><th></th>' + th('id', 'ID') + th('task', 'Task') + th('', 'Project') + th('who', 'Assignee') + th('pri', 'Priority') + th('s', 'Status') + th('start', 'Start') + th('due', 'Due') + th('', 'Revised due') + th('pct', '%') + th('', 'Pending from') + th('due', 'Days') + th('upd', 'Updated') + '<th></th></tr></thead><tbody>' +
+    (body || '<tr><td colspan="15" class="empty" style="padding:16px">No tasks match these filters.</td></tr>') + '</tbody></table></div></section></div>';
+}
+
+// ================= GANTT
+function pTimeline(){
+  head('Gantt timeline', 'Project-wise schedule from task start and due dates. Edit dates in the grid on the left; bars update instantly.');
+  const zoom = { week: 26, month: 8, quarter: 3 }[ui.gz] || 8, td = dnum(today());
+  const projs = ui.gp === 'all' ? allP() : allP().filter(x => x.p.id === ui.gp);
+  const rows = [];
+  projs.forEach(x => {
+    const its = x.p.items.filter(i => !(ui.ghide && closed(i)));
+    const ds = its.flatMap(i => [i.start, effDue(i)]).filter(Boolean).map(dnum);
+    const st = stats(x.p), unsched = its.filter(i => !i.start && !effDue(i)).length;
+    rows.push({ sum: true, x, s: ds.length ? Math.min(...ds) : null, e: ds.length ? Math.max(...ds) : null, st, unsched, n: its.length });
+    if (ui.gp !== 'all' || ui.gopen.has(x.p.id)) its.forEach(i => rows.push({ i, x }));
+  });
+  const all = rows.flatMap(r => r.sum ? [r.s, r.e] : [dnum(r.i.start), dnum(effDue(r.i))]).filter(v => v !== null);
+  let d0 = all.length ? Math.min(...all, td) - 10 : td - 14, d1 = all.length ? Math.max(...all, td) + 21 : td + 120;
+  d0 -= ((new Date(d0 * 864e5).getUTCDay() + 6) % 7);
+  if (d1 - d0 < 120) d1 = d0 + 120;
+  const days = d1 - d0, W = Math.round(days * zoom), GLW = 640;
+  const x = d => (d - d0) * zoom;
+  let months = '', weeks = '';
+  for (let d = d0; d < d1; d++) { const s = dstr(d), dd = +s.slice(8);
+    if (dd === 1 || d === d0) { const [y, m] = s.split('-'); months += '<div class="m" style="left:' + x(d) + 'px">' + MON[+m - 1] + ' ' + y + '</div>'; }
+    if ((d - d0) % 7 === 0 && ui.gz !== 'quarter') weeks += '<div class="w" style="left:' + x(d) + 'px">' + (ui.gz === 'week' ? fmtD(s).slice(0, -3) : dd) + '</div>'; }
+  const bcls = s => ({ 'Done':'b-done','In progress':'b-prog','In review':'b-uat','UAT / sign-off':'b-uat','Blocked':'b-late','Delayed':'b-late','On hold':'b-hold','Cancelled':'b-hold','To validate':'b-val' })[s] || '';
+  const gridCols = '<div class="nm">Task</div><div>Assignee</div><div>Start</div><div>Due</div><div>%</div>';
+  const body = rows.map(r => {
+    if (r.sum) { const p = r.x.p, open = ui.gp !== 'all' || ui.gopen.has(p.id);
+      const bar = r.s !== null ? '<div class="bar sumbar" style="left:' + x(r.s) + 'px;width:' + Math.max(6, (r.e - r.s + 1) * zoom) + 'px" title="' + esc(p.name + ': ' + fmtD(dstr(r.s)) + ' – ' + fmtD(dstr(r.e)) + ' · ' + r.st.pct + '% done') + '"><span class="pf" style="width:' + r.st.pct + '%"></span></div><div class="blab" style="left:' + (x(r.e + 1) + 6) + 'px">' + r.st.pct + '%</div>'
+        : '<div class="blab" style="left:' + (x(td) + 8) + 'px">No dates yet' + (r.n ? ' – set start/due dates for its ' + r.n + ' tasks' : '') + '</div>';
+      return '<div class="gr sum"><div class="gl"><div class="nm">' + (ui.gp === 'all' ? '<button class="icon" data-a="gopen" data-p="' + esc(p.id) + '" aria-expanded="' + open + '" aria-label="Show tasks">' + (open ? '▾' : '▸') + '</button>' : '') + '<span class="dot" style="--c:' + esc(r.x.b.color) + '"></span><span>' + esc(p.name) + '</span></div>' +
+        '<div style="font-weight:400;color:var(--mut)">' + r.n + ' tasks</div><div style="font-weight:400">' + (r.s !== null ? fmtD(dstr(r.s)) : '—') + '</div><div style="font-weight:400">' + (r.e !== null ? fmtD(dstr(r.e)) : '—') + '</div><div>' + r.st.pct + '%</div></div>' +
+        '<div class="gt' + (ui.gz === 'week' ? ' wkend' : '') + '" style="width:' + W + 'px">' + bar + '</div></div>'; }
+    const i = r.i, s = dnum(i.start), e = dnum(effDue(i)), dl = daysLeft(i), over = dl !== null && dl < 0;
+    let bar = '';
+    if (s !== null && e !== null && e >= s) bar = '<button class="bar ' + bcls(i.s) + (over ? ' over' : '') + '" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + x(s) + 'px;width:' + Math.max(8, (e - s + 1) * zoom) + 'px" title="' + esc(i.t + ' · ' + i.s + ' · ' + fmtD(i.start) + ' – ' + fmtD(effDue(i)) + (i.dep ? ' · depends on: ' + i.dep : '')) + '"><span class="pf" style="width:' + (+i.pct || 0) + '%"></span><span>' + esc(i.t) + '</span></button>';
+    else if (e !== null) bar = '<button class="ms" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + (x(e) + zoom / 2 - 8) + 'px" title="' + esc(i.t + ' · due ' + fmtD(effDue(i))) + '" aria-label="Milestone ' + esc(i.t) + '"></button><div class="blab" style="left:' + (x(e) + zoom / 2 + 12) + 'px">' + esc(i.t) + '</div>';
+    else if (s !== null) bar = '<div class="blab" style="left:' + x(s) + 'px">▸ ' + esc(i.t) + ' (no due date)</div>';
+    return '<div class="gr" data-kind="task" data-id="' + esc(i.id) + '"><div class="gl"><div class="nm sub" title="' + esc(i.t) + '"><span>' + esc(i.t) + '</span></div>' +
+      '<div><select class="cell" data-f="who" style="font-size:12.5px;padding:2px" aria-label="Assignee">' + opt(S.team.map(m => [m.id, m.name.split(' ')[0]]), i.who, '—') + '</select></div>' +
+      '<div><input class="cell" type="date" data-f="start" value="' + esc(i.start) + '" aria-label="Start"></div><div><input class="cell" type="date" data-f="' + (i.rdue ? 'rdue' : 'due') + '" value="' + esc(effDue(i)) + '" aria-label="Due"' + (i.rdue ? ' title="Revised due date"' : '') + '></div><div>' + (+i.pct || 0) + '%</div></div>' +
+      '<div class="gt' + (ui.gz === 'week' ? ' wkend' : '') + '" style="width:' + W + 'px">' + bar + '</div></div>';
+  }).join('');
+  return '<section class="card"><div class="gctl"><label style="display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600;flex:1 1 240px">Project<select data-a="gp" class="cell" style="border-color:var(--rule);min-height:42px;font-size:16px"><option value="all">All projects (summary)</option>' + projOpts(ui.gp) + '</select></label>' +
+    '<div class="seg" role="group" aria-label="Zoom">' + [['week', 'Weeks'], ['month', 'Months'], ['quarter', 'Quarters']].map(([k, l]) => '<button data-a="gz" data-z="' + k + '" aria-pressed="' + (ui.gz === k) + '">' + l + '</button>').join('') + '</div>' +
+    '<label style="display:flex;gap:6px;align-items:center;font-size:14px;min-height:42px"><input type="checkbox" data-a="ghide"' + (ui.ghide ? ' checked' : '') + ' style="width:18px;height:18px"> Hide done</label>' +
+    (ui.gp === 'all' ? '<button class="btn ghost" data-a="gexpand">' + (ui.gopen.size ? 'Collapse all' : 'Expand all') + '</button>' : '') + '</div>' +
+    '<div class="gw"><div class="gin" style="--glw:' + GLW + 'px;--d:' + zoom + 'px;--wkw:' + zoom * 7 + 'px;width:' + (GLW + W) + 'px">' +
+      '<div class="gr hd"><div class="gl" style="min-height:42px;font-weight:600;color:var(--mut);font-size:12px">' + gridCols + '</div><div class="ghead" style="width:' + W + 'px;height:42px">' + months + weeks + '</div></div>' +
+      body + '<div class="tline" style="left:' + (GLW + x(td) + zoom / 2) + 'px"></div></div></div>' +
+    '<div class="legend">' + [['In progress', '#1f6f78'], ['In review / UAT', '#e0b030'], ['Done', 'var(--ink)'], ['Blocked / delayed', '#c8371e'], ['On hold', '#b9b3aa'], ['Not started', '#8a847b'], ['Milestone (due date only)', '#c8371e']].map(([l, c]) => '<span style="--k:' + c + '">' + l + '</span>').join('') + '<span>Darker band inside a bar = % complete · red outline = overdue</span></div></section>';
+}
+
+// ================= WORK ORDERS
+function pWOs(){
+  head('Work orders', 'Track WOs / POs issued to vendors: value, validity and how much has been invoiced and paid against each.', 'Search WO no., vendor, scope');
+  const q = ui.q.toLowerCase(), f = ui.wf;
+  const list = S.wos.filter(w => (!f.proj || w.pid === f.proj) && (!f.st || w.status === f.st) && (!q || (w.no + ' ' + w.vendor + ' ' + w.title + ' ' + pname(w.pid)).toLowerCase().includes(q)));
+  const live = S.wos.filter(w => w.status !== 'Cancelled');
+  const tot = live.reduce((a, w) => a + woTotal(w), 0), inv = live.reduce((a, w) => a + woInvoiced(w), 0), paid = live.reduce((a, w) => a + woPaid(w), 0);
+  const exp = S.wos.filter(w => { const d = woDaysLeft(w); return d !== null && d <= 30; }).length;
+  const row = w => { const total = woTotal(w), iv = woInvoiced(w), pd = woPaid(w), util = total ? Math.round(iv / total * 100) : 0, dl = woDaysLeft(w), open = ui.wopen.has(w.id);
+    const cls = dl !== null && dl < 0 ? 'late' : dl !== null && dl <= 30 ? 'soon' : ['Closed','Completed','Cancelled'].includes(w.status) ? 'dn' : '';
+    const inp = (f, t, ex) => '<input class="cell" type="' + t + '" data-f="' + f + '" value="' + esc(w[f]) + '"' + (ex || '') + '>';
+    return '<tr class="' + cls + '" data-kind="wo" data-id="' + esc(w.id) + '"><td><button class="icon" data-a="wexp" aria-label="Details">' + (open ? '▾' : '▸') + '</button></td>' +
+      '<td>' + inp('no', 'text', ' style="width:130px;font-weight:600"') + '</td><td style="min-width:220px">' + inp('title', 'text') + '</td>' +
+      '<td><select class="cell" data-f="pid" style="width:180px"><option value="">—</option>' + projOpts(w.pid) + '</select></td>' +
+      '<td>' + inp('vendor', 'text', ' list="vendorlist" style="width:150px"') + '</td>' +
+      '<td><select class="cell" data-f="status" style="width:150px">' + opt(WO_ST, w.status) + '</select></td>' +
+      '<td>' + inp('date', 'date') + '</td><td>' + inp('end', 'date') + '</td>' +
+      '<td>' + inp('val', 'number', ' min="0" step="1000" style="width:120px"') + '</td><td>' + inp('gst', 'number', ' min="0" max="28" style="width:56px"') + '</td>' +
+      '<td class="n money">' + inr(total) + '</td><td class="n money">' + inr(iv) + '</td><td class="n money">' + inr(pd) + '</td><td class="n money' + (total - iv < 0 ? ' hotc' : '') + '">' + inr(total - iv) + '</td>' +
+      '<td><span class="pbar" style="width:110px"><span class="meter"><i style="width:' + Math.min(100, util) + '%;background:' + (util > 100 ? 'var(--br)' : 'var(--ink)') + '"></i></span>' + util + '%</span></td>' +
+      '<td class="dl ' + (dl === null ? 'm' : dl < 0 ? 'l' : dl <= 30 ? 's' : '') + '">' + (dl === null ? '—' : dl < 0 ? 'Expired ' + -dl + 'd' : dl + 'd left') + '</td>' +
+      '<td><button class="icon" data-a="wdel" aria-label="Delete WO">' + (ui.menu === 'wdel:' + w.id ? 'Sure?' : '×') + '</button></td></tr>' +
+      (open ? '<tr class="det" data-kind="wo" data-id="' + esc(w.id) + '"><td></td><td colspan="16"><div class="dgrid fld" style="display:grid">' +
+        '<label>Start date<input type="date" data-f="start" value="' + esc(w.start) + '"></label><label>QCI owner<select data-f="owner">' + opt(S.team.map(m => [m.id, m.name]), w.owner, '—') + '</select></label>' +
+        '<label>Document link (WO / PO copy)<input data-f="link" value="' + esc(w.link) + '" placeholder="https://…"></label><label>Remarks<textarea data-f="note">' + esc(w.note) + '</textarea></label></div>' +
+        (w.link && /^https:\/\//.test(w.link) ? '<p style="margin:8px 0 0"><a href="' + esc(w.link) + '" target="_blank" rel="noopener">Open WO document ↗</a></p>' : '') +
+        '<p style="margin:10px 0 4px;font-weight:600">Invoices against this WO</p>' + (woInv(w).length ? '<ul class="list">' + woInv(w).map(v => '<li><span>' + esc(v.no) + ' · ' + inr(invTotal(v)) + ' · ' + esc(v.status) + '</span><small>' + esc(v.milestone || '') + ' ' + (v.date ? '· ' + fmtD(v.date) : '') + '</small></li>').join('') + '</ul>' : '<p class="empty">None yet.</p>') +
+        '<button class="btn sm ghost" data-a="woinv" style="margin-top:6px">+ Record an invoice for this WO</button></td></tr>' : ''); };
+  return kpis([[S.wos.length, 'work orders'], [inrS(tot), 'total value (incl. GST)'], [inrS(inv), 'invoiced'], [inrS(paid), 'paid'], [inrS(tot - inv), 'balance to invoice'], [exp, 'ending ≤ 30 days / expired', exp]]) +
+    '<div class="stack"><section class="card"><h3>New work order</h3><p class="hint">Value is entered excluding GST; totals include GST.</p>' +
+    '<form class="form" data-a="addwo"><label>WO / PO number<input name="no" required placeholder="e.g. QCI/IT/WO/2026/041"></label><label class="w2">Scope / title<input name="title" required placeholder="e.g. AMC for NABL portal FY 2026-27"></label>' +
+      '<label>Project<select name="pid"><option value="">—</option>' + projOpts(ui.lastProj) + '</select></label><label>Vendor<input name="vendor" list="vendorlist"></label>' +
+      '<label>WO date<input type="date" name="date"></label><label>Start<input type="date" name="start"></label><label>End / validity<input type="date" name="end"></label>' +
+      '<label>Value excl. GST (₹)<input type="number" name="val" min="0" step="1000"></label><label>GST %<input type="number" name="gst" value="18" min="0" max="28"></label>' +
+      '<label>Status<select name="status">' + opt(WO_ST, 'Issued') + '</select></label><button class="btn pri" style="min-height:42px">Add WO</button></form></section>' +
+    '<section class="card"><div class="flt"><label>Project<select data-wfl="proj"><option value="">All projects</option>' + projOpts(f.proj) + '</select></label><label>Status<select data-wfl="st">' + opt(WO_ST, f.st, 'All statuses') + '</select></label><span class="cnt">' + list.length + ' of ' + S.wos.length + '</span></div>' +
+    '<div class="scroll"><table class="t" style="min-width:1900px"><thead><tr><th></th><th>WO / PO no.</th><th>Scope</th><th>Project</th><th>Vendor</th><th>Status</th><th>WO date</th><th>End date</th><th>Value (excl. GST)</th><th>GST %</th><th class="n">Total</th><th class="n">Invoiced</th><th class="n">Paid</th><th class="n">Balance</th><th>Utilised</th><th>Validity</th><th></th></tr></thead><tbody>' +
+    (list.length ? list.map(row).join('') : '<tr><td colspan="17" class="empty" style="padding:16px">' + (S.wos.length ? 'No work orders match.' : 'No work orders yet – add the first one above.') + '</td></tr>') + '</tbody></table></div></section></div>';
+}
+
+// ================= INVOICES
+function pInvoices(){
+  head('Invoices & payments', 'Vendor invoices from receipt to payment, linked to work orders, with ageing of anything unpaid.', 'Search invoice no., vendor, milestone');
+  const q = ui.q.toLowerCase(), f = ui.vf;
+  const list = S.invs.filter(v => (!f.proj || v.pid === f.proj) && (!f.st || v.status === f.st) && (!f.wo || v.wo === f.wo) && (!q || (v.no + ' ' + v.vendor + ' ' + v.milestone + ' ' + pname(v.pid)).toLowerCase().includes(q)))
+    .sort((a, b) => (invAge(b) ?? -1) - (invAge(a) ?? -1));
+  const open = S.invs.filter(invOpen), outAmt = open.reduce((a, v) => a + invTotal(v), 0), paidL = S.invs.filter(v => v.status === 'Paid');
+  const age = [[0, 30, '0–30 days'], [31, 60, '31–60 days'], [61, 90, '61–90 days'], [91, 1e9, '90+ days']].map(([a, b, l]) => { const xs = open.filter(v => { const g = invAge(v) ?? 0; return g >= a && g <= b; }); return { l, n: xs.length, amt: xs.reduce((s, v) => s + invTotal(v), 0), hot: a > 30 && xs.length }; });
+  const tat = paidL.filter(v => v.paid && (v.recv || v.date)).map(v => dnum(v.paid) - dnum(v.recv || v.date));
+  const row = v => { const ag = invAge(v), open_ = ui.vopen.has(v.id), pdue = v.pdue && invOpen(v) ? dnum(v.pdue) - dnum(today()) : null;
+    const cls = !invOpen(v) ? 'dn' : (pdue !== null && pdue < 0) || (ag ?? 0) > 60 ? 'late' : (ag ?? 0) > 30 ? 'soon' : '';
+    const inp = (fl, t, ex) => '<input class="cell" type="' + t + '" data-f="' + fl + '" value="' + esc(v[fl]) + '"' + (ex || '') + '>';
+    return '<tr class="' + cls + '" data-kind="inv" data-id="' + esc(v.id) + '"><td><button class="icon" data-a="vexp" aria-label="Details">' + (open_ ? '▾' : '▸') + '</button></td>' +
+      '<td>' + inp('no', 'text', ' style="width:130px;font-weight:600"') + '</td><td>' + inp('vendor', 'text', ' list="vendorlist" style="width:150px"') + '</td>' +
+      '<td><select class="cell" data-f="wo" style="width:170px"><option value="">— No WO —</option>' + S.wos.map(w => '<option value="' + esc(w.id) + '"' + (w.id === v.wo ? ' selected' : '') + '>' + esc(woLabel(w)) + '</option>').join('') + '</select></td>' +
+      '<td style="min-width:200px">' + inp('milestone', 'text', ' placeholder="Milestone / period"') + '</td>' +
+      '<td>' + inp('date', 'date') + '</td><td>' + inp('recv', 'date') + '</td>' +
+      '<td>' + inp('amt', 'number', ' min="0" step="1000" style="width:115px"') + '</td><td>' + inp('gst', 'number', ' min="0" max="28" style="width:56px"') + '</td><td class="n money">' + inr(invTotal(v)) + '</td>' +
+      '<td><select class="cell" data-f="status" style="width:170px">' + opt(INV_ST, v.status) + '</select></td>' +
+      '<td><select class="cell" data-f="pend" style="width:130px">' + opt(S.pend, v.pend, '—') + '</select></td>' +
+      '<td>' + inp('pdue', 'date', ' title="Payment due date"') + '</td>' +
+      '<td class="dl ' + (ag === null ? 'm' : ag > 60 ? 'l' : ag > 30 ? 's' : '') + '">' + (invOpen(v) ? (ag === null ? '—' : ag + ' days') : v.status === 'Paid' ? '✓ ' + fmtD(v.paid) : '—') + '</td>' +
+      '<td><button class="icon" data-a="vdel" aria-label="Delete invoice">' + (ui.menu === 'vdel:' + v.id ? 'Sure?' : '×') + '</button></td></tr>' +
+      (open_ ? '<tr class="det" data-kind="inv" data-id="' + esc(v.id) + '"><td></td><td colspan="14"><div class="dgrid fld" style="display:grid">' +
+        '<label>Project<select data-f="pid"><option value="">—</option>' + projOpts(v.pid) + '</select></label><label>Paid on<input type="date" data-f="paid" value="' + esc(v.paid) + '"></label>' +
+        '<label>Payment reference / UTR<input data-f="ref" value="' + esc(v.ref) + '"></label><label>Invoice document link<input data-f="link" value="' + esc(v.link) + '" placeholder="https://…"></label>' +
+        '<label>Remarks<textarea data-f="note">' + esc(v.note) + '</textarea></label></div>' + (v.link && /^https:\/\//.test(v.link) ? '<p style="margin:8px 0 0"><a href="' + esc(v.link) + '" target="_blank" rel="noopener">Open invoice ↗</a></p>' : '') + '</td></tr>' : ''); };
+  return kpis([[S.invs.length, 'invoices'], [inrS(S.invs.filter(v => v.status !== 'Rejected').reduce((a, v) => a + invTotal(v), 0)), 'invoiced (incl. GST)'], [inrS(paidL.reduce((a, v) => a + invTotal(v), 0)), 'paid'], [inrS(outAmt), 'outstanding', outAmt > 0 && age.some(a => a.hot)], [open.length, 'awaiting payment'], [tat.length ? Math.round(tat.reduce((a, b) => a + b, 0) / tat.length) + ' d' : '—', 'avg. receipt-to-payment']]) +
+    '<div class="stack"><div class="grid2"><section class="card"><h3>Record an invoice</h3><p class="hint">Pick the work order to link it – vendor and project fill in from the WO.</p>' +
+      '<form class="form" data-a="addinv"><label>Invoice number<input name="no" required></label><label>Against WO<select name="wo"><option value="">— No WO —</option>' + S.wos.map(w => '<option value="' + esc(w.id) + '"' + (w.id === ui.vf.prefWo ? ' selected' : '') + '>' + esc(woLabel(w)) + '</option>').join('') + '</select></label>' +
+      '<label>Vendor<input name="vendor" list="vendorlist"></label><label class="w2">Milestone / billing period<input name="milestone" placeholder="e.g. Q3 AMC, Oct–Dec 2026"></label>' +
+      '<label>Invoice date<input type="date" name="date"></label><label>Received on<input type="date" name="recv" value="' + today() + '"></label>' +
+      '<label>Amount excl. GST (₹)<input type="number" name="amt" min="0" step="1000"></label><label>GST %<input type="number" name="gst" value="18" min="0" max="28"></label>' +
+      '<label>Status<select name="status">' + opt(INV_ST, 'Received') + '</select></label><button class="btn pri" style="min-height:42px">Add invoice</button></form></section>' +
+    '<section class="card"><h3>Ageing of unpaid invoices</h3><p class="hint">Days since the invoice was received, for invoices not yet paid or rejected.</p>' +
+      '<div class="age">' + age.map(a => '<div' + (a.hot ? ' class="hot"' : '') + '><b>' + a.n + '</b><span>' + a.l + '<br>' + inr(a.amt) + '</span></div>').join('') + '</div>' +
+      '<p class="hint" style="margin-top:12px">Status flow: Received → Under verification → Sent to Finance → Approved for payment → Paid. Rows turn amber after 30 days and red after 60 days or past the payment due date.</p></section></div>' +
+    '<section class="card"><div class="flt"><label>Project<select data-vfl="proj"><option value="">All projects</option>' + projOpts(f.proj) + '</select></label><label>Work order<select data-vfl="wo"><option value="">All WOs</option>' + S.wos.map(w => '<option value="' + esc(w.id) + '"' + (w.id === f.wo ? ' selected' : '') + '>' + esc(woLabel(w)) + '</option>').join('') + '</select></label><label>Status<select data-vfl="st">' + opt(INV_ST, f.st, 'All statuses') + '</select></label><span class="cnt">' + list.length + ' of ' + S.invs.length + '</span></div>' +
+    '<div class="scroll"><table class="t" style="min-width:1750px"><thead><tr><th></th><th>Invoice no.</th><th>Vendor</th><th>Work order</th><th>Milestone</th><th>Invoice date</th><th>Received</th><th>Amount (excl. GST)</th><th>GST %</th><th class="n">Total</th><th>Status</th><th>Pending with</th><th>Payment due</th><th>Age / paid</th><th></th></tr></thead><tbody>' +
+    (list.length ? list.map(row).join('') : '<tr><td colspan="15" class="empty" style="padding:16px">' + (S.invs.length ? 'No invoices match.' : 'No invoices yet – record the first one above.') + '</td></tr>') + '</tbody></table></div></section></div>';
+}
+
+// ================= TEAM
+function workload(){
+  return [...S.team.map(m => ({ id: m.id, name: m.name, role: m.role })), { id: '', name: 'Unassigned', role: '' }].map(m => {
+    const its = allT().filter(x => x.i.who === m.id).map(x => x.i), op = its.filter(i => !closed(i));
+    const ov = op.filter(i => (daysLeft(i) ?? 0) < 0).length, wk = op.filter(i => { const d = daysLeft(i); return d !== null && d >= 0 && d <= 7; }).length;
+    const ip = op.filter(i => ['In progress','In review','UAT / sign-off'].includes(i.s)).length, bl = op.filter(i => i.s === 'Blocked' || i.blk).length;
+    const dn = its.filter(i => i.s === 'Done').length, tot = its.filter(i => i.s !== 'Cancelled').length;
+    const tdOpen = S.today.filter(t => t.who === m.id && t.date === today() && !t.done).length;
+    return { ...m, op: op.length, ov, wk, ip, bl, dn, tdOpen, pct: tot ? Math.round(dn / tot * 100) : 0 };
+  });
+}
+function pTeam(){
+  head('Team', 'Who is working on what. Click a name to see their tasks.');
+  const wl = workload();
+  return '<div class="stack"><section class="card"><div class="scroll"><table class="t"><thead><tr><th>Member</th><th>Role</th><th class="n">Open</th><th class="n">In progress</th><th class="n">Overdue</th><th class="n">Due ≤7d</th><th class="n">Blocked</th><th class="n">Done</th><th class="n">Today’s to-dos</th><th>Completion</th><th></th></tr></thead><tbody>' +
+    wl.map(m => '<tr><td style="padding:10px 6px"><button class="lk" data-a="whofilter" data-m="' + esc(m.id || '-') + '">' + esc(m.name) + '</button></td><td>' + (m.id ? '<input class="cell" data-mf="role" data-m="' + esc(m.id) + '" value="' + esc(m.role) + '" style="min-width:220px">' : '') + '</td>' +
+      '<td class="n">' + m.op + '</td><td class="n">' + m.ip + '</td><td class="n' + (m.ov ? ' hotc' : '') + '">' + m.ov + '</td><td class="n">' + m.wk + '</td><td class="n' + (m.bl ? ' hotc' : '') + '">' + m.bl + '</td><td class="n">' + m.dn + '</td><td class="n">' + (m.id ? m.tdOpen : '') + '</td>' +
+      '<td><span class="pbar" style="min-width:140px"><span class="meter"><i style="width:' + m.pct + '%"></i></span>' + m.pct + '%</span></td>' +
+      '<td>' + (m.id ? '<button class="icon" data-a="mdel" data-m="' + esc(m.id) + '" aria-label="Remove">' + (ui.menu === 'mdel:' + m.id ? 'Sure?' : '×') + '</button>' : '') + '</td></tr>').join('') +
+    '</tbody></table></div><form class="form" data-a="addmember" style="margin-top:14px"><label>Name<input name="n" required></label><label class="w2">Role / organisation<input name="r" placeholder="e.g. Developer – vendor, Business analyst – NABL"></label><button class="btn pri" style="min-height:42px">Add member</button></form></section></div>';
+}
+
+// ================= SETTINGS
+function pSettings(){
+  head('Settings & data', 'Edit dropdown lists, back up the workspace, or copy data out to Excel.');
+  return '<div class="grid2"><section class="card"><h3>Lists</h3><p class="hint">Comma-separated. Changes apply to every dropdown.</p>' +
+    '<form class="form" data-a="setlists" style="grid-template-columns:1fr"><label>Pending from<input name="pend" value="' + esc(S.pend.join(', ')) + '"></label><label>Vendors<input name="vendors" value="' + esc(S.vendors.join(', ')) + '"></label><button class="btn pri">Save lists</button></form></section>' +
+    '<section class="card"><h3>Export & import</h3><p class="hint">CSV copies paste straight into Excel. JSON is a full backup you can import again.</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="exp" data-x="tasks">Copy tasks CSV</button><button class="btn" data-a="exp" data-x="wos">Copy WOs CSV</button><button class="btn" data-a="exp" data-x="invs">Copy invoices CSV</button><button class="btn" data-a="exp" data-x="json">Copy JSON backup</button></div>' +
+    '<textarea id="ioTxt" aria-label="Data" style="width:100%;min-height:150px;margin-top:10px;border:1px solid var(--rule);border-radius:8px;padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--pan)"></textarea>' +
+    (STANDALONE ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-a="dl">Download backup (.json)</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" accept=".json,application/json" data-a="restore" hidden></label></div><p class="hint" style="margin-top:8px">Data is saved in this browser only. Download a backup regularly, and use Restore on another computer.</p>' : '') +
+    '<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn danger" data-a="imp">Import pasted JSON (replaces everything)</button><span id="ioMsg" role="status" class="hint" style="margin:0"></span></div></section></div>';
+}
+
+// ---------- render
+function render(){
+  renderNav();
+  const fn = { home: pHome, today: pToday, portfolio: pPortfolio, tasks: pTasks, timeline: pTimeline, workorders: pWOs, invoices: pInvoices, team: pTeam, settings: pSettings }[ui.page] || pHome;
+  $('#main').innerHTML = fn() + '<datalist id="vendorlist">' + [...new Set([...S.vendors, ...S.wos.map(w => w.vendor), ...S.invs.map(v => v.vendor)].filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>';
+  ui.msg = ''; paintSave(); persistUI();
+}
+function go(page){ ui.page = page; ui.q = ''; $('#q').value = ''; ui.menu = null; history.replaceState(null, '', '#' + page); render(); window.scrollTo(0, 0); }
+
+// ---------- events
+document.addEventListener('click', e => {
+  const nv = e.target.closest('[data-nav]'); if (nv) { go(nv.dataset.nav); return; }
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const a = t.dataset.a, row = t.closest('[data-kind]'), pc = t.closest('.pc'), bk = t.closest('.bk'), id = row?.dataset.id;
+  const two = (key, fn) => { if (ui.menu !== key) { ui.menu = key; render(); return; } ui.menu = null; commit(fn); };
+  switch (a) {
+    // portfolio
+    case 'ptoggle': { const pid = pc.dataset.p; ui.open.has(pid) ? ui.open.delete(pid) : ui.open.add(pid); render(); break; }
+    case 'bmenu': ui.menu = ui.menu === 'b:' + bk.dataset.b ? null : 'b:' + bk.dataset.b; render(); break;
+    case 'bcol': commit(() => { S.buckets.find(x => x.id === bk.dataset.b).color = t.dataset.c; }); break;
+    case 'bdel': { const bid = bk.dataset.b; if (S.buckets.length < 2) return; two('bdel:' + bid, () => { const i = S.buckets.findIndex(x => x.id === bid), [b] = S.buckets.splice(i, 1); S.buckets[0].projects.push(...b.projects); }); break; }
+    case 'pdel': { const pid = pc.dataset.p; two('pdel:' + pid, () => { const x = findP(pid); x.b.projects = x.b.projects.filter(p => p.id !== pid); }); break; }
+    case 'projtasks': ui.tf = { proj: pc.dataset.p, who:'', st:'', pri:'', pend:'', due:'', group:'project' }; go('tasks'); break;
+    case 'projgantt': ui.gp = pc.dataset.p; go('timeline'); break;
+    case 'gotoproj': ui.open.add(t.dataset.p); go('portfolio'); document.querySelector('.pc[data-p="' + CSS.escape(t.dataset.p) + '"]')?.scrollIntoView({ block: 'center' }); break;
+    case 'taskdone': { const x = findI(id); commit(() => setStatus(x.i, t.checked ? 'Done' : 'In progress')); break; }
+    // tasks
+    case 'texp': ui.topen.has(id) ? ui.topen.delete(id) : ui.topen.add(id); render(); break;
+    case 'tdeltask': two('tdel:' + id, () => { const x = findI(id); x.p.items = x.p.items.filter(i => i.id !== id); }); break;
+    case 'tsort': { const k = t.dataset.k; ui.tsort = [k, ui.tsort[0] === k ? -ui.tsort[1] : 1]; render(); break; }
+    case 'tclear': ui.tf = { proj:'', who:'', st:'', pri:'', pend:'', due:'', group: ui.tf.group }; ui.q = ''; $('#q').value = ''; render(); break;
+    case 'whofilter': ui.tf = { proj:'', who: t.dataset.m, st:'', pri:'', pend:'', due:'open', group:'project' }; go('tasks'); break;
+    case 'gototask': { const x = findI(t.dataset.i); if (!x) return; ui.tf = { proj: x.p.id, who:'', st:'', pri:'', pend:'', due:'', group:'project' }; ui.topen.add(x.i.id); go('tasks');
+      document.querySelector('tr[data-id="' + CSS.escape(x.i.id) + '"]')?.scrollIntoView({ block: 'center' }); break; }
+    // today
+    case 'tdtick': { const it = S.today.find(x => x.id === id); commit(() => { it.done = t.checked; it.doneAt = t.checked ? today() : ''; if (it.task) { const x = findI(it.task); if (x && t.checked && !closed(x.i)) setStatus(x.i, 'Done'); } }); break; }
+    case 'tdlog': case 'tdlogopen': { const it = S.today.find(x => x.id === id), sel = row.querySelector('[data-f=pid]');
+      if (!it.pid && sel && sel.value) it.pid = sel.value;
+      if (!it.pid) { ui.msg = 'Pick a project for “' + it.t + '” first.'; render(); return; }
+      commit(() => { logToday(it, a === 'tdlog' ? 'Done' : 'Not started'); }); break; }
+    case 'tdlogall': { const its = S.today.filter(x => x.date === today() && x.done && !x.task && (!ui.me || x.who === ui.me));
+      const miss = its.filter(x => !x.pid).length;
+      commit(() => { its.forEach(x => logToday(x, 'Done')); }); if (miss) { ui.msg = miss + ' item(s) skipped – pick a project for them first.'; render(); } break; }
+    case 'tdmove': commit(() => { S.today.find(x => x.id === id).date = today(); }); break;
+    case 'tddel': two('tddel:' + id, () => { S.today = S.today.filter(x => x.id !== id); }); break;
+    case 'totoday': { const x = findI(id); commit(() => { S.today.push({ id: uid('d'), t: x.i.t, date: today(), pid: x.p.id, who: x.i.who || ui.me || '', done: false, doneAt: '', task: x.i.id }); }); break; }
+    // gantt
+    case 'gopen': { const p = t.dataset.p; ui.gopen.has(p) ? ui.gopen.delete(p) : ui.gopen.add(p); render(); break; }
+    case 'gexpand': ui.gopen = ui.gopen.size ? new Set() : new Set(allP().map(x => x.p.id)); render(); break;
+    case 'gz': ui.gz = t.dataset.z; render(); break;
+    // WOs / invoices
+    case 'wexp': ui.wopen.has(id) ? ui.wopen.delete(id) : ui.wopen.add(id); render(); break;
+    case 'vexp': ui.vopen.has(id) ? ui.vopen.delete(id) : ui.vopen.add(id); render(); break;
+    case 'wdel': two('wdel:' + id, () => { S.wos = S.wos.filter(w => w.id !== id); S.invs.forEach(v => { if (v.wo === id) v.wo = ''; }); }); break;
+    case 'vdel': two('vdel:' + id, () => { S.invs = S.invs.filter(v => v.id !== id); }); break;
+    case 'woinv': ui.vf.prefWo = id; go('invoices'); break;
+    // team
+    case 'mdel': { const m = t.dataset.m; two('mdel:' + m, () => { S.team = S.team.filter(x => x.id !== m); allT().forEach(x => { if (x.i.who === m) x.i.who = ''; }); }); break; }
+    // settings
+    case 'exp': { const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"', x = t.dataset.x; let txt;
+      if (x === 'json') txt = JSON.stringify(S, null, 1);
+      if (x === 'tasks') txt = ['Task ID,Bucket,Project,Task,Assignee,Priority,Status,Start,Due,Revised Due,Progress %,Pending From,Dependency,Blocker,Next Action,Notes,Completed On,Last Updated'].concat(allT().map(({ b, p, i }) => [tid(i), b.name, p.name, i.t, member(i.who)?.name, i.pri, i.s, i.start, i.due, i.rdue, i.pct, i.pend, i.dep, i.blk, i.next, i.n, i.done, i.upd].map(q).join(','))).join('\n');
+      if (x === 'wos') txt = ['WO No,Scope,Project,Vendor,Status,WO Date,Start,End,Value excl GST,GST %,Total,Invoiced,Paid,Balance,Remarks'].concat(S.wos.map(w => [w.no, w.title, pname(w.pid), w.vendor, w.status, w.date, w.start, w.end, num(w.val), num(w.gst), Math.round(woTotal(w)), Math.round(woInvoiced(w)), Math.round(woPaid(w)), Math.round(woTotal(w) - woInvoiced(w)), w.note].map(q).join(','))).join('\n');
+      if (x === 'invs') txt = ['Invoice No,Vendor,WO No,Project,Milestone,Invoice Date,Received,Amount excl GST,GST %,Total,Status,Pending With,Payment Due,Paid On,Reference,Days Pending,Remarks'].concat(S.invs.map(v => [v.no, v.vendor, S.wos.find(w => w.id === v.wo)?.no, pname(v.pid), v.milestone, v.date, v.recv, num(v.amt), num(v.gst), Math.round(invTotal(v)), v.status, v.pend, v.pdue, v.paid, v.ref, invAge(v) ?? '', v.note].map(q).join(','))).join('\n');
+      $('#ioTxt').value = txt; navigator.clipboard.writeText(txt).then(() => { $('#ioMsg').textContent = 'Copied to clipboard.'; }, () => { $('#ioTxt').select(); $('#ioMsg').textContent = 'Shown above – select and copy.'; }); break; }
+    case 'dl': { const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(blob), l = document.createElement('a');
+      l.href = u; l.download = 'nabl-pmo-backup-' + today() + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); break; }
+    case 'imp': try { const d = JSON.parse($('#ioTxt').value); if (!Array.isArray(d.buckets)) throw 0; commit(() => { S = norm(d); }); } catch (x) { $('#ioMsg').textContent = 'That is not valid workspace JSON.'; } break;
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target, a = t.dataset.a;
+  if (a === 'setme') { ui.me = t.value; render(); return; }
+  if (a === 'restore') { const f = t.files && t.files[0]; if (!f) return; f.text().then(txt => { try { const d = JSON.parse(txt); if (!Array.isArray(d.buckets)) throw 0; commit(() => { S = norm(d); }); } catch (x) { $('#ioMsg').textContent = 'That file is not a valid backup.'; } }); return; }
+  if (a === 'gp') { ui.gp = t.value; render(); return; }
+  if (a === 'ghide') { ui.ghide = t.checked; render(); return; }
+  if (t.dataset.tfl) { ui.tf[t.dataset.tfl] = t.value; render(); return; }
+  if (t.dataset.wfl) { ui.wf[t.dataset.wfl] = t.value; render(); return; }
+  if (t.dataset.vfl) { ui.vf[t.dataset.vfl] = t.value; render(); return; }
+  if (t.dataset.mf) { const m = member(t.dataset.m); if (m) commit(() => { m.role = t.value.trim(); }); return; }
+  if (t.dataset.pf) { const pc = t.closest('.pc'), x = findP(pc.dataset.p), f = t.dataset.pf, v = t.value.trim();
+    if (f === 'move') { commit(() => { x.b.projects = x.b.projects.filter(p => p !== x.p); S.buckets.find(b => b.id === t.value).projects.push(x.p); }); return; }
+    if (f === 'name' && !v) { render(); return; } if (x.p[f] !== v) commit(() => { x.p[f] = v; }); return; }
+  const f = t.dataset.f, row = t.closest('[data-kind]'); if (!f || !row) return;
+  const kind = row.dataset.kind, id = row.dataset.id; let v = t.value;
+  if (kind === 'td') return; // project picker on Today rows is read when logging
+  if (kind === 'task') { const x = findI(id); if (!x) return; const i = x.i;
+    if (f === 't') { v = v.trim(); if (!v || v === i.t) { render(); return; } }
+    if (f === 'proj') { if (v === x.p.id) return; const dst = findP(v); commit(() => { x.p.items = x.p.items.filter(y => y !== i); dst.p.items.push(i); i.upd = today(); }); return; }
+    if (f === 's') { commit(() => setStatus(i, v)); return; }
+    if (f === 'pct') { v = Math.max(0, Math.min(100, Math.round(+v || 0))); commit(() => { i.pct = v; if (v === 100 && i.s !== 'Done') setStatus(i, 'Done'); i.upd = today(); }); return; }
+    if (i[f] === v) return; commit(() => { i[f] = v; i.upd = today(); }); return; }
+  if (kind === 'wo') { const w = S.wos.find(x => x.id === id); if (!w || w[f] === v) return; commit(() => { w[f] = (f === 'val' || f === 'gst') ? num(v) : v; }); return; }
+  if (kind === 'inv') { const iv = S.invs.find(x => x.id === id); if (!iv || iv[f] === v) return;
+    commit(() => { iv[f] = (f === 'amt' || f === 'gst') ? num(v) : v; if (f === 'status' && v === 'Paid' && !iv.paid) iv.paid = today(); if (f === 'status' && v !== 'Paid') iv.paid = '';
+      if (f === 'wo' && v) { const w = S.wos.find(x => x.id === v); if (w) { if (!iv.vendor) iv.vendor = w.vendor; if (!iv.pid) iv.pid = w.pid; } } }); }
+});
+document.addEventListener('submit', e => {
+  const fm = e.target, a = fm.dataset.a; if (!a) return; e.preventDefault();
+  const el = fm.elements, val = n => el[n] ? el[n].value.trim() : '';
+  switch (a) {
+    case 'tdadd': { const t = val('t'); if (!t) return; if (val('pid')) ui.lastProj = val('pid');
+      commit(() => { S.today.push({ id: uid('d'), t, date: today(), pid: val('pid'), who: val('who'), done: false, doneAt: '', task: '' }); });
+      document.querySelector('form[data-a=tdadd] input[name=t]')?.focus(); break; }
+    case 'additem': { const t = val('t'); if (!t) return; const x = findP(fm.closest('.pc').dataset.p); commit(() => { x.p.items.push(newItem(x.p, { t })); }); break; }
+    case 'addproj': { const t = val('t'); if (!t) return; const b = S.buckets.find(x => x.id === fm.closest('.bk').dataset.b), id = uid('p');
+      commit(() => { b.projects.push({ id, code: 'NEW', name: t, status: 'To validate', priority: 'Medium', owner: '', note: '', brief: '', items: [] }); ui.open.add(id); }); break; }
+    case 'addbucket': { const t = val('t'); if (!t) return; commit(() => { S.buckets.push({ id: uid('b'), name: t, desc: '', color: SWATCH[S.buckets.length % SWATCH.length], projects: [] }); }); break; }
+    case 'bsave': { const b = S.buckets.find(x => x.id === fm.closest('.bk').dataset.b); commit(() => { if (val('n')) b.name = val('n'); b.desc = val('d'); ui.menu = null; }); break; }
+    case 'addtask': { const t = val('t'), x = findP(val('p')); if (!t || !x) return; ui.lastProj = x.p.id;
+      commit(() => { const it = newItem(x.p, { t, who: val('who'), pri: val('pri'), s: val('s'), start: val('start'), due: val('due'), pend: val('pend') }); if (it.s === 'Done') setStatus(it, 'Done'); x.p.items.push(it); });
+      document.querySelector('form[data-a=addtask] input[name=t]')?.focus(); break; }
+    case 'addwo': { const no = val('no'), title = val('title'); if (!no || !title) return; if (val('pid')) ui.lastProj = val('pid');
+      commit(() => { S.wos.push({ id: uid('w'), no, title, pid: val('pid'), vendor: val('vendor'), date: val('date'), start: val('start'), end: val('end'), val: num(val('val')), gst: num(val('gst') || 18), status: val('status') || 'Issued', owner: '', link: '', note: '' });
+        if (val('vendor') && !S.vendors.includes(val('vendor'))) S.vendors.push(val('vendor')); }); break; }
+    case 'addinv': { const no = val('no'); if (!no) return; const w = S.wos.find(x => x.id === val('wo'));
+      commit(() => { S.invs.push({ id: uid('v'), no, wo: val('wo'), vendor: val('vendor') || w?.vendor || '', pid: w?.pid || '', milestone: val('milestone'), date: val('date'), recv: val('recv'), amt: num(val('amt')), gst: num(val('gst') || 18), status: val('status') || 'Received', pend: '', pdue: '', paid: val('status') === 'Paid' ? today() : '', ref: '', link: '', note: '' });
+        if (val('vendor') && !S.vendors.includes(val('vendor'))) S.vendors.push(val('vendor')); ui.vf.prefWo = ''; }); break; }
+    case 'addmember': { const n = val('n'); if (!n) return; commit(() => { S.team.push({ id: uid('m'), name: n, role: val('r') }); }); break; }
+    case 'setlists': { const sp = s => [...new Set(s.split(',').map(x => x.trim()).filter(Boolean))]; commit(() => { const p = sp(val('pend')); if (p.length) S.pend = p; S.vendors = sp(val('vendors')); }); break; }
+  }
+});
+// drag projects between buckets
+let drag = null;
+document.addEventListener('dragstart', e => { const li = e.target.closest?.('.pc'); if (!li) return; drag = li.dataset.p; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', drag); } catch (x) {} });
+document.addEventListener('dragover', e => { const bk = e.target.closest('.bk[data-b]'); if (!drag || !bk) return; e.preventDefault(); document.querySelectorAll('.bk.drop').forEach(x => x !== bk && x.classList.remove('drop')); bk.classList.add('drop'); });
+document.addEventListener('drop', e => { const bk = e.target.closest('.bk[data-b]'); if (!drag || !bk) return; e.preventDefault(); const pid = drag; drag = null; const src = findP(pid), dst = S.buckets.find(x => x.id === bk.dataset.b);
+  if (!src || src.b === dst) { render(); return; } commit(() => { src.b.projects = src.b.projects.filter(p => p.id !== pid); dst.projects.push(src.p); }); });
+document.addEventListener('dragend', () => { drag = null; document.querySelectorAll('.bk.drop').forEach(x => x.classList.remove('drop')); });
+
+$('#q').addEventListener('input', e => { ui.q = e.target.value.trim(); const pos = e.target.selectionStart; render(); $('#q').focus(); try { $('#q').setSelectionRange(pos, pos); } catch (x) {} });
+$('#undo').onclick = () => { if (!hist.length) return; S = norm(JSON.parse(hist.pop())); markDirty(); render(); };
+$('#saveBtn').onclick = save;
+window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (PAGE_IDS.includes(p) && p !== ui.page) { ui.page = p; render(); } });
+window.addEventListener('beforeunload', e => { if (STANDALONE) { if (dirty) store.set('state', S); return; } if (dirty && canSave) { e.preventDefault(); e.returnValue = ''; } });
+
+if (STANDALONE) canSave = true;
+render();
+if (!STANDALONE) claude.use('artifact').then(a => { art = a; canSave = !!a; paintSave(); }, () => { canSave = false; paintSave(); });
+
+}
+</script>
+</body>
+</html>
