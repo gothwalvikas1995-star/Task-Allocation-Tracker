@@ -255,6 +255,67 @@ select.cell{padding:4px 2px}input[type=date].cell{width:146px}input[type=number]
 .pt td:nth-child(5){white-space:nowrap}
 .pt tr.prow td:first-child,.pt thead th:first-child{position:sticky;left:0;z-index:1;background:var(--pan)}
 .kcard:focus-visible{outline:2px solid var(--br)}
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-right:6px;vertical-align:middle}
+.tname{display:flex;align-items:center;gap:2px}
+.tname .cell{flex:1}
+.tog{min-width:26px;min-height:28px;font-size:12px;display:inline-block}
+.subarrow{display:inline-block;width:26px;text-align:right;padding-right:4px;color:var(--mut);flex:none}
+tr.subr .tname{padding-left:22px}
+tr.parr .tname .cell{font-weight:700}
+.kidsum{font-size:12px;color:var(--mut);padding:0 6px 0 34px}
+tr.subr .kidsum{padding-left:52px}
+.roll{display:inline-block;font-weight:700;padding:6px;font-size:14px}
+.addsub{opacity:0;transition:opacity .15s;padding:2px 8px;min-height:28px}
+tr:hover .addsub,.addsub:focus{opacity:1}
+@media (hover:none){.addsub{opacity:1}}
+tr.subform>td{background:color-mix(in srgb,#2563eb 6%,var(--pan));padding:8px 6px}
+tr.subform input{min-height:40px}
+.pcell{display:flex;align-items:flex-start;gap:4px}
+.ptog{min-width:30px;min-height:30px;margin-top:-2px;font-size:13px}
+tr.prow.pex>td{border-bottom-color:transparent}
+tr.ptr>td{background:color-mix(in srgb,var(--ink) 2.5%,var(--pan));padding-top:6px;padding-bottom:6px;font-size:13.5px}
+tr.ptr .ptask{display:flex;align-items:center;gap:6px;padding-left:24px}
+tr.ptr.sub .ptask{padding-left:50px}
+tr.ptr .ptask input{width:17px;height:17px;accent-color:#2e7d4f;flex:none}
+tr.ptr .tlink{font-weight:500;text-align:left}
+tr.ptr.dn .tlink{color:var(--mut);text-decoration:line-through}
+tr.ptr .tl{display:grid;gap:1px}tr.ptr .tl small{font-size:11.5px}
+.pt thead th:first-child{min-width:360px}
+tr.ptr.addrow>td{padding:6px 10px 12px;border-bottom:1px solid var(--rule)}
+.kexp{border:0;background:none;padding:2px 0;font-size:12.5px;font-weight:600;color:var(--mut);text-align:left;min-height:28px}
+.kexp:hover{color:var(--ink)}
+.ktl{list-style:none;margin:0;padding:6px 0 0;border-top:1px solid var(--rule);display:grid;gap:1px;max-height:260px;overflow:auto}
+.ktl li.sub{padding-left:16px}
+.ktl button{border:0;background:none;padding:3px 0;text-align:left;font-size:12.5px;display:flex;align-items:center;width:100%}
+.ktl button:hover span{text-decoration:underline}
+.gl .sub2{padding-left:40px}
+.gl .gpar span{font-weight:700}
+.gl .nm .tog{min-width:22px}
+.bar.psum{top:15px;height:10px;background:#44403c;border-radius:2px;padding:0}
+.bar.psum .pf{background:#2e7d4f}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.mcard{background:var(--pan);border:1px solid var(--rule);border-top:4px solid var(--a,#8a847b);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start}
+.mcard header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mcard header small{display:block;color:var(--mut);font-size:12.5px}
+.mname{font-size:17px;font-weight:700}
+.avb{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--a);border:1px solid var(--a);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.avb i{width:8px;height:8px;border-radius:50%;background:var(--a)}
+.capr{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.capr b{color:var(--ink)}
+.capin input{width:52px;min-height:30px;border:1px solid var(--rule);background:var(--pan);border-radius:6px;padding:0 4px;font-size:14px;text-align:center}
+.meter.cap{height:10px}
+.mst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mst div{background:var(--soft);border-radius:8px;padding:7px 8px}
+.mst b{display:block;font-size:18px;line-height:1.15}.mst span{font-size:11px;color:var(--mut)}
+.mst .hot b{color:var(--br)}.mst .warn b{color:#b45309}
+.mfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.mfoot small{display:block;font-size:11px;color:var(--mut);margin-bottom:4px}
+.mbtn{display:flex;gap:6px}
+.spark{display:inline-flex;align-items:flex-end;gap:3px;height:30px}
+.spark i{display:block;width:12px;background:#2e7d4f;border-radius:2px 2px 0 0}
+.addm{border-top-color:var(--rule);border-style:dashed}
+.addm h3{margin:0}
+.db .spark{display:flex;margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -277,7 +338,6 @@ const PRI = ["Critical","High","Medium","Low"];
 const WO_ST = ["Draft","Approval pending","Issued","Active","Completed","Closed","Cancelled"];
 const INV_ST = ["Received","Under verification","Sent to Finance","Approved for payment","Paid","On hold","Rejected"];
 const SWATCH = ["#c8371e","#1f6f78","#3b4cca","#b7791f","#7a3e72","#4a5568","#0f766e","#9a3412","#1d4ed8","#57534e"];
-const SCOL = {"To validate":"#b9b3aa","Not started":"#8a847b","In progress":"#1f6f78","In review":"#e9a23b","UAT / sign-off":"#f2c14e","Blocked":"#7f1d1d","On hold":"#d8d3cb","Delayed":"#c8371e","Done":"#141414","Cancelled":"#ece8e2"};
 const I = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
 const PAGES = [
   ['sec','Plan'],
@@ -314,11 +374,23 @@ const opt = (arr, v, blank) => (blank !== undefined ? '<option value="">' + esc(
 
 // ---------- state
 function norm(d){
-  d.v = 3; const ids = JSON.stringify(d).match(/"id":"[a-z]+(\d+)"/g) || []; d.seq = Math.max(d.seq || 0, ...ids.map(x => +x.replace(/\D/g, '')));
+  d.v = 4; const ids = JSON.stringify(d).match(/"id":"[a-z]+(\d+)"/g) || []; d.seq = Math.max(d.seq || 0, ...ids.map(x => +x.replace(/\D/g, '')));
   d.team = d.team || []; d.pend = d.pend || ['Vendor','NABL','QCI – IT','QCI – Finance','Management','Other'];
   d.vendors = d.vendors || []; d.wos = d.wos || []; d.invs = d.invs || []; d.today = d.today || [];
-  const def = { n:'', who:'', pri:'Medium', start:'', due:'', rdue:'', pct:0, pend:'', dep:'', blk:'', next:'', upd:'', done:'' };
-  (d.buckets || (d.buckets = [])).forEach(b => { b.projects = b.projects || []; b.projects.forEach(p => { p.items = p.items || []; p.items.forEach(i => { for (const k in def) if (i[k] === undefined || i[k] === null) i[k] = def[k]; if (!i.s) i.s = 'Not started'; }); }); });
+  d.team.forEach(m => { if (!m.cap) m.cap = 10; });
+  const def = { n:'', who:'', pri:'Medium', start:'', due:'', rdue:'', pct:0, pend:'', dep:'', blk:'', next:'', upd:'', done:'', parent:'' };
+  (d.buckets || (d.buckets = [])).forEach(b => { b.projects = b.projects || []; b.projects.forEach(p => {
+    p.items = p.items || [];
+    p.items.forEach(i => { for (const k in def) if (i[k] === undefined || i[k] === null) i[k] = def[k]; if (!i.s) i.s = 'Not started'; });
+    // one-time: turn "Includes: a; b; c" notes into real subtasks
+    const out = [];
+    p.items.forEach(i => { out.push(i);
+      if (!i.parent && /^Includes: /.test(i.n) && !p.items.some(c => c.parent === i.id)) {
+        i.n.replace(/^Includes: /, '').split(';').map(s => s.trim()).filter(Boolean).forEach(t => out.push(Object.assign({}, def, { id: 'i' + (++d.seq), t, s: i.s === 'Done' ? 'Done' : i.s, pri: i.pri, who: i.who, parent: i.id, pct: i.s === 'Done' ? 100 : 0, done: i.s === 'Done' ? i.done : '' })));
+        i.n = '';
+      } });
+    p.items = out;
+  }); });
   return d;
 }
 let S = norm(JSON.parse(document.getElementById('data').textContent));
@@ -329,6 +401,9 @@ const isDone = s => s === 'Done';
 const closed = i => i.s === 'Done' || i.s === 'Cancelled';
 const allP = () => S.buckets.flatMap(b => b.projects.map(p => ({ b, p })));
 const allT = () => S.buckets.flatMap(b => b.projects.flatMap(p => p.items.map(i => ({ b, p, i }))));
+const kidsOf = (p, id) => p.items.filter(c => c.parent === id);
+const hasKids = (p, i) => p.items.some(c => c.parent === i.id);
+const allL = () => allT().filter(x => !hasKids(x.p, x.i));   // leaf tasks: used for counts, so a parent and its subtasks are not double counted
 const findP = id => allP().find(x => x.p.id === id);
 const findI = id => allT().find(x => x.i.id === id);
 const member = id => S.team.find(m => m.id === id);
@@ -337,12 +412,44 @@ const tid = i => 'T-' + String(i.id).replace(/\D/g, '').padStart(3, '0');
 const effDue = i => i.rdue || i.due;
 const daysLeft = i => { const d = effDue(i); if (!d || closed(i)) return null; return dnum(d) - dnum(today()); };
 const stale = i => !closed(i) && i.upd && dnum(today()) - dnum(i.upd) > 7;
-const stats = p => { const its = p.items.filter(i => i.s !== 'Cancelled'), t = its.length, d = its.filter(i => isDone(i.s)).length; return { t, d, pct: t ? Math.round(d / t * 100) : 0 }; };
+function rollPct(p, i){ const ks = kidsOf(p, i.id).filter(c => c.s !== 'Cancelled'); if (!ks.length) return i.s === 'Done' ? 100 : (+i.pct || 0); return Math.round(ks.reduce((a, c) => a + rollPct(p, c), 0) / ks.length); }
+const stats = p => { const its = p.items.filter(i => i.s !== 'Cancelled' && !hasKids(p, i)), t = its.length, d = its.filter(i => isDone(i.s)).length; return { t, d, pct: t ? Math.round(d / t * 100) : 0 }; };
 const bStats = b => { let t = 0, d = 0; b.projects.forEach(p => { const s = stats(p); t += s.t; d += s.d; }); return { t, d, pct: t ? Math.round(d / t * 100) : 0 }; };
-const sClass = s => ({ 'Done':'s-done','Completed':'s-done','Live / post go-live':'s-done','Paid':'s-done','Closed':'s-done','In progress':'s-prog','Planning':'s-prog','Prototype / concept':'s-prog','Active':'s-prog','Issued':'s-prog','Approved for payment':'s-prog','UAT / sign-off':'s-uat','UAT sign-off pending':'s-uat','In review':'s-uat','Under verification':'s-uat','Sent to Finance':'s-uat','Approval pending':'s-uat','On hold':'s-hold','Not started':'s-hold','Cancelled':'s-hold','Received':'s-val','Draft':'s-val','Delayed':'s-late','Blocked':'s-late','Rejected':'s-late','To validate':'s-val' })[s] || 's-val';
-const chip = s => '<span class="chip ' + sClass(s) + '">' + esc(s) + '</span>';
+// status colours (Done = green); [background, text, dashed]
+const STC = {
+  'Done':['#2e7d4f','#fff'], 'Completed':['#2e7d4f','#fff'], 'Live / post go-live':['#2e7d4f','#fff'], 'Paid':['#2e7d4f','#fff'], 'Closed':['#2e7d4f','#fff'],
+  'In progress':['#2563eb','#fff'], 'Active':['#2563eb','#fff'], 'Issued':['#2563eb','#fff'],
+  'Planning':['#0e7490','#fff'], 'Prototype / concept':['#0e7490','#fff'], 'Approved for payment':['#0e7490','#fff'],
+  'In review':['#7c3aed','#fff'], 'Under verification':['#7c3aed','#fff'], 'Sent to Finance':['#7c3aed','#fff'],
+  'UAT / sign-off':['#f2c14e','#3a2a00'], 'UAT sign-off pending':['#f2c14e','#3a2a00'], 'Approval pending':['#f2c14e','#3a2a00'],
+  'Blocked':['#c8371e','#fff'], 'Rejected':['#c8371e','#fff'], 'Delayed':['#ea580c','#fff'],
+  'On hold':['#8f8a83','#fff'], 'Cancelled':['#d6d3d1','#57534e'],
+  'Not started':['#e7e5e4','#44403c'], 'Draft':['#e7e5e4','#44403c'], 'Received':['#e7e5e4','#44403c'],
+  'To validate':['transparent','#78716c',1],
+};
+const stc = s => STC[s] || ['transparent', '#78716c', 1];
+const chip = s => { const [bg, fg, dash] = stc(s); return '<span class="chip" style="background:' + bg + ';color:' + fg + ';border-color:' + (dash ? '#a8a29e' : bg) + (dash ? ';border-style:dashed' : '') + '">' + esc(s) + '</span>'; };
+const sdot = s => '<span class="sdot" style="background:' + (stc(s)[2] ? '#cfc9c0' : stc(s)[0]) + '" title="' + esc(s) + '"></span>';
+const selStyle = s => { const [bg, fg, dash] = stc(s); return dash ? 'border:1px dashed #a8a29e' : 'background:' + bg + ';color:' + fg + ';font-weight:600'; };
 function setStatus(i, s){ i.s = s; if (s === 'Done') { i.pct = 100; if (!i.done) i.done = today(); } else { i.done = ''; if (i.pct === 100) i.pct = 90; } i.upd = today(); }
-function newItem(p, o){ return Object.assign({ id: uid('i'), t: '', s: 'Not started', n: '', who: '', pri: p.priority || 'Medium', start: '', due: '', rdue: '', pct: 0, pend: '', dep: '', blk: '', next: '', upd: today(), done: '' }, o); }
+// change a task's status and keep its parent in step with its subtasks
+function setSt(x, s){
+  setStatus(x.i, s);
+  const p = x.p, par = x.i.parent && p.items.find(i => i.id === x.i.parent); if (!par) return;
+  const ks = kidsOf(p, par.id).filter(c => c.s !== 'Cancelled');
+  if (ks.length && ks.every(c => c.s === 'Done')) { if (par.s !== 'Done') setStatus(par, 'Done'); }
+  else if (par.s === 'Done') setStatus(par, 'In progress');
+  else if (['In progress','In review','UAT / sign-off','Done'].includes(s) && ['To validate','Not started'].includes(par.s)) setStatus(par, 'In progress');
+  par.upd = today();
+}
+function newItem(p, o){ return Object.assign({ id: uid('i'), t: '', s: 'Not started', n: '', who: '', pri: p.priority || 'Medium', start: '', due: '', rdue: '', pct: 0, pend: '', dep: '', blk: '', next: '', upd: today(), done: '', parent: '' }, o); }
+// order a project's (or any) task list so subtasks follow their parent
+function treeOrder(xs, collapsed){
+  const ids = new Set(xs.map(x => x.i.id)), out = [];
+  xs.filter(x => !x.i.parent || !ids.has(x.i.parent)).forEach(x => { out.push(x); if (!collapsed || !collapsed.has(x.i.id)) xs.filter(c => c.i.parent === x.i.id).forEach(c => out.push(c)); });
+  return out;
+}
+const SCOL = Object.fromEntries(ST_ITEMS.map(x => [x, stc(x)[2] ? '#cfc9c0' : stc(x)[0]]));
 const watchReason = p => { const s = stats(p), r = [];
   if (p.status === 'Delayed') r.push('Delayed'); if (p.status === 'On hold') r.push('On hold');
   if (p.status === 'UAT sign-off pending') r.push('Awaiting UAT sign-off');
@@ -367,7 +474,7 @@ const ui = {
   tf: store.get('tf', { proj:'', who:'', st:'', pri:'', pend:'', due:'open', group:'project' }), tsort: store.get('tsort', ['id', 1]),
   lastProj: store.get('lastProj', ''), me: store.get('me', ''), gp: store.get('gp', 'all'), gz: store.get('gz', 'month'), gopen: new Set(store.get('gopen', [])), ghide: store.get('ghide', false),
   wf: { proj:'', st:'' }, vf: { proj:'', st:'', wo:'' }, msg: '',
-  pv: store.get('pv', 'table'), pfl: { h:'', st:'', pri:'', own:'' }, pcol: new Set(store.get('pcol', [])), drawer: null, newB: '',
+  pv: store.get('pv', 'table'), pfl: { h:'', st:'', pri:'', own:'' }, pcol: new Set(store.get('pcol', [])), drawer: null, newB: '', pexp: new Set(store.get('pexp', [])), tcol: new Set(store.get('tcol', [])), addSub: null, af: '',
 };
 let hist = [], dirty = false, art = null, canSave = null, timer = null;
 
@@ -392,11 +499,11 @@ async function save(){
     else if (/conflict/.test(c)) paintSave('Someone else saved first – reloading');
     else { paintSave('Could not save – try again'); $('#saveBtn').hidden = false; } }
 }
-function persistUI(){ store.set('open', [...ui.open]); store.set('tf', ui.tf); store.set('tsort', ui.tsort); store.set('gp', ui.gp); store.set('gz', ui.gz); store.set('gopen', [...ui.gopen]); store.set('ghide', ui.ghide); store.set('me', ui.me); store.set('pv', ui.pv); store.set('pcol', [...ui.pcol]); store.set('lastProj', ui.lastProj); }
+function persistUI(){ store.set('open', [...ui.open]); store.set('tf', ui.tf); store.set('tsort', ui.tsort); store.set('gp', ui.gp); store.set('gz', ui.gz); store.set('gopen', [...ui.gopen]); store.set('ghide', ui.ghide); store.set('me', ui.me); store.set('pv', ui.pv); store.set('pcol', [...ui.pcol]); store.set('pexp', [...ui.pexp]); store.set('tcol', [...ui.tcol]); store.set('lastProj', ui.lastProj); }
 
 // ---------- shell
 function renderNav(){
-  const ov = allT().filter(x => { const d = daysLeft(x.i); return d !== null && d < 0; }).length;
+  const ov = allL().filter(x => { const d = daysLeft(x.i); return d !== null && d < 0; }).length;
   const td = S.today.filter(t => t.date <= today() && !t.done && (!ui.me || t.who === ui.me)).length;
   const inv = S.invs.filter(invOpen).length;
   const badge = { today: td, tasks: ov, invoices: inv };
@@ -411,7 +518,7 @@ function kpis(arr){ return '<div class="kpis">' + arr.map(([v, l, h]) => '<div' 
 
 // ================= OVERVIEW
 function pHome(){
-  const ps = allP(), ts = allT(), items = ts.map(x => x.i).filter(i => i.s !== 'Cancelled'), done = items.filter(i => isDone(i.s)).length;
+  const ps = allP(), ts = allL(), items = ts.map(x => x.i).filter(i => i.s !== 'Cancelled'), done = items.filter(i => isDone(i.s)).length;
   const over = ts.filter(x => { const d = daysLeft(x.i); return d !== null && d < 0; });
   const week = ts.filter(x => { const d = daysLeft(x.i); return d !== null && d >= 0 && d <= 7; });
   const pct = items.length ? Math.round(done / items.length * 100) : 0;
@@ -453,7 +560,7 @@ function pToday(){
   const doneN = list.filter(t => t.done).length, unlogged = list.filter(t => t.done && !t.task);
   const d = new Date();
   head('Today', d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · your daily to-do list; finished items can be logged into the task register');
-  const plate = allT().filter(x => !closed(x.i) && (!me || x.i.who === me) && ((daysLeft(x.i) ?? 99) <= 0 || x.i.s === 'In progress' || x.i.s === 'Blocked'))
+  const plate = allL().filter(x => !closed(x.i) && (!me || x.i.who === me) && ((daysLeft(x.i) ?? 99) <= 0 || x.i.s === 'In progress' || x.i.s === 'Blocked'))
     .sort((a, b) => (daysLeft(a.i) ?? 99) - (daysLeft(b.i) ?? 99)).slice(0, 15);
   const projSel = (v, name) => '<select class="cell" ' + name + ' style="max-width:210px"><option value="">Pick project…</option>' + projOpts(v) + '</select>';
   const li = t => { const tk = t.task && findI(t.task);
@@ -502,7 +609,7 @@ const projOpts = v => S.buckets.map(b => '<optgroup label="' + esc(b.name) + '">
 const HEALTH = ['On track', 'At risk', 'Off track', 'On hold', 'Not started', 'Complete'];
 const HCOL = { 'On track': '#2e7d4f', 'At risk': '#d9a520', 'Off track': '#c8371e', 'On hold': '#9a948b', 'Not started': '#b9b3aa', 'Complete': '#141414' };
 function pInfo(p){
-  const its = p.items.filter(i => i.s !== 'Cancelled'), open = its.filter(i => !closed(i));
+  const its = p.items.filter(i => i.s !== 'Cancelled' && !hasKids(p, i)), open = its.filter(i => !closed(i));
   const over = open.filter(i => (daysLeft(i) ?? 0) < 0), blocked = open.filter(i => i.s === 'Blocked' || i.blk);
   const st = stats(p), started = its.some(i => !['To validate', 'Not started'].includes(i.s));
   const dates = its.flatMap(i => [i.start, effDue(i)]).filter(Boolean).sort();
@@ -548,7 +655,7 @@ function pPortfolio(){
     '<label>Status<select data-pfl="st">' + opt(ST_PROJ, ui.pfl.st, 'All') + '</select></label>' +
     '<label>Priority<select data-pfl="pri">' + opt(PRI, ui.pfl.pri, 'All') + '</select></label>' +
     '<label>Owner<select data-pfl="own">' + opt(owners, ui.pfl.own, 'All') + '</select></label>' +
-    (filt ? '<button class="btn ghost" data-a="pfclear">Clear filters</button>' : '') +
+    (filt ? '<button class="btn ghost" data-a="pfclear">Clear filters</button>' : '') + '<button class="btn ghost" data-a="pexpall">' + (ui.pexp.size >= allP().length ? 'Collapse all tasks' : 'Expand all tasks') + '</button>' +
     '<span class="sp"></span><button class="btn ghost" data-a="drawer" data-d="buckets">Manage buckets</button><button class="btn pri" data-a="drawer" data-d="new">+ New project</button></div>';
   if (ui.pv === 'board') {
     h += '<div class="kb">' + S.buckets.map(b => { const xs = shown.filter(x => x.b === b), st = bStats(b);
@@ -558,7 +665,7 @@ function pPortfolio(){
           return '<div class="kcard" role="button" tabindex="0" draggable="true" data-p="' + esc(x.p.id) + '" data-a="drawer" data-d="' + esc(x.p.id) + '"><span class="kh">' + hBadge(inf.health, true) + '<span class="kname">' + esc(x.p.name) + '</span></span>' +
             '<span class="kmeta">' + chip(x.p.status) + (['High', 'Critical'].includes(x.p.priority) ? '<span class="chip p-' + esc(x.p.priority) + '">' + esc(x.p.priority) + '</span>' : '') + '</span>' +
             '<span class="pbar"><span class="meter"><i style="width:' + inf.st.pct + '%"></i></span>' + inf.st.d + '/' + inf.st.t + '</span>' +
-            '<span class="kfoot"><span>' + esc(x.p.owner || 'No owner') + '</span>' + (inf.over ? '<span class="hotc">' + inf.over + ' overdue</span>' : inf.next ? '<span>Next ' + fmtD(inf.next) + '</span>' : '<span></span>') + '</span></div>'; }).join('')
+            '<span class="kfoot"><span>' + esc(x.p.owner || 'No owner') + '</span>' + (inf.over ? '<span class="hotc">' + inf.over + ' overdue</span>' : inf.next ? '<span>Next ' + fmtD(inf.next) + '</span>' : '<span></span>') + '</span>' + kTasks(x) + '</div>'; }).join('')
           : '<p class="empty kempty">' + (b.projects.length ? 'No matches' : 'Drop a project here') + '</p>') +
         '</div><button class="kadd" data-a="drawer" data-d="new" data-b="' + esc(b.id) + '">+ Add project</button></section>'; }).join('') + '</div>';
   } else {
@@ -570,7 +677,8 @@ function pPortfolio(){
         '<span class="gmeta">' + b.projects.length + ' project' + (b.projects.length === 1 ? '' : 's') + ' · ' + st.pct + '% of tasks done' + (bo ? ' · <span class="hotc">' + bo + ' overdue</span>' : '') + (b.desc ? ' · ' + esc(b.desc) : '') + '</span>' +
         '<button class="btn sm ghost gadd" data-a="drawer" data-d="new" data-b="' + esc(b.id) + '">+ Project</button></td></tr>' +
         (col ? '' : xs.map(x => { const p = x.p, inf = x.inf;
-          return '<tr class="prow"><td><button class="pname" data-a="drawer" data-d="' + esc(p.id) + '"><b>' + esc(p.name) + '</b><small>' + esc(p.code) + (p.note ? ' · ' + esc(p.note) : '') + '</small></button></td>' +
+          const ex = ui.pexp.has(p.id);
+          return '<tr class="prow' + (ex ? ' pex' : '') + '"><td><div class="pcell"><button class="icon ptog" data-a="pexp" data-p="' + esc(p.id) + '" aria-expanded="' + ex + '" aria-label="' + (ex ? 'Hide' : 'Show') + ' tasks of ' + esc(p.name) + '">' + (ex ? '▾' : '▸') + '</button><button class="pname" data-a="drawer" data-d="' + esc(p.id) + '"><b>' + esc(p.name) + '</b><small>' + esc(p.code) + (p.note ? ' · ' + esc(p.note) : '') + '</small></button></div></td>' +
             '<td>' + hBadge(inf.health) + (p.health ? '<small class="ovr" title="Set manually">set</small>' : '') + '</td><td>' + chip(p.status) + '</td>' +
             '<td><span class="pri ' + (['High', 'Critical'].includes(p.priority) ? 'hotc' : '') + '">' + esc(p.priority) + '</span></td>' +
             '<td>' + (p.owner ? esc(p.owner) : '<span class="mut">—</span>') + '</td>' +
@@ -579,16 +687,42 @@ function pPortfolio(){
             '<td>' + (inf.next ? fmtD(inf.next) : '<span class="mut">—</span>') + '</td>' +
             '<td class="nw">' + (inf.start || inf.end ? fmtD(inf.start) + ' – ' + fmtD(inf.end) : '<span class="mut">No dates</span>') + '</td>' +
             '<td class="n">' + (inf.wos ? inrS(inf.woV) + '<small class="mut">' + (inf.woV ? Math.round(inf.woI / inf.woV * 100) : 0) + '% invoiced</small>' : '<span class="mut">—</span>') + '</td>' +
-            '<td class="nw mut">' + (inf.upd ? fmtD(inf.upd) : '—') + '</td></tr>'; }).join('') + (!col && !xs.length ? '<tr><td colspan="12" class="empty" style="padding:12px 14px">No projects in this bucket yet.</td></tr>' : ''));
+            '<td class="nw mut">' + (inf.upd ? fmtD(inf.upd) : '—') + '</td></tr>' + (ex ? pTaskRows(x) : ''); }).join('') + (!col && !xs.length ? '<tr><td colspan="12" class="empty" style="padding:12px 14px">No projects in this bucket yet.</td></tr>' : ''));
     }).join('') + '</tbody></table></div></section>' +
     '<p class="hint" style="margin-top:10px">Health: <b>Off track</b> = project delayed, 3+ overdue tasks, or a High/Critical task overdue · <b>At risk</b> = any overdue or blocked task · override it on the project.</p>';
   }
-  return h + drawer();
+  return h;
 }
+// tasks shown under an expanded project in the portfolio table
+function pTaskRows(x){
+  const p = x.p, its = treeOrder(p.items.map(i => ({ i, p, b: x.b })), ui.tcol);
+  return its.map(y => { const i = y.i, kids = kidsOf(p, i.id), kd = kids.filter(c => c.s === 'Done').length, dl = daysLeft(i), pc = rollPct(p, i);
+    return '<tr class="ptr' + (i.parent ? ' sub' : '') + (closed(i) ? ' dn' : '') + '" data-kind="task" data-id="' + esc(i.id) + '" data-p="' + esc(p.id) + '">' +
+      '<td><div class="ptask">' + (kids.length ? '<button class="icon tog" data-a="tcol" aria-label="Toggle subtasks">' + (ui.tcol.has(i.id) ? '▸' : '▾') + '</button>' : i.parent ? '<span class="subarrow">↳</span>' : '<span class="tog"></span>') +
+        '<input type="checkbox" data-a="taskdone"' + (i.s === 'Done' ? ' checked' : '') + ' aria-label="Done: ' + esc(i.t) + '">' +
+        '<span class="tl"><button class="lk tlink" data-a="gototask" data-i="' + esc(i.id) + '"><span class="mut">' + tid(i) + '</span> ' + esc(i.t) + '</button>' + (kids.length ? '<small class="mut">' + kd + ' of ' + kids.length + ' subtasks done</small>' : '') + '</span></div></td>' +
+      '<td colspan="2">' + chip(i.s) + '</td><td class="' + (['High', 'Critical'].includes(i.pri) ? 'hotc' : '') + '">' + esc(i.pri) + '</td>' +
+      '<td class="nw">' + (member(i.who) ? esc(member(i.who).name) : '<span class="mut">Unassigned</span>') + '</td>' +
+      '<td><span class="pbar"><span class="meter"><i style="width:' + pc + '%;background:' + (pc === 100 ? '#2e7d4f' : 'var(--ink)') + '"></i></span><span class="pct">' + pc + '%</span></span></td>' +
+      '<td></td><td class="n' + (dl !== null && dl < 0 ? ' hotc' : '') + '">' + (dl !== null && dl < 0 ? -dl + 'd late' : '') + '</td>' +
+      '<td class="nw">' + (effDue(i) ? fmtD(effDue(i)) : '<span class="mut">—</span>') + '</td>' +
+      '<td class="nw">' + (i.start || effDue(i) ? fmtD(i.start) + ' – ' + fmtD(effDue(i)) : '') + '</td><td></td>' +
+      '<td class="nw mut">' + (i.upd ? fmtD(i.upd) : '—') + '</td></tr>'; }).join('') +
+    '<tr class="ptr addrow" data-p="' + esc(p.id) + '"><td colspan="12"><form class="add" data-a="additem" style="max-width:640px;padding-left:34px"><input name="t" placeholder="Add a task to ' + esc(p.name) + '" aria-label="New task"><button class="btn sm">Add task</button></form></td></tr>';
+}
+// task list inside an expanded board card
+function kTasks(x){
+  const p = x.p, n = p.items.length, ex = ui.pexp.has(p.id);
+  if (!n) return '';
+  return '<button class="kexp" data-a="pexp" data-p="' + esc(p.id) + '" aria-expanded="' + ex + '">' + (ex ? '▾ Hide' : '▸ Show') + ' ' + n + ' tasks</button>' +
+    (ex ? '<ul class="ktl">' + treeOrder(p.items.map(i => ({ i, p, b: x.b })), null).map(y => '<li class="' + (y.i.parent ? 'sub' : '') + '"><button data-a="gototask" data-i="' + esc(y.i.id) + '">' + sdot(y.i.s) + '<span' + (closed(y.i) ? ' class="mut"' : '') + '>' + esc(y.i.t) + '</span></button></li>').join('') + '</ul>' : '');
+}
+
 function drawer(){
   const d = ui.drawer; if (!d) return '';
   let body = '';
-  if (d === 'buckets') {
+  if (d.startsWith('m:')) body = memberDrawer(d.slice(2));
+  else if (d === 'buckets') {
     body = '<header class="dh"><h2>Manage buckets</h2><button class="icon" data-a="dclose" aria-label="Close">✕</button></header><div class="db">' +
       '<p class="hint">Buckets group projects by theme, stakeholder or programme. Deleting a bucket moves its projects to the first remaining bucket.</p>' +
       S.buckets.map((b, i) => '<div class="bed" data-b="' + esc(b.id) + '"><div class="bedr"><span class="dot" style="--c:' + esc(b.color) + '"></span><input data-bf="name" value="' + esc(b.name) + '" aria-label="Bucket name"><button class="icon" data-a="bup" aria-label="Move up"' + (i ? '' : ' disabled') + '>↑</button><button class="icon" data-a="bdn" aria-label="Move down"' + (i < S.buckets.length - 1 ? '' : ' disabled') + '>↓</button>' +
@@ -642,33 +776,46 @@ function tFilter(x){
   if (q && !(tid(i) + ' ' + i.t + ' ' + i.n + ' ' + i.blk + ' ' + i.next + ' ' + x.p.name + ' ' + (member(i.who)?.name || '')).toLowerCase().includes(q)) return false;
   return true;
 }
-function trow(x){
-  const { b, p, i } = x, dl = daysLeft(i), open = ui.topen.has(i.id);
-  const cls = closed(i) ? 'dn' : dl !== null && dl < 0 ? 'late' : dl !== null && dl <= 7 ? 'soon' : '';
+// assignee options; with load, each name shows open tasks and utilisation
+const whoOpts = (v, blank, load) => { const ts = load ? teamStats() : []; return opt(S.team.map(m => { const t = ts.find(z => z.id === m.id); return [m.id, m.name + (t ? ' · ' + t.op + ' open · ' + t.util + '%' : '')]; }), v, blank); };
+function trow(x, shown){
+  const { b, p, i } = x, dl = daysLeft(i), open = ui.topen.has(i.id), kids = kidsOf(p, i.id), isSub = !!i.parent, par = isSub && p.items.find(z => z.id === i.parent);
+  const kd = kids.filter(c => c.s === 'Done').length, col = ui.tcol.has(i.id);
+  const cls = (closed(i) ? 'dn' : dl !== null && dl < 0 ? 'late' : dl !== null && dl <= 7 ? 'soon' : '') + (isSub ? ' subr' : '') + (kids.length ? ' parr' : '');
   const dtx = closed(i) ? (i.done ? '✓ ' + fmtD(i.done) : '✓') : dl === null ? '—' : dl < 0 ? -dl + 'd late' : dl === 0 ? 'Due today' : dl + 'd left';
   const dcl = closed(i) || dl === null ? 'm' : dl < 0 ? 'l' : dl <= 7 ? 's' : '';
   const inp = (f, type, extra) => '<input class="cell" type="' + type + '" data-f="' + f + '" value="' + esc(i[f]) + '"' + (extra || '') + ' aria-label="' + f + '">';
+  const lead = kids.length ? '<button class="icon tog" data-a="tcol" aria-expanded="' + !col + '" aria-label="' + (col ? 'Show' : 'Hide') + ' subtasks">' + (col ? '▸' : '▾') + '</button>' : isSub ? '<span class="subarrow" aria-hidden="true">↳</span>' : '<span class="tog"></span>';
   let h = '<tr class="' + cls + '" data-kind="task" data-id="' + esc(i.id) + '">' +
     '<td><button class="icon" data-a="texp" aria-expanded="' + open + '" aria-label="Details">' + (open ? '▾' : '▸') + '</button></td><td class="id">' + tid(i) + '</td>' +
-    '<td style="min-width:260px"><input class="cell" data-f="t" value="' + esc(i.t) + '" aria-label="Task">' + (i.blk && !closed(i) ? '<div style="font-size:12px;color:var(--br);padding:0 6px">Blocker: ' + esc(i.blk) + '</div>' : '') + '</td>' +
-    '<td><select class="cell" data-f="proj" style="width:190px" aria-label="Project">' + projOpts(p.id) + '</select></td>' +
+    '<td style="min-width:300px"><div class="tname">' + lead + '<input class="cell" data-f="t" value="' + esc(i.t) + '" aria-label="Task">' +
+      (!isSub ? '<button class="btn sm ghost addsub" data-a="addsub" title="Add a subtask">+ Sub</button>' : '') + '</div>' +
+      (kids.length ? '<div class="kidsum">' + kd + '/' + kids.length + ' subtasks done</div>' : '') +
+      (isSub && par && shown && !shown.has(par.id) ? '<div class="kidsum">Subtask of ' + tid(par) + ' · ' + esc(par.t) + '</div>' : '') +
+      (i.blk && !closed(i) ? '<div style="font-size:12px;color:var(--br);padding:0 6px">Blocker: ' + esc(i.blk) + '</div>' : '') + '</td>' +
+    '<td><select class="cell" data-f="proj" style="width:190px" aria-label="Project"' + (isSub ? ' disabled title="Move the parent task to change project"' : '') + '>' + projOpts(p.id) + '</select></td>' +
     '<td><select class="cell" data-f="who" style="width:150px" aria-label="Assignee">' + opt(S.team.map(m => [m.id, m.name]), i.who, 'Unassigned') + '</select></td>' +
     '<td><select class="cell' + (['High','Critical'].includes(i.pri) ? ' hotc' : '') + '" data-f="pri" style="width:104px" aria-label="Priority">' + opt(PRI, i.pri) + '</select></td>' +
-    '<td><select class="cell' + (['Blocked','Delayed'].includes(i.s) ? ' hotc' : '') + '" data-f="s" style="width:150px" aria-label="Status">' + opt(ST_ITEMS, i.s) + '</select></td>' +
+    '<td><select class="cell" data-f="s" style="width:150px;' + selStyle(i.s) + '" aria-label="Status">' + opt(ST_ITEMS, i.s) + '</select></td>' +
     '<td>' + inp('start', 'date') + '</td><td>' + inp('due', 'date') + '</td><td>' + inp('rdue', 'date', ' title="Revised due date – keep the original due date"') + '</td>' +
-    '<td>' + inp('pct', 'number', ' min="0" max="100" step="5" style="width:66px"') + '</td>' +
+    '<td>' + (kids.length ? '<span class="roll" title="Average of its subtasks">' + rollPct(p, i) + '%</span>' : inp('pct', 'number', ' min="0" max="100" step="5" style="width:66px"')) + '</td>' +
     '<td><select class="cell" data-f="pend" style="width:130px" aria-label="Pending from">' + opt(S.pend, i.pend, '—') + '</select></td>' +
     '<td class="dl ' + dcl + '">' + dtx + '</td><td class="up' + (stale(i) ? ' stale' : '') + '">' + (i.upd ? fmtD(i.upd) : '—') + '</td>' +
-    '<td><button class="icon" data-a="tdeltask" aria-label="Delete task">' + (ui.menu === 'tdel:' + i.id ? 'Sure?' : '×') + '</button></td></tr>';
-  if (open) h += '<tr class="det" data-kind="task" data-id="' + esc(i.id) + '"><td></td><td colspan="14"><div class="dgrid fld" style="display:grid">' +
+    '<td><button class="icon" data-a="tdeltask" aria-label="Delete task">' + (ui.menu === 'tdel:' + i.id ? (kids.length ? 'Delete + ' + kids.length + ' subtasks?' : 'Sure?') : '×') + '</button></td></tr>';
+  if (open) { const parents = p.items.filter(z => !z.parent && z.id !== i.id);
+    h += '<tr class="det" data-kind="task" data-id="' + esc(i.id) + '"><td></td><td colspan="14"><div class="dgrid fld" style="display:grid">' +
     '<label>Description / scope<textarea data-f="n">' + esc(i.n) + '</textarea></label><label>Next action<textarea data-f="next">' + esc(i.next) + '</textarea></label>' +
     '<label>Blocker / challenge<textarea data-f="blk">' + esc(i.blk) + '</textarea></label><label>Dependency<input data-f="dep" value="' + esc(i.dep) + '"></label>' +
-    '<label>Completed on<input type="date" data-f="done" value="' + esc(i.done) + '"></label><label>Bucket<input value="' + esc(b.name) + '" disabled></label></div></td></tr>';
+    '<label>Parent task' + (kids.length ? ' (has subtasks – stays top level)' : '') + '<select data-f="parent"' + (kids.length ? ' disabled' : '') + '><option value="">— None (top-level task) —</option>' + parents.map(z => '<option value="' + esc(z.id) + '"' + (z.id === i.parent ? ' selected' : '') + '>' + esc(tid(z) + ' · ' + z.t) + '</option>').join('') + '</select></label>' +
+    '<label>Completed on<input type="date" data-f="done" value="' + esc(i.done) + '"></label></div></td></tr>'; }
+  if (ui.addSub === i.id) h += '<tr class="subform" data-kind="task" data-id="' + esc(i.id) + '"><td></td><td></td><td colspan="13"><form class="add" data-a="addsubtask" data-pid="' + esc(i.id) + '" style="flex-wrap:wrap"><span class="subarrow">↳</span>' +
+    '<input name="t" placeholder="New subtask under ' + esc(tid(i)) + '" aria-label="Subtask" style="min-width:240px"><select name="who" class="cell" style="width:auto;border-color:var(--rule)" aria-label="Assignee">' + whoOpts(i.who, 'Unassigned', true) + '</select>' +
+    '<input type="date" name="due" aria-label="Due date" style="flex:0 0 160px"><button class="btn pri">Add subtask</button><button type="button" class="btn ghost" data-a="addsubx">Done</button></form></td></tr>';
   return h;
 }
 function pTasks(){
   const f = ui.tf, list = allT().filter(tFilter), [sk, dir] = ui.tsort;
-  head('Task register', 'Every task across projects. Edit cells in place; red = overdue, amber = due within 7 days, red “Updated” = no update for 7+ days.', 'Search tasks, people, blockers');
+  head('Task register', 'Every task and subtask across projects. Edit cells in place; red = overdue, amber = due within 7 days, red “Updated” = no update for 7+ days.', 'Search tasks, people, blockers');
   const key = { id: x => +String(x.i.id).replace(/\D/g, ''), task: x => x.i.t.toLowerCase(), who: x => member(x.i.who)?.name || '~', pri: x => PRI.indexOf(x.i.pri), s: x => ST_ITEMS.indexOf(x.i.s), start: x => x.i.start || '9999', due: x => effDue(x.i) || '9999', pct: x => +x.i.pct || 0, upd: x => x.i.upd || '0000' };
   list.sort((a, b) => { const A = key[sk](a), B = key[sk](b); return (A > B ? 1 : A < B ? -1 : 0) * dir; });
   const gkey = { project: x => x.p.id, who: x => x.i.who || '', s: x => x.i.s, pri: x => x.i.pri, none: () => '' }[f.group] || (() => '');
@@ -676,14 +823,16 @@ function pTasks(){
   const order = [...groups.keys()];
   const ix = { project: allP().map(x => x.p.id), s: ST_ITEMS, pri: PRI, who: [...S.team.map(m => m.id), ''] }[f.group];
   if (ix) order.sort((a, b) => ix.indexOf(a) - ix.indexOf(b));
-  const glab = (g, x) => f.group === 'project' ? '<span class="dot" style="--c:' + esc(x.b.color) + '"></span>' + esc(x.p.name) : f.group === 'who' ? esc(member(g)?.name || 'Unassigned') : esc(g);
+  const glab = (g, x) => f.group === 'project' ? '<span class="dot" style="--c:' + esc(x.b.color) + '"></span>' + esc(x.p.name) : f.group === 'who' ? esc(member(g)?.name || 'Unassigned') : f.group === 's' ? chip(g) : esc(g);
   const th = (k, l) => '<th>' + (k ? '<button data-a="tsort" data-k="' + k + '">' + l + (sk === k ? (dir > 0 ? ' ↑' : ' ↓') : '') + '</button>' : l) + '</th>';
-  const body = order.map(g => { const xs = groups.get(g), op = xs.filter(x => !closed(x.i)).length, ov = xs.filter(x => (daysLeft(x.i) ?? 0) < 0).length;
-    return (f.group !== 'none' ? '<tr class="gh"><td colspan="15">' + glab(g, xs[0]) + '<small>' + xs.length + ' shown · ' + op + ' open' + (ov ? ' · ' + ov + ' overdue' : '') + '</small></td></tr>' : '') + xs.map(trow).join(''); }).join('');
+  const body = order.map(g => { const xs = groups.get(g), shown = new Set(xs.map(x => x.i.id)), op = xs.filter(x => !closed(x.i)).length, ov = xs.filter(x => (daysLeft(x.i) ?? 0) < 0).length;
+    return (f.group !== 'none' ? '<tr class="gh"><td colspan="15">' + glab(g, xs[0]) + '<small>' + xs.length + ' shown · ' + op + ' open' + (ov ? ' · ' + ov + ' overdue' : '') + '</small></td></tr>' : '') + treeOrder(xs, ui.tcol).map(x => trow(x, shown)).join(''); }).join('');
   const lp = findP(ui.lastProj) ? ui.lastProj : (f.proj || allP()[0]?.p.id);
-  return '<div class="stack"><section class="card"><h3>Add a task</h3><p class="hint">Choose the project, then fill in what you know – everything stays editable below.</p>' +
-    '<form class="form" data-a="addtask"><label>Project<select name="p" required>' + projOpts(lp) + '</select></label><label class="w2">Task<input name="t" required placeholder="e.g. Share UAT test cases with vendor"></label>' +
-    '<label>Assignee<select name="who">' + opt(S.team.map(m => [m.id, m.name]), '', 'Unassigned') + '</select></label><label>Priority<select name="pri">' + opt(PRI, 'Medium') + '</select></label>' +
+  const lpx = findP(lp);
+  return '<div class="stack"><section class="card"><h3>Add a task</h3><p class="hint">Choose the project, then fill in what you know. To add a subtask, pick a parent task here or use “+ Sub” on any row below.</p>' +
+    '<form class="form" data-a="addtask"><label>Project<select name="p" required data-a="ntproj">' + projOpts(lp) + '</select></label><label class="w2">Task<input name="t" required placeholder="e.g. Share UAT test cases with vendor"></label>' +
+    '<label>Parent task (optional)<select name="parent"><option value="">— None (top-level) —</option>' + (lpx ? lpx.p.items.filter(z => !z.parent).map(z => '<option value="' + esc(z.id) + '">' + esc(tid(z) + ' · ' + z.t) + '</option>').join('') : '') + '</select></label>' +
+    '<label>Assignee<select name="who">' + whoOpts('', 'Unassigned', true) + '</select></label><label>Priority<select name="pri">' + opt(PRI, 'Medium') + '</select></label>' +
     '<label>Status<select name="s">' + opt(ST_ITEMS, 'Not started') + '</select></label><label>Start date<input type="date" name="start"></label><label>Due date<input type="date" name="due"></label>' +
     '<label>Pending from<select name="pend">' + opt(S.pend, '', '—') + '</select></label><button class="btn pri" style="min-height:42px">Add task</button></form></section>' +
     '<section class="card"><div class="flt">' +
@@ -693,23 +842,26 @@ function pTasks(){
       '<label>Pending from<select data-tfl="pend">' + opt(S.pend, f.pend, 'Anyone') + '</select></label>' +
       '<label>Show<select data-tfl="due">' + opt([['', 'All tasks'], ['open', 'Open tasks'], ['over', 'Overdue'], ['week', 'Due in 7 days'], ['nodate', 'No due date'], ['blocked', 'Blocked / with blocker'], ['pending', 'Pending with someone'], ['stale', 'Not updated > 7 days'], ['done', 'Done / cancelled']], f.due) + '</select></label>' +
       '<label>Group by<select data-tfl="group">' + opt([['project', 'Project'], ['who', 'Assignee'], ['s', 'Status'], ['pri', 'Priority'], ['none', 'No grouping']], f.group) + '</select></label>' +
-      '<button class="btn ghost" data-a="tclear" style="min-height:42px">Clear</button><span class="cnt">' + list.length + ' of ' + allT().length + ' tasks</span></div>' +
-    '<div class="scroll"><table class="t" style="min-width:1700px"><thead><tr><th></th>' + th('id', 'ID') + th('task', 'Task') + th('', 'Project') + th('who', 'Assignee') + th('pri', 'Priority') + th('s', 'Status') + th('start', 'Start') + th('due', 'Due') + th('', 'Revised due') + th('pct', '%') + th('', 'Pending from') + th('due', 'Days') + th('upd', 'Updated') + '<th></th></tr></thead><tbody>' +
+      '<button class="btn ghost" data-a="tclear" style="min-height:42px">Clear</button><button class="btn ghost" data-a="tcolall" style="min-height:42px">' + (ui.tcol.size ? 'Expand all subtasks' : 'Collapse all subtasks') + '</button><span class="cnt">' + list.length + ' of ' + allT().length + ' tasks</span></div>' +
+    '<div class="legend" style="margin:0 0 10px">' + ST_ITEMS.map(s => chip(s)).join(' ') + '</div>' +
+    '<div class="scroll"><table class="t" style="min-width:1760px"><thead><tr><th></th>' + th('id', 'ID') + th('task', 'Task') + th('', 'Project') + th('who', 'Assignee') + th('pri', 'Priority') + th('s', 'Status') + th('start', 'Start') + th('due', 'Due') + th('', 'Revised due') + th('pct', '%') + th('', 'Pending from') + th('due', 'Days') + th('upd', 'Updated') + '<th></th></tr></thead><tbody>' +
     (body || '<tr><td colspan="15" class="empty" style="padding:16px">No tasks match these filters.</td></tr>') + '</tbody></table></div></section></div>';
 }
 
 // ================= GANTT
 function pTimeline(){
-  head('Gantt timeline', 'Project-wise schedule from task start and due dates. Edit dates in the grid on the left; bars update instantly.');
+  head('Gantt timeline', 'Project-wise schedule from task start and due dates. Subtasks sit under their parent; a parent without its own dates spans its subtasks.');
   const zoom = { week: 26, month: 8, quarter: 3 }[ui.gz] || 8, td = dnum(today());
   const projs = ui.gp === 'all' ? allP() : allP().filter(x => x.p.id === ui.gp);
+  const span = (p, i) => { const ks = kidsOf(p, i.id); const ds = [i.start, effDue(i), ...ks.flatMap(k => [k.start, effDue(k)])].filter(Boolean).map(dnum);
+    return { s: i.start ? dnum(i.start) : ks.length && ds.length ? Math.min(...ds) : null, e: effDue(i) ? dnum(effDue(i)) : ks.length && ds.length ? Math.max(...ds) : null }; };
   const rows = [];
   projs.forEach(x => {
     const its = x.p.items.filter(i => !(ui.ghide && closed(i)));
     const ds = its.flatMap(i => [i.start, effDue(i)]).filter(Boolean).map(dnum);
-    const st = stats(x.p), unsched = its.filter(i => !i.start && !effDue(i)).length;
-    rows.push({ sum: true, x, s: ds.length ? Math.min(...ds) : null, e: ds.length ? Math.max(...ds) : null, st, unsched, n: its.length });
-    if (ui.gp !== 'all' || ui.gopen.has(x.p.id)) its.forEach(i => rows.push({ i, x }));
+    const st = stats(x.p);
+    rows.push({ sum: true, x, s: ds.length ? Math.min(...ds) : null, e: ds.length ? Math.max(...ds) : null, st, n: its.length });
+    if (ui.gp !== 'all' || ui.gopen.has(x.p.id)) treeOrder(its.map(i => ({ i, p: x.p, b: x.b })), ui.tcol).forEach(y => rows.push({ i: y.i, x }));
   });
   const all = rows.flatMap(r => r.sum ? [r.s, r.e] : [dnum(r.i.start), dnum(effDue(r.i))]).filter(v => v !== null);
   let d0 = all.length ? Math.min(...all, td) - 10 : td - 14, d1 = all.length ? Math.max(...all, td) + 21 : td + 120;
@@ -721,7 +873,7 @@ function pTimeline(){
   for (let d = d0; d < d1; d++) { const s = dstr(d), dd = +s.slice(8);
     if (dd === 1 || d === d0) { const [y, m] = s.split('-'); months += '<div class="m" style="left:' + x(d) + 'px">' + MON[+m - 1] + ' ' + y + '</div>'; }
     if ((d - d0) % 7 === 0 && ui.gz !== 'quarter') weeks += '<div class="w" style="left:' + x(d) + 'px">' + (ui.gz === 'week' ? fmtD(s).slice(0, -3) : dd) + '</div>'; }
-  const bcls = s => ({ 'Done':'b-done','In progress':'b-prog','In review':'b-uat','UAT / sign-off':'b-uat','Blocked':'b-late','Delayed':'b-late','On hold':'b-hold','Cancelled':'b-hold','To validate':'b-val' })[s] || '';
+  const barStyle = s => { const [bg, fg, dash] = stc(s); return dash ? 'background:transparent;border:1.5px dashed #8a847b;color:var(--ink)' : 'background:' + bg + ';color:' + fg; };
   const gridCols = '<div class="nm">Task</div><div>Assignee</div><div>Start</div><div>Due</div><div>%</div>';
   const body = rows.map(r => {
     if (r.sum) { const p = r.x.p, open = ui.gp !== 'all' || ui.gopen.has(p.id);
@@ -730,14 +882,16 @@ function pTimeline(){
       return '<div class="gr sum"><div class="gl"><div class="nm">' + (ui.gp === 'all' ? '<button class="icon" data-a="gopen" data-p="' + esc(p.id) + '" aria-expanded="' + open + '" aria-label="Show tasks">' + (open ? '▾' : '▸') + '</button>' : '') + '<span class="dot" style="--c:' + esc(r.x.b.color) + '"></span><span>' + esc(p.name) + '</span></div>' +
         '<div style="font-weight:400;color:var(--mut)">' + r.n + ' tasks</div><div style="font-weight:400">' + (r.s !== null ? fmtD(dstr(r.s)) : '—') + '</div><div style="font-weight:400">' + (r.e !== null ? fmtD(dstr(r.e)) : '—') + '</div><div>' + r.st.pct + '%</div></div>' +
         '<div class="gt' + (ui.gz === 'week' ? ' wkend' : '') + '" style="width:' + W + 'px">' + bar + '</div></div>'; }
-    const i = r.i, s = dnum(i.start), e = dnum(effDue(i)), dl = daysLeft(i), over = dl !== null && dl < 0;
+    const i = r.i, p = r.x.p, kids = kidsOf(p, i.id), sp = span(p, i), s = sp.s, e = sp.e, dl = daysLeft(i), over = dl !== null && dl < 0, pc = rollPct(p, i);
     let bar = '';
-    if (s !== null && e !== null && e >= s) bar = '<button class="bar ' + bcls(i.s) + (over ? ' over' : '') + '" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + x(s) + 'px;width:' + Math.max(8, (e - s + 1) * zoom) + 'px" title="' + esc(i.t + ' · ' + i.s + ' · ' + fmtD(i.start) + ' – ' + fmtD(effDue(i)) + (i.dep ? ' · depends on: ' + i.dep : '')) + '"><span class="pf" style="width:' + (+i.pct || 0) + '%"></span><span>' + esc(i.t) + '</span></button>';
-    else if (e !== null) bar = '<button class="ms" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + (x(e) + zoom / 2 - 8) + 'px" title="' + esc(i.t + ' · due ' + fmtD(effDue(i))) + '" aria-label="Milestone ' + esc(i.t) + '"></button><div class="blab" style="left:' + (x(e) + zoom / 2 + 12) + 'px">' + esc(i.t) + '</div>';
+    if (kids.length && s !== null && e !== null) bar = '<button class="bar psum" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + x(s) + 'px;width:' + Math.max(8, (e - s + 1) * zoom) + 'px" title="' + esc(i.t + ' · ' + kids.length + ' subtasks · ' + pc + '%') + '"><span class="pf" style="width:' + pc + '%"></span></button><div class="blab" style="left:' + (x(e + 1) + 6) + 'px">' + esc(i.t) + ' · ' + pc + '%</div>';
+    else if (s !== null && e !== null && e >= s) bar = '<button class="bar' + (over ? ' over' : '') + '" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + x(s) + 'px;width:' + Math.max(8, (e - s + 1) * zoom) + 'px;' + barStyle(i.s) + '" title="' + esc(i.t + ' · ' + i.s + ' · ' + fmtD(i.start) + ' – ' + fmtD(effDue(i)) + (i.dep ? ' · depends on: ' + i.dep : '')) + '"><span class="pf" style="width:' + pc + '%"></span><span>' + esc(i.t) + '</span></button>';
+    else if (e !== null) bar = '<button class="ms" data-a="gototask" data-i="' + esc(i.id) + '" style="left:' + (x(e) + zoom / 2 - 8) + 'px;background:' + (stc(i.s)[2] ? '#8a847b' : stc(i.s)[0]) + '" title="' + esc(i.t + ' · due ' + fmtD(effDue(i))) + '" aria-label="Milestone ' + esc(i.t) + '"></button><div class="blab" style="left:' + (x(e) + zoom / 2 + 12) + 'px">' + esc(i.t) + '</div>';
     else if (s !== null) bar = '<div class="blab" style="left:' + x(s) + 'px">▸ ' + esc(i.t) + ' (no due date)</div>';
-    return '<div class="gr" data-kind="task" data-id="' + esc(i.id) + '"><div class="gl"><div class="nm sub" title="' + esc(i.t) + '"><span>' + esc(i.t) + '</span></div>' +
+    const lead = kids.length ? '<button class="icon tog" data-a="tcol" aria-label="Toggle subtasks">' + (ui.tcol.has(i.id) ? '▸' : '▾') + '</button>' : i.parent ? '<span class="subarrow">↳</span>' : '';
+    return '<div class="gr" data-kind="task" data-id="' + esc(i.id) + '"><div class="gl"><div class="nm sub' + (i.parent ? ' sub2' : '') + (kids.length ? ' gpar' : '') + '" title="' + esc(i.t) + '">' + lead + sdot(i.s) + '<span>' + esc(i.t) + '</span></div>' +
       '<div><select class="cell" data-f="who" style="font-size:12.5px;padding:2px" aria-label="Assignee">' + opt(S.team.map(m => [m.id, m.name.split(' ')[0]]), i.who, '—') + '</select></div>' +
-      '<div><input class="cell" type="date" data-f="start" value="' + esc(i.start) + '" aria-label="Start"></div><div><input class="cell" type="date" data-f="' + (i.rdue ? 'rdue' : 'due') + '" value="' + esc(effDue(i)) + '" aria-label="Due"' + (i.rdue ? ' title="Revised due date"' : '') + '></div><div>' + (+i.pct || 0) + '%</div></div>' +
+      '<div><input class="cell" type="date" data-f="start" value="' + esc(i.start) + '" aria-label="Start"></div><div><input class="cell" type="date" data-f="' + (i.rdue ? 'rdue' : 'due') + '" value="' + esc(effDue(i)) + '" aria-label="Due"' + (i.rdue ? ' title="Revised due date"' : '') + '></div><div>' + pc + '%</div></div>' +
       '<div class="gt' + (ui.gz === 'week' ? ' wkend' : '') + '" style="width:' + W + 'px">' + bar + '</div></div>';
   }).join('');
   return '<section class="card"><div class="gctl"><label style="display:grid;gap:3px;font-size:12px;color:var(--mut);font-weight:600;flex:1 1 240px">Project<select data-a="gp" class="cell" style="border-color:var(--rule);min-height:42px;font-size:16px"><option value="all">All projects (summary)</option>' + projOpts(ui.gp) + '</select></label>' +
@@ -747,7 +901,7 @@ function pTimeline(){
     '<div class="gw"><div class="gin" style="--glw:' + GLW + 'px;--d:' + zoom + 'px;--wkw:' + zoom * 7 + 'px;width:' + (GLW + W) + 'px">' +
       '<div class="gr hd"><div class="gl" style="min-height:42px;font-weight:600;color:var(--mut);font-size:12px">' + gridCols + '</div><div class="ghead" style="width:' + W + 'px;height:42px">' + months + weeks + '</div></div>' +
       body + '<div class="tline" style="left:' + (GLW + x(td) + zoom / 2) + 'px"></div></div></div>' +
-    '<div class="legend">' + [['In progress', '#1f6f78'], ['In review / UAT', '#e0b030'], ['Done', 'var(--ink)'], ['Blocked / delayed', '#c8371e'], ['On hold', '#b9b3aa'], ['Not started', '#8a847b'], ['Milestone (due date only)', '#c8371e']].map(([l, c]) => '<span style="--k:' + c + '">' + l + '</span>').join('') + '<span>Darker band inside a bar = % complete · red outline = overdue</span></div></section>';
+    '<div class="legend">' + ST_ITEMS.map(s => chip(s)).join(' ') + '<span>Black bar = project or parent-task span · darker band = % complete · red outline = overdue · diamond = due date only</span></div></section>';
 }
 
 // ================= WORK ORDERS
@@ -833,25 +987,74 @@ function pInvoices(){
 }
 
 // ================= TEAM
-function workload(){
-  return [...S.team.map(m => ({ id: m.id, name: m.name, role: m.role })), { id: '', name: 'Unassigned', role: '' }].map(m => {
-    const its = allT().filter(x => x.i.who === m.id).map(x => x.i), op = its.filter(i => !closed(i));
+const PW = { Critical: 3, High: 2, Medium: 1, Low: 0.5 };   // load points per open task, by priority
+const ACOL = { Available: '#2e7d4f', Balanced: '#2563eb', Overloaded: '#c8371e' };
+function teamStats(){
+  const td = dnum(today()), L = allL();
+  return [...S.team.map(m => ({ id: m.id, name: m.name, role: m.role, cap: +m.cap || 10 })), { id: '', name: 'Unassigned', role: '', cap: 0 }].map(m => {
+    const its = L.filter(x => x.i.who === m.id).map(x => x.i), op = its.filter(i => !closed(i));
+    const load = op.reduce((a, i) => a + (PW[i.pri] || 1), 0);
     const ov = op.filter(i => (daysLeft(i) ?? 0) < 0).length, wk = op.filter(i => { const d = daysLeft(i); return d !== null && d >= 0 && d <= 7; }).length;
-    const ip = op.filter(i => ['In progress','In review','UAT / sign-off'].includes(i.s)).length, bl = op.filter(i => i.s === 'Blocked' || i.blk).length;
-    const dn = its.filter(i => i.s === 'Done').length, tot = its.filter(i => i.s !== 'Cancelled').length;
-    const tdOpen = S.today.filter(t => t.who === m.id && t.date === today() && !t.done).length;
-    return { ...m, op: op.length, ov, wk, ip, bl, dn, tdOpen, pct: tot ? Math.round(dn / tot * 100) : 0 };
+    const ip = op.filter(i => ['In progress','In review','UAT / sign-off'].includes(i.s)).length, bl = op.filter(i => i.s === 'Blocked' || i.blk).length, st = op.filter(stale).length;
+    const dn = its.filter(i => i.s === 'Done' && i.done), d30 = dn.filter(i => td - dnum(i.done) <= 30).length, d7 = dn.filter(i => td - dnum(i.done) <= 7).length;
+    const wd = dn.filter(i => i.due || i.rdue), onT = wd.filter(i => dnum(i.done) <= dnum(i.due || i.rdue)).length, otr = wd.length ? Math.round(onT / wd.length * 100) : null;
+    const cy = dn.filter(i => i.start).map(i => dnum(i.done) - dnum(i.start)).filter(v => v >= 0), cycle = cy.length ? Math.round(cy.reduce((a, b) => a + b, 0) / cy.length) : null;
+    const weeks = Array.from({ length: 8 }, (_, k) => { const end = td - 7 * (7 - k); return dn.filter(i => { const d = dnum(i.done); return d > end - 7 && d <= end; }).length; });
+    const tot = its.filter(i => i.s !== 'Cancelled').length, util = m.cap ? Math.round(load / m.cap * 100) : 0;
+    const avail = !m.id ? '' : util > 90 ? 'Overloaded' : util >= 60 ? 'Balanced' : 'Available';
+    const tdOpen = S.today.filter(t => t.who === m.id && t.date === today() && !t.done).length, td7 = S.today.filter(t => t.who === m.id && t.done && t.doneAt && td - dnum(t.doneAt) <= 7).length;
+    return { ...m, op: op.length, load, util, avail, ov, wk, ip, bl, st, d30, d7, otr, cycle, weeks, dn: dn.length, tot, pct: tot ? Math.round(dn.length / tot * 100) : 0, tdOpen, td7 };
   });
 }
+const workload = teamStats;
+// suggested assignee: lowest utilisation, then best on-time record, then fewest overdue
+function suggest(ts){
+  const c = (ts || teamStats()).filter(m => m.id).sort((a, b) => a.util - b.util || (b.otr ?? 50) - (a.otr ?? 50) || a.ov - b.ov);
+  return c[0] || null;
+}
+const availBadge = a => a ? '<span class="avb" style="--a:' + ACOL[a] + '"><i></i>' + a + '</span>' : '';
+const spark = w => { const mx = Math.max(1, ...w); return '<span class="spark" title="Tasks completed per week, last 8 weeks: ' + w.join(', ') + '">' + w.map(v => '<i style="height:' + (v ? Math.max(12, v / mx * 100) : 4) + '%' + (v ? '' : ';opacity:.35') + '"></i>').join('') + '</span>'; };
 function pTeam(){
-  head('Team', 'Who is working on what. Click a name to see their tasks.');
-  const wl = workload();
-  return '<div class="stack"><section class="card"><div class="scroll"><table class="t"><thead><tr><th>Member</th><th>Role</th><th class="n">Open</th><th class="n">In progress</th><th class="n">Overdue</th><th class="n">Due ≤7d</th><th class="n">Blocked</th><th class="n">Done</th><th class="n">Today’s to-dos</th><th>Completion</th><th></th></tr></thead><tbody>' +
-    wl.map(m => '<tr><td style="padding:10px 6px"><button class="lk" data-a="whofilter" data-m="' + esc(m.id || '-') + '">' + esc(m.name) + '</button></td><td>' + (m.id ? '<input class="cell" data-mf="role" data-m="' + esc(m.id) + '" value="' + esc(m.role) + '" style="min-width:220px">' : '') + '</td>' +
-      '<td class="n">' + m.op + '</td><td class="n">' + m.ip + '</td><td class="n' + (m.ov ? ' hotc' : '') + '">' + m.ov + '</td><td class="n">' + m.wk + '</td><td class="n' + (m.bl ? ' hotc' : '') + '">' + m.bl + '</td><td class="n">' + m.dn + '</td><td class="n">' + (m.id ? m.tdOpen : '') + '</td>' +
-      '<td><span class="pbar" style="min-width:140px"><span class="meter"><i style="width:' + m.pct + '%"></i></span>' + m.pct + '%</span></td>' +
-      '<td>' + (m.id ? '<button class="icon" data-a="mdel" data-m="' + esc(m.id) + '" aria-label="Remove">' + (ui.menu === 'mdel:' + m.id ? 'Sure?' : '×') + '</button>' : '') + '</td></tr>').join('') +
-    '</tbody></table></div><form class="form" data-a="addmember" style="margin-top:14px"><label>Name<input name="n" required></label><label class="w2">Role / organisation<input name="r" placeholder="e.g. Developer – vendor, Business analyst – NABL"></label><button class="btn pri" style="min-height:42px">Add member</button></form></section></div>';
+  head('Team & productivity', 'Load, delivery and availability for each person, so you can see who has room before assigning work.');
+  const ts = teamStats(), mem = ts.filter(m => m.id), un = ts.find(m => !m.id);
+  const done30 = mem.reduce((a, m) => a + m.d30, 0), wd = allL().filter(x => x.i.s === 'Done' && x.i.done && (x.i.due || x.i.rdue)), onT = wd.filter(x => dnum(x.i.done) <= dnum(x.i.due || x.i.rdue)).length;
+  const sug = suggest(ts);
+  const unas = allL().filter(x => !x.i.who && !closed(x.i) && (!ui.af || x.p.id === ui.af)).sort((a, b) => PRI.indexOf(a.i.pri) - PRI.indexOf(b.i.pri) || (effDue(a.i) || '9999').localeCompare(effDue(b.i) || '9999'));
+  const card = m => '<article class="mcard" style="--a:' + (ACOL[m.avail] || '#8a847b') + '"><header><div><button class="lk mname" data-a="drawer" data-d="m:' + esc(m.id) + '">' + esc(m.name) + '</button><small>' + esc(m.role || 'No role set') + '</small></div>' + availBadge(m.avail) + '</header>' +
+    '<div class="capr"><span>Load <b>' + m.load + '</b> of <label class="capin">' + '<input type="number" min="1" max="99" step="1" data-mcap="' + esc(m.id) + '" value="' + m.cap + '" aria-label="Capacity for ' + esc(m.name) + '"></label> pts</span><b>' + m.util + '%</b></div>' +
+    '<div class="meter cap"><i style="width:' + Math.min(100, m.util) + '%;background:var(--a)"></i></div>' +
+    '<div class="mst"><div><b>' + m.op + '</b><span>open</span></div><div><b>' + m.ip + '</b><span>in progress</span></div><div' + (m.ov ? ' class="hot"' : '') + '><b>' + m.ov + '</b><span>overdue</span></div><div><b>' + m.wk + '</b><span>due ≤ 7 days</span></div>' +
+      '<div' + (m.bl ? ' class="hot"' : '') + '><b>' + m.bl + '</b><span>blocked</span></div><div' + (m.st ? ' class="warn"' : '') + '><b>' + m.st + '</b><span>no update 7d+</span></div><div><b>' + m.d30 + '</b><span>done (30 days)</span></div><div><b>' + (m.otr === null ? '—' : m.otr + '%') + '</b><span>on time</span></div></div>' +
+    '<div class="mfoot"><div><small>Completed per week (8 weeks)</small>' + spark(m.weeks) + '</div><div class="mbtn"><button class="btn sm ghost" data-a="whofilter" data-m="' + esc(m.id) + '">Tasks</button><button class="btn sm" data-a="drawer" data-d="m:' + esc(m.id) + '">Details</button></div></div></article>';
+  return kpis([[mem.length, 'team members'], [mem.reduce((a, m) => a + m.op, 0), 'open tasks assigned'], [un.op, 'open tasks unassigned', un.op], [mem.filter(m => m.avail === 'Overloaded').length, 'overloaded', mem.some(m => m.avail === 'Overloaded')], [done30, 'tasks done (30 days)'], [wd.length ? Math.round(onT / wd.length * 100) + '%' : '—', 'finished on time']]) +
+    '<div class="stack"><div class="mgrid">' + mem.map(card).join('') +
+      '<article class="mcard addm"><h3>Add a team member</h3><form class="form" data-a="addmember" style="grid-template-columns:1fr"><label>Name<input name="n" required></label><label>Role / organisation<input name="r" placeholder="e.g. Developer – vendor"></label><label>Capacity (load points)<input type="number" name="cap" value="10" min="1" max="99"></label><button class="btn pri">Add member</button></form></article></div>' +
+    '<section class="card"><h3>Assign unassigned work</h3><p class="hint">Open tasks with no owner, highest priority first. The suggestion is the person with the lowest load, then the best on-time record.' + (sug ? ' Right now that is <b>' + esc(sug.name) + '</b> (' + sug.util + '% loaded).' : '') + '</p>' +
+      '<div class="flt"><label>Project<select data-a="af"><option value="">All projects</option>' + projOpts(ui.af) + '</select></label><span class="cnt">' + unas.length + ' unassigned open tasks</span></div>' +
+      (unas.length ? '<div class="scroll"><table class="t"><thead><tr><th>ID</th><th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th><th>Assign to</th><th></th></tr></thead><tbody>' +
+        unas.slice(0, 40).map(x => '<tr data-kind="task" data-id="' + esc(x.i.id) + '"><td class="id">' + tid(x.i) + '</td><td style="min-width:240px">' + esc(x.i.t) + (x.i.parent ? '<small class="mut" style="display:block">subtask of ' + esc(tid({ id: x.i.parent })) + '</small>' : '') + '</td><td>' + esc(x.p.name) + '</td>' +
+          '<td class="' + (['High', 'Critical'].includes(x.i.pri) ? 'hotc' : '') + '">' + esc(x.i.pri) + '</td><td>' + chip(x.i.s) + '</td><td class="nw">' + (effDue(x.i) ? fmtD(effDue(x.i)) : '—') + '</td>' +
+          '<td><select class="cell" data-f="who" style="width:240px;border-color:var(--rule)" aria-label="Assign">' + whoOpts('', 'Choose person…', true) + '</select></td>' +
+          '<td>' + (sug ? '<button class="btn sm pri" data-a="assignsug" data-m="' + esc(sug.id) + '">Assign ' + esc(sug.name.split(' ')[0]) + '</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' + (unas.length > 40 ? '<p class="hint" style="margin-top:8px">Showing the first 40 – filter by project to see others.</p>' : '')
+        : '<p class="empty">Every open task has an owner.</p>') + '</section>' +
+    '<section class="card"><h3>How these numbers work</h3><p class="hint" style="margin:0">Load counts each open task by priority (Critical 3, High 2, Medium 1, Low 0.5 points); a parent task with subtasks is counted through its subtasks. Utilisation = load ÷ capacity: under 60% Available, 60–90% Balanced, over 90% Overloaded. Set each person’s capacity to what they can carry alongside other work (default 10). On time = completed tasks finished on or before their original due date. Throughput uses completion dates, so it fills in as tasks are marked Done.</p></section></div>';
+}
+function memberDrawer(id){
+  const ts = teamStats(), m = ts.find(z => z.id === id), mm = member(id); if (!m || !mm) return '';
+  const L = allL().filter(x => x.i.who === id), op = L.filter(x => !closed(x.i)).sort((a, b) => (effDue(a.i) || '9999').localeCompare(effDue(b.i) || '9999'));
+  const dn = L.filter(x => x.i.s === 'Done' && x.i.done && dnum(today()) - dnum(x.i.done) <= 30).sort((a, b) => b.i.done.localeCompare(a.i.done));
+  return '<header class="dh"><div><small class="mut">Team member</small><h2>' + esc(mm.name) + '</h2>' + availBadge(m.avail) + '</div><button class="icon" data-a="dclose" aria-label="Close">✕</button></header><div class="db">' +
+    '<div class="fld"><label>Name<input data-mf="name" data-m="' + esc(id) + '" value="' + esc(mm.name) + '"></label><label>Capacity (load points)<input type="number" min="1" max="99" data-mcap="' + esc(id) + '" value="' + m.cap + '"></label>' +
+    '<label style="grid-column:1/-1">Role / organisation<input data-mf="role" data-m="' + esc(id) + '" value="' + esc(mm.role) + '"></label></div>' +
+    '<div class="dst" style="margin-top:14px"><div><b>' + m.util + '%</b><small>utilisation</small></div><div><b' + (m.ov ? ' class="hotc"' : '') + '>' + m.ov + '</b><small>overdue</small></div><div><b>' + m.d30 + '</b><small>done, 30 days</small></div><div><b>' + (m.otr === null ? '—' : m.otr + '%') + '</b><small>on time</small></div></div>' +
+    '<div class="dst"><div><b>' + m.op + '</b><small>open</small></div><div><b>' + (m.cycle === null ? '—' : m.cycle + ' d') + '</b><small>avg. start → done</small></div><div><b>' + m.tdOpen + '</b><small>today’s to-dos open</small></div><div><b>' + m.td7 + '</b><small>to-dos done, 7 days</small></div></div>' +
+    '<div><small class="mut">Completed per week, last 8 weeks</small>' + spark(m.weeks) + '</div>' +
+    '<h3 class="dsec">Open tasks <small>' + op.length + '</small></h3>' +
+    (op.length ? '<ul class="dtl">' + op.map(x => { const dl = daysLeft(x.i); return '<li data-kind="task" data-id="' + esc(x.i.id) + '"><input type="checkbox" data-a="taskdone" aria-label="Mark done: ' + esc(x.i.t) + '"><span><b><button class="lk" data-a="gototask" data-i="' + esc(x.i.id) + '">' + esc(x.i.t) + '</button></b><small>' + tid(x.i) + ' · ' + esc(x.p.name) + ' · ' + esc(x.i.pri) + (dl === null ? '' : dl < 0 ? ' · <span class="hotc">' + -dl + 'd late</span>' : ' · due ' + fmtD(effDue(x.i))) + '</small></span>' + chip(x.i.s) + '</li>'; }).join('') + '</ul>' : '<p class="empty">Nothing open – this person has room for new work.</p>') +
+    '<h3 class="dsec">Completed in the last 30 days <small>' + dn.length + '</small></h3>' +
+    (dn.length ? '<ul class="dtl">' + dn.map(x => '<li><span><b>' + esc(x.i.t) + '</b><small>' + tid(x.i) + ' · ' + esc(x.p.name) + ' · done ' + fmtD(x.i.done) + ((x.i.due || x.i.rdue) ? (dnum(x.i.done) <= dnum(x.i.due || x.i.rdue) ? ' · on time' : ' · <span class="hotc">late</span>') : '') + '</small></span></li>').join('') + '</ul>' : '<p class="empty">No completions recorded yet.</p>') +
+    '<div class="dbtn" style="margin-top:18px"><button class="btn ghost" data-a="whofilter" data-m="' + esc(id) + '">Open their tasks →</button></div>' +
+    '<div class="dbtn" style="margin-top:22px;border-top:1px solid var(--rule);padding-top:14px"><button class="btn danger" data-a="mdel" data-m="' + esc(id) + '">' + (ui.menu === 'mdel:' + id ? 'Click again – their tasks become unassigned' : 'Remove from team') + '</button></div></div>';
 }
 
 // ================= SETTINGS
@@ -871,7 +1074,7 @@ function render(){
   const dsc = document.querySelector('.drawer .db')?.scrollTop || 0;
   renderNav();
   const fn = { home: pHome, today: pToday, portfolio: pPortfolio, tasks: pTasks, timeline: pTimeline, workorders: pWOs, invoices: pInvoices, team: pTeam, settings: pSettings }[ui.page] || pHome;
-  $('#main').innerHTML = fn() + '<datalist id="vendorlist">' + [...new Set([...S.vendors, ...S.wos.map(w => w.vendor), ...S.invs.map(v => v.vendor)].filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>';
+  $('#main').innerHTML = fn() + drawer() + '<datalist id="vendorlist">' + [...new Set([...S.vendors, ...S.wos.map(w => w.vendor), ...S.invs.map(v => v.vendor)].filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>';
   ui.msg = ''; paintSave(); persistUI();
   const db = document.querySelector('.drawer .db'); if (db && dsc) db.scrollTop = dsc;
 }
@@ -899,17 +1102,24 @@ document.addEventListener('click', e => {
     case 'projtasks': { const pid = t.closest('[data-p]').dataset.p; ui.drawer = null; ui.tf = { proj: pid, who:'', st:'', pri:'', pend:'', due:'', group:'project' }; go('tasks'); break; }
     case 'projgantt': { const pid = t.closest('[data-p]').dataset.p; ui.drawer = null; ui.gp = pid; go('timeline'); break; }
     case 'gotoproj': go('portfolio'); ui.drawer = t.dataset.p; render(); break;
-    case 'taskdone': { const x = findI(id); commit(() => setStatus(x.i, t.checked ? 'Done' : 'In progress')); break; }
+    case 'taskdone': { const x = findI(id); commit(() => setSt(x, t.checked ? 'Done' : 'In progress')); break; }
+    case 'tcol': ui.tcol.has(id) ? ui.tcol.delete(id) : ui.tcol.add(id); render(); break;
+    case 'tcolall': ui.tcol = ui.tcol.size ? new Set() : new Set(allT().filter(x => hasKids(x.p, x.i)).map(x => x.i.id)); render(); break;
+    case 'addsub': ui.addSub = id; ui.tcol.delete(id); render(); document.querySelector('form[data-a=addsubtask] input[name=t]')?.focus(); break;
+    case 'addsubx': ui.addSub = null; render(); break;
+    case 'pexp': { const p = t.dataset.p; ui.pexp.has(p) ? ui.pexp.delete(p) : ui.pexp.add(p); render(); break; }
+    case 'pexpall': ui.pexp = ui.pexp.size >= allP().length ? new Set() : new Set(allP().map(x => x.p.id)); render(); break;
+    case 'assignsug': { const x = findI(id); commit(() => { x.i.who = t.dataset.m; x.i.upd = today(); }); break; }
     // tasks
     case 'texp': ui.topen.has(id) ? ui.topen.delete(id) : ui.topen.add(id); render(); break;
-    case 'tdeltask': two('tdel:' + id, () => { const x = findI(id); x.p.items = x.p.items.filter(i => i.id !== id); }); break;
+    case 'tdeltask': two('tdel:' + id, () => { const x = findI(id); x.p.items = x.p.items.filter(i => i.id !== id && i.parent !== id); }); break;
     case 'tsort': { const k = t.dataset.k; ui.tsort = [k, ui.tsort[0] === k ? -ui.tsort[1] : 1]; render(); break; }
     case 'tclear': ui.tf = { proj:'', who:'', st:'', pri:'', pend:'', due:'', group: ui.tf.group }; ui.q = ''; $('#q').value = ''; render(); break;
     case 'whofilter': ui.tf = { proj:'', who: t.dataset.m, st:'', pri:'', pend:'', due:'open', group:'project' }; go('tasks'); break;
     case 'gototask': { const x = findI(t.dataset.i); if (!x) return; ui.tf = { proj: x.p.id, who:'', st:'', pri:'', pend:'', due:'', group:'project' }; ui.topen.add(x.i.id); go('tasks');
       document.querySelector('tr[data-id="' + CSS.escape(x.i.id) + '"]')?.scrollIntoView({ block: 'center' }); break; }
     // today
-    case 'tdtick': { const it = S.today.find(x => x.id === id); commit(() => { it.done = t.checked; it.doneAt = t.checked ? today() : ''; if (it.task) { const x = findI(it.task); if (x && t.checked && !closed(x.i)) setStatus(x.i, 'Done'); } }); break; }
+    case 'tdtick': { const it = S.today.find(x => x.id === id); commit(() => { it.done = t.checked; it.doneAt = t.checked ? today() : ''; if (it.task) { const x = findI(it.task); if (x && t.checked && !closed(x.i)) setSt(x, 'Done'); } }); break; }
     case 'tdlog': case 'tdlogopen': { const it = S.today.find(x => x.id === id), sel = row.querySelector('[data-f=pid]');
       if (!it.pid && sel && sel.value) it.pid = sel.value;
       if (!it.pid) { ui.msg = 'Pick a project for “' + it.t + '” first.'; render(); return; }
@@ -931,7 +1141,7 @@ document.addEventListener('click', e => {
     case 'vdel': two('vdel:' + id, () => { S.invs = S.invs.filter(v => v.id !== id); }); break;
     case 'woinv': ui.vf.prefWo = id; go('invoices'); break;
     // team
-    case 'mdel': { const m = t.dataset.m; two('mdel:' + m, () => { S.team = S.team.filter(x => x.id !== m); allT().forEach(x => { if (x.i.who === m) x.i.who = ''; }); }); break; }
+    case 'mdel': { const m = t.dataset.m; two('mdel:' + m, () => { S.team = S.team.filter(x => x.id !== m); allT().forEach(x => { if (x.i.who === m) x.i.who = ''; }); if (ui.drawer === 'm:' + m) ui.drawer = null; }); break; }
     // settings
     case 'exp': { const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"', x = t.dataset.x; let txt;
       if (x === 'json') txt = JSON.stringify(S, null, 1);
@@ -949,11 +1159,14 @@ document.addEventListener('change', e => {
   if (a === 'setme') { ui.me = t.value; render(); return; }
   if (a === 'restore') { const f = t.files && t.files[0]; if (!f) return; f.text().then(txt => { try { const d = JSON.parse(txt); if (!Array.isArray(d.buckets)) throw 0; commit(() => { S = norm(d); }); } catch (x) { $('#ioMsg').textContent = 'That file is not a valid backup.'; } }); return; }
   if (a === 'gp') { ui.gp = t.value; render(); return; }
+  if (a === 'af') { ui.af = t.value; render(); return; }
+  if (a === 'ntproj') { ui.lastProj = t.value; const x = findP(t.value), ps = t.form.elements.parent; if (ps && x) ps.innerHTML = '<option value="">— None (top-level) —</option>' + x.p.items.filter(z => !z.parent).map(z => '<option value="' + esc(z.id) + '">' + esc(tid(z) + ' · ' + z.t) + '</option>').join(''); return; }
+  if (t.dataset.mcap) { const m = member(t.dataset.mcap), v = Math.max(1, Math.min(99, Math.round(num(t.value)) || 10)); if (m && m.cap !== v) commit(() => { m.cap = v; }); return; }
   if (a === 'ghide') { ui.ghide = t.checked; render(); return; }
   if (t.dataset.tfl) { ui.tf[t.dataset.tfl] = t.value; render(); return; }
   if (t.dataset.wfl) { ui.wf[t.dataset.wfl] = t.value; render(); return; }
   if (t.dataset.vfl) { ui.vf[t.dataset.vfl] = t.value; render(); return; }
-  if (t.dataset.mf) { const m = member(t.dataset.m); if (m) commit(() => { m.role = t.value.trim(); }); return; }
+  if (t.dataset.mf) { const m = member(t.dataset.m), v = t.value.trim(); if (m && !(t.dataset.mf === 'name' && !v) && m[t.dataset.mf] !== v) commit(() => { m[t.dataset.mf] = v; }); else render(); return; }
   if (t.dataset.pfl) { ui.pfl[t.dataset.pfl] = t.value; render(); return; }
   if (t.dataset.bf) { const b = S.buckets.find(x => x.id === t.closest('[data-b]').dataset.b), v = t.value.trim(); if (!b || (t.dataset.bf === 'name' && !v) || b[t.dataset.bf] === v) { render(); return; } commit(() => { b[t.dataset.bf] = v; }); return; }
   if (t.dataset.pf) { const x = findP(t.closest('[data-p]').dataset.p), f = t.dataset.pf, v = t.value.trim(); if (!x) return;
@@ -964,9 +1177,10 @@ document.addEventListener('change', e => {
   if (kind === 'td') return; // project picker on Today rows is read when logging
   if (kind === 'task') { const x = findI(id); if (!x) return; const i = x.i;
     if (f === 't') { v = v.trim(); if (!v || v === i.t) { render(); return; } }
-    if (f === 'proj') { if (v === x.p.id) return; const dst = findP(v); commit(() => { x.p.items = x.p.items.filter(y => y !== i); dst.p.items.push(i); i.upd = today(); }); return; }
-    if (f === 's') { commit(() => setStatus(i, v)); return; }
-    if (f === 'pct') { v = Math.max(0, Math.min(100, Math.round(+v || 0))); commit(() => { i.pct = v; if (v === 100 && i.s !== 'Done') setStatus(i, 'Done'); i.upd = today(); }); return; }
+    if (f === 'proj') { if (v === x.p.id) return; const dst = findP(v), mv = x.p.items.filter(y => y === i || y.parent === i.id); commit(() => { x.p.items = x.p.items.filter(y => !mv.includes(y)); dst.p.items.push(...mv); i.upd = today(); }); return; }
+    if (f === 's') { commit(() => setSt(x, v)); return; }
+    if (f === 'pct') { v = Math.max(0, Math.min(100, Math.round(+v || 0))); commit(() => { i.pct = v; if (v === 100 && i.s !== 'Done') setSt(x, 'Done'); i.upd = today(); }); return; }
+    if (f === 'parent') { if (v === i.id || hasKids(x.p, i)) { render(); return; } commit(() => { i.parent = v; i.upd = today(); if (v) { const at = x.p.items.indexOf(i); x.p.items.splice(at, 1); const pi = x.p.items.findIndex(z => z.id === v); let k = pi + 1; while (k < x.p.items.length && x.p.items[k].parent === v) k++; x.p.items.splice(k, 0, i); } }); return; }
     if (i[f] === v) return; commit(() => { i[f] = v; i.upd = today(); }); return; }
   if (kind === 'wo') { const w = S.wos.find(x => x.id === id); if (!w || w[f] === v) return; commit(() => { w[f] = (f === 'val' || f === 'gst') ? num(v) : v; }); return; }
   if (kind === 'inv') { const iv = S.invs.find(x => x.id === id); if (!iv || iv[f] === v) return;
@@ -985,7 +1199,8 @@ document.addEventListener('submit', e => {
       commit(() => { b.projects.push({ id, code: val('code') || 'NEW', name, status: val('status') || 'Planning', priority: val('priority') || 'Medium', owner: val('owner'), note: '', brief: val('brief'), start: val('start'), end: val('end'), health: '', items: [] }); ui.drawer = id; }); break; }
     case 'addbucket': { const t = val('t'); if (!t) return; commit(() => { S.buckets.push({ id: uid('b'), name: t, desc: '', color: SWATCH[S.buckets.length % SWATCH.length], projects: [] }); }); break; }
     case 'addtask': { const t = val('t'), x = findP(val('p')); if (!t || !x) return; ui.lastProj = x.p.id;
-      commit(() => { const it = newItem(x.p, { t, who: val('who'), pri: val('pri'), s: val('s'), start: val('start'), due: val('due'), pend: val('pend') }); if (it.s === 'Done') setStatus(it, 'Done'); x.p.items.push(it); });
+      commit(() => { const par = val('parent'), it = newItem(x.p, { t, who: val('who'), pri: val('pri'), s: val('s'), start: val('start'), due: val('due'), pend: val('pend'), parent: par }); if (it.s === 'Done') setStatus(it, 'Done');
+        if (par) { const pi = x.p.items.findIndex(z => z.id === par); let k = pi + 1; while (k < x.p.items.length && x.p.items[k].parent === par) k++; x.p.items.splice(k, 0, it); setSt({ p: x.p, i: it }, it.s); } else x.p.items.push(it); });
       document.querySelector('form[data-a=addtask] input[name=t]')?.focus(); break; }
     case 'addwo': { const no = val('no'), title = val('title'); if (!no || !title) return; if (val('pid')) ui.lastProj = val('pid');
       commit(() => { S.wos.push({ id: uid('w'), no, title, pid: val('pid'), vendor: val('vendor'), date: val('date'), start: val('start'), end: val('end'), val: num(val('val')), gst: num(val('gst') || 18), status: val('status') || 'Issued', owner: '', link: '', note: '' });
@@ -993,7 +1208,11 @@ document.addEventListener('submit', e => {
     case 'addinv': { const no = val('no'); if (!no) return; const w = S.wos.find(x => x.id === val('wo'));
       commit(() => { S.invs.push({ id: uid('v'), no, wo: val('wo'), vendor: val('vendor') || w?.vendor || '', pid: w?.pid || '', milestone: val('milestone'), date: val('date'), recv: val('recv'), amt: num(val('amt')), gst: num(val('gst') || 18), status: val('status') || 'Received', pend: '', pdue: '', paid: val('status') === 'Paid' ? today() : '', ref: '', link: '', note: '' });
         if (val('vendor') && !S.vendors.includes(val('vendor'))) S.vendors.push(val('vendor')); ui.vf.prefWo = ''; }); break; }
-    case 'addmember': { const n = val('n'); if (!n) return; commit(() => { S.team.push({ id: uid('m'), name: n, role: val('r') }); }); break; }
+    case 'addmember': { const n = val('n'); if (!n) return; commit(() => { S.team.push({ id: uid('m'), name: n, role: val('r'), cap: Math.max(1, Math.round(num(val('cap'))) || 10) }); }); break; }
+    case 'addsubtask': { const t = val('t'); if (!t) return; const x = findI(fm.dataset.pid); if (!x) return;
+      commit(() => { const it = newItem(x.p, { t, who: val('who'), due: val('due'), pri: x.i.pri, parent: x.i.id }); const pi = x.p.items.indexOf(x.i); let k = pi + 1; while (k < x.p.items.length && x.p.items[k].parent === x.i.id) k++; x.p.items.splice(k, 0, it);
+        if (x.i.s === 'Done') setStatus(x.i, 'In progress'); });
+      document.querySelector('form[data-a=addsubtask] input[name=t]')?.focus(); break; }
     case 'setlists': { const sp = s => [...new Set(s.split(',').map(x => x.trim()).filter(Boolean))]; commit(() => { const p = sp(val('pend')); if (p.length) S.pend = p; S.vendors = sp(val('vendors')); }); break; }
   }
 });
